@@ -15,8 +15,16 @@ const DATA: Record<string, string[]> = {
   literature: [LIT, META, "src/components/LiteratureMapTable.astro", "src/lib/litmap.ts"], // the map over the list
   "applications-map": [APPS, LIT],
   ...Object.fromEntries(Object.keys(IE_TAGS).map((t) => [`applications-map/${t}`, [APPS, LIT]])),
-  // The page's numbers are the site's page weights, which the styles and fonts change.
-  footprint: ["src/lib/footprint.mjs", "package.json", "src/styles/custom.css", "src/assets/fonts"],
+  // The page's numbers are the site's page weights, which the styles and fonts change, and
+  // the rules that count them.
+  footprint: [
+    "src/lib/footprint.mjs",
+    "package.json",
+    "src/styles/custom.css",
+    "src/assets/fonts",
+    "scripts/page-weight.mjs",
+    "src/plugins/footprint.mjs",
+  ],
   vocabulary: ["src/data/vocabulary.yaml", "src/components/Vocabulary.astro"],
 };
 

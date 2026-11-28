@@ -101,7 +101,10 @@ export function footprint(rows) {
       .map((k) => ({ kind: k, kb: mean(rows.map((r) => r.parts?.[k] ?? 0)) }))
       .filter((p) => p.kb > 0)
       .toSorted((a, b) => b.kb - a.kb),
-    medianKb: sorted[Math.floor(sorted.length / 2)].kb,
+    medianKb:
+      (sorted[Math.floor((sorted.length - 1) / 2)].kb +
+        sorted[Math.ceil((sorted.length - 1) / 2)].kb) /
+      2,
     web: {
       desktop: grams(WEB_MEDIAN_KB.desktop * KB),
       mobile: grams(WEB_MEDIAN_KB.mobile * KB),
@@ -263,7 +266,7 @@ export function compareFigure(f) {
 /** `html` with each `%%fp:name%%` replaced; throws on a token with no value. */
 export function fillTokens(html, tokens) {
   return html.replace(/%%fp:(\w+)%%/g, (_, name) => {
-    if (!(name in tokens)) throw new Error(`footprint page: no value for %%fp:${name}%%`);
+    if (!(name in tokens)) throw new Error(`no value for %%fp:${name}%%`);
     return tokens[name];
   });
 }

@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { expect, test } from "vitest";
 import { DEFAULT_BUDGET_KB, kindOf, weighAll } from "../../scripts/page-weight.mjs";
 import {
@@ -64,7 +65,7 @@ test("every text token for fixed rows", () => {
     deviceShare: "54%",
     deviceEmbodiedShare: "50%",
     gridIntensity: "494",
-    shellKb: "100",
+    shellKb: "200",
     largestPart: "other files",
     largestShare: "0%",
     secondPart: "other files",
@@ -100,6 +101,22 @@ test("the page figure shows pages over 1.1 × the median, then one row for the r
   expect(html).toContain('<span class="sr-only">, budget 400 kB</span>');
   expect(html).toContain(">100 to 108 kB<");
   expect(html).toContain('--w:25.87%"');
+});
+
+test("the page figure's cut sits at exactly 1.1 × the median", () => {
+  // Median 80, where 80 × 1.1 is exactly 88 in floating point: 90 is out, 86 and 88 are in.
+  const near = [80, 80, 80, 80, 90, 86, 88].map((kb, i) => ({
+    page: `p${kb}-${i}/index.html`,
+    kb,
+  }));
+  const html = pageFigure(footprint(near), "");
+  const names = [...html.matchAll(/class="fp-name">([^<]*)</g)].map((m) => m[1]);
+  expect(names).toEqual(["/p90-4/", "6 other pages"]);
+});
+
+test("the median of an even page count is the mean of the two middle pages", () => {
+  const even = [100, 110, 120, 130].map((kb, i) => ({ page: `p${i}.html`, kb }));
+  expect(footprint(even).medianKb).toBe(115);
 });
 
 test("the page table lists every page with its budget and CO2e", () => {
@@ -186,7 +203,7 @@ test("footprint throws without rows", () => {
 
 test("fillTokens fills every token and throws on an unknown one", () => {
   expect(fillTokens("a %%fp:x%% b %%fp:x%%", { x: "1" })).toBe("a 1 b 1");
-  expect(() => fillTokens("%%fp:nope%%", {})).toThrow(/nope/);
+  expect(() => fillTokens("%%fp:nope%%", {})).toThrow(/^no value for %%fp:nope%%$/);
 });
 
 test("weighAll weighs assets under the given root, not ./dist", async () => {
@@ -200,6 +217,18 @@ test("weighAll weighs assets under the given root, not ./dist", async () => {
   expect(row.parts.html).toBeGreaterThan(0);
   const sum = Object.values(row.parts as Record<string, number>).reduce((a, b) => a + b, 0);
   expect(sum).toBeCloseTo(row.kb, 9);
+});
+
+test("weighAll counts the modules a script imports statically", async () => {
+  const root = mkdtempSync(join(tmpdir(), "dist-"));
+  mkdirSync(join(root, "_astro"));
+  const b = `export const b = "${"y".repeat(4000)}";`;
+  writeFileSync(join(root, "_astro/a.js"), 'import "./b.js";');
+  writeFileSync(join(root, "_astro/b.js"), b);
+  writeFileSync(join(root, "index.html"), '<script type="module" src="/_astro/a.js"></script>');
+  const [row] = await weighAll(root);
+  const gz = (s: string) => gzipSync(s).length / 1000;
+  expect(row.parts.js).toBeCloseTo(gz('import "./b.js";') + gz(b), 9);
 });
 
 test("weighAll skips redirect stubs and 404.html", async () => {

@@ -31,6 +31,8 @@ describe("sourcesFor", () => {
       "package.json",
       "src/styles/custom.css",
       "src/assets/fonts",
+      "scripts/page-weight.mjs",
+      "src/plugins/footprint.mjs",
     ]);
   });
 

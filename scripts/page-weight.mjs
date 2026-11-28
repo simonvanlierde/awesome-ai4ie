@@ -23,11 +23,12 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { basePath } from "../src/site.ts";
 
-// Per-page budget in kB (1,000 bytes): the heaviest page without a React island (186 kB)
-// plus ~20%.
+// Per-page budget in kB (1,000 bytes): about 50% over the heaviest page without a React
+// island (verify, 151 kB).
 export const DEFAULT_BUDGET_KB = 225;
 // Per-page overrides in kB, keyed by the path under dist/. The island pages ship React
-// (about 70 kB gzipped); each is budgeted at its weight on 2026-11-20 plus ~20%.
+// (about 70 kB gzipped); each was budgeted at its weight on 2026-11-20 plus ~20%; the fonts
+// subset since leaves more headroom.
 /** @type {Record<string, number>} */
 export const OVERRIDES = {
   "literature/index.html": 323,
