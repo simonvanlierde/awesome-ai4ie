@@ -10,20 +10,19 @@ const KB = 1e3;
 const MB = 1e6;
 
 // What one CLIP demo run downloads (src/components/ZeroShotDemo.tsx). Bytes as served
-// on 2026-11-26: the Hugging Face repo Xenova/clip-vit-base-patch32 at the pinned revision
-// (the quantized ONNX file the browser's wasm backend loads, plus tokenizer and config),
-// and from jsDelivr transformers.js 4.2.0 and the onnxruntime-web wasm it loads.
+// on 2026-11-28: the Hugging Face repo Xenova/clip-vit-base-patch32 at the pinned revision
+// (the quantized ONNX file the browser's wasm backend loads, plus tokenizer.json and the
+// config files), and from jsDelivr transformers.js 4.2.0 (the minified file a bare package
+// URL serves) and the wasm runtime it loads from onnxruntime-web 1.26.0-dev.20260416-b7804b056c.
 // NOTE: update by hand when MODEL, MODEL_REVISION or TRANSFORMERS_URL change.
 export const DEMO_DOWNLOAD = {
   "model_quantized.onnx": 153_695_702,
   "tokenizer.json": 2_224_119,
-  "vocab.json": 862_328,
-  "merges.txt": 524_619,
   "config.json": 4_524,
   "tokenizer_config.json": 775,
-  "special_tokens_map.json": 472,
   "preprocessor_config.json": 520,
-  "transformers.js": 1_285_352,
+  "transformers.min.js": 558_373,
+  "ort-wasm-simd-threaded.asyncify.mjs": 47_389,
   "ort-wasm-simd-threaded.asyncify.wasm": 23_567_050,
 };
 
