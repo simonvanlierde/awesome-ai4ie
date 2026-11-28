@@ -1030,8 +1030,9 @@ starlight-menu-button button {
   min-width: 1px;
   background: var(--sl-color-accent);
 }
+/* Two classes, so it wins over the plain .fp-key swatch below. */
 .fp-bar--high,
-.fp-key--high {
+.fp-key.fp-key--high {
   background: color-mix(in srgb, var(--sl-color-accent) 40%, var(--sl-color-bg));
 }
 /* A 2px page-colour gap between a bar's two parts. */

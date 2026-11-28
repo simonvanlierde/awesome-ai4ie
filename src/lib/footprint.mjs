@@ -229,7 +229,9 @@ export function pageTable(f, self) {
     )
     .join("");
   return (
-    "<table><thead><tr><th>Page</th><th>Weight (kB)</th><th>Budget (kB)</th>" +
+    // Injected after the build, so rehypeFocusableTables never sees it: focusable for
+    // keyboard scrolling at phone width, named after its Table A.2 title.
+    '<table tabindex="0" aria-label="Every page by weight, heaviest first"><thead><tr><th>Page</th><th>Weight (kB)</th><th>Budget (kB)</th>' +
     `<th>CO₂e per view (mg)</th></tr></thead><tbody>${body}</tbody></table>`
   );
 }

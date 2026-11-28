@@ -102,6 +102,8 @@ test("the page figure shows pages over 1.1 × the median, then one row for the r
 
 test("the page table lists every page with its budget and CO2e", () => {
   const html = pageTable(footprint(rows), "a/index.html");
+  // Injected after the build, so it carries the focus and name rehypeFocusableTables would add.
+  expect(html).toMatch(/^<table tabindex="0" aria-label="Every page by weight, heaviest first">/);
   expect(html.match(/<tr>/g)).toHaveLength(3);
   expect(html).toContain("<td>/b/</td><td>300</td><td>400</td><td>36–44</td>");
   expect(html).toContain("<td>/a/ (this page)</td>");
