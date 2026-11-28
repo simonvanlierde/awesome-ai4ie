@@ -66,7 +66,9 @@ Find suggestions under the `entry` label and other on-site submissions under
   `rg -n 'checked:' src/data/resources.yaml`.
 - **Page weight.** CI fails a page that goes over its budget in
   [`scripts/page-weight.mjs`](scripts/page-weight.mjs). Raise `DEFAULT_BUDGET_KB` or a page's
-  `OVERRIDES` entry only for a reason you can name in the pull request.
+  `OVERRIDES` entry only for a reason you can name in the pull request. A local build without
+  the map vectors weighs /literature/ about 16 kB less than CI, so check that page's budget
+  against the CI run.
 - **Demo download sizes.** `DEMO_DOWNLOAD` in [`src/lib/footprint.mjs`](src/lib/footprint.mjs) holds
   hand-copied file sizes. Refresh them when the demo model or the transformers.js or
   onnxruntime-web version changes.

@@ -74,6 +74,8 @@ test("every text token for fixed rows", () => {
     webDesktop: "346 mg to 424 mg",
     webMobile: "310 mg to 379 mg",
     webTimes: "13",
+    webInnerMobileKb: "1,769",
+    webInnerTimes: "9",
   });
 });
 

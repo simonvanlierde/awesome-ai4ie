@@ -26,11 +26,12 @@ export const DEMO_DOWNLOAD = {
   "ort-wasm-simd-threaded.asyncify.wasm": 23_567_050,
 };
 
-// The median home page on the web, July 2025 crawl: "In total, desktop pages were 2,862 KB
-// and mobile were 2,559 KB." HTTP Archive, Web Almanac 2025, Page Weight chapter,
-// https://almanac.httparchive.org/en/2025/page-weight (linked from footprint.md). Read as
-// decimal kB; if the chapter means KiB, these are 2.4% low.
-export const WEB_MEDIAN_KB = { desktop: 2862, mobile: 2559 };
+// The median web page, July 2025 crawl, HTTP Archive, Web Almanac 2025, Page Weight chapter,
+// https://almanac.httparchive.org/en/2025/page-weight (linked from footprint.md). Home page:
+// "In total, desktop pages were 2,862 KB and mobile were 2,559 KB." Inner page (Fig. 14.2):
+// "1,963 KB on desktop, 1,769 KB on mobile in July 2025". Read as decimal kB; if the chapter
+// means KiB, these are 2.4% low.
+export const WEB_MEDIAN_KB = { desktop: 2862, mobile: 2559, innerMobile: 1769 };
 
 // Asset types in page-weight.mjs's `parts`, named as in a sentence.
 const PART_NAMES = {
@@ -42,7 +43,7 @@ const PART_NAMES = {
   other: "other files",
 };
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
-// A page more than this much over the median weight is shown on its own in Fig. 6.
+// A page more than this much over the median weight is shown on its own in Fig. A.3.
 const OUTLIER = 1.1;
 
 // `results: "segment"` makes perByte return the split by data centre, network and device.
@@ -148,6 +149,8 @@ export function footprintTokens(f, self = "footprint/index.html") {
     webDesktop: range(f.web.desktop, mg),
     webMobile: range(f.web.mobile, mg),
     webTimes: (WEB_MEDIAN_KB.mobile / f.viewKb).toFixed(0),
+    webInnerMobileKb: WEB_MEDIAN_KB.innerMobile.toLocaleString("en"),
+    webInnerTimes: (WEB_MEDIAN_KB.innerMobile / f.viewKb).toFixed(0),
     pageFigure: pageFigure(f, self),
     pageTable: pageTable(f, self),
     partsFigure: partsFigure(f),
@@ -175,7 +178,7 @@ const row = (name, value, track, cls = "") =>
 
 const pageName = (r, self) => esc(urlOf(r.page)) + (r.page === self ? " (this page)" : "");
 
-/** Fig. 5's bar list: the mean page view by asset type, largest first, as shares of the whole. */
+/** Fig. A.2's bar list: the mean page view by asset type, largest first, as shares of the whole. */
 export function partsFigure(f) {
   return `<ol class="fp-bars fp-parts">${f.parts
     .map((p) =>
@@ -189,7 +192,7 @@ export function partsFigure(f) {
 }
 
 /**
- * Fig. 6's bar list: the pages more than 10% over the median weight, heaviest first, each
+ * Fig. A.3's bar list: the pages more than 10% over the median weight, heaviest first, each
  * against its budget, then one row for all the others at their mean.
  */
 export function pageFigure(f, self) {
@@ -219,7 +222,7 @@ export function pageFigure(f, self) {
     .join("")}${restRow}</ol>`;
 }
 
-/** Every page as a table, heaviest first: the full list behind Fig. 6. */
+/** Table A.2: every page, heaviest first, the full list behind Fig. A.3. */
 export function pageTable(f, self) {
   const body = f.rows
     .map(
@@ -236,7 +239,7 @@ export function pageTable(f, self) {
   );
 }
 
-/** Fig. 4's bar list: one view, 1,000 views and one demo run on one linear scale of grams. */
+/** Fig. A.1's bar list: one view, 1,000 views and one demo run on one linear scale of grams. */
 export function compareFigure(f) {
   const units = [
     ["One page view", f.view],
