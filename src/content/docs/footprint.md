@@ -1,11 +1,11 @@
 ---
 title: Footprint of this site
-description: The carbon footprint of one page view of this site and of one demo run, as a small life cycle assessment.
+description: The carbon footprint of one page view of this site and of one demo run, estimated and set out in life cycle assessment terms.
 ---
 
 This site is about AI in industrial ecology, so it applies one of the field's methods to
-itself: a small life cycle assessment (LCA) of what it costs the climate to read it and to run
-its demo. The short answer: reading one page emits about %%fp:view%% CO₂e, and one demo run
+itself: a carbon footprint estimate, set out in life cycle assessment (LCA) terms, of what it
+costs the climate to read it and to run its demo. The short answer: reading one page emits about %%fp:view%% CO₂e, and one demo run
 as much as about %%fp:viewsPerDemo%% page views. Each build computes the numbers, tables and
 figures from its own pages. Only the demo's file sizes and the median web page are typed in. To run the same check on your own site, see
 [Check your own site](#check-your-own-site).

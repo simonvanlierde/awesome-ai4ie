@@ -1,5 +1,5 @@
 /**
- * The site's footprint as a small LCA: one page view, data transfer and hosting.
+ * The site's carbon footprint, set out in LCA terms: one page view, data transfer and hosting.
  * Page weights come from scripts/page-weight.mjs on the built site; the conversion
  * is the Sustainable Web Design model, version 4, in CO2.js (@tgwf/co2).
  */
