@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { latest, sourcesFor } from "./lastmod";
 
@@ -22,6 +23,10 @@ describe("sourcesFor", () => {
       "src/data/literature.yaml",
     ]);
     expect(sourcesFor("")).toEqual(["src/content/docs/index.mdx", "src/data/literature.yaml"]);
+  });
+
+  it("lists only footprint sources that exist", () => {
+    for (const path of sourcesFor("footprint")) expect(existsSync(path), path).toBe(true);
   });
 
   it("adds the map's component and projection to its data", () => {
