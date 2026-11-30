@@ -1,3 +1,8 @@
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import process from "node:process";
 import { expect, test } from "vitest";
 import { numberProblems, prefixFor } from "./figure-numbers.mjs";
 
@@ -38,7 +43,23 @@ test("numberProblems flags a label two figures share", () => {
     { slug: "demos", html: fig("Fig. 5.1") },
     { slug: "demos/cv-taxonomy", html: fig("Fig. 5.1") },
   ];
-  expect(numberProblems(pages)).toContain("Fig. 5.1 is on /demos/ and /demos/cv-taxonomy/");
+  expect(numberProblems(pages)).toEqual(["Fig. 5.1 is on /demos/ and /demos/cv-taxonomy/"]);
+});
+
+test("numberProblems flags a label used twice on one page once", () => {
+  const pages = [{ slug: "tools", html: `${title("Table 4.1")}${title("Table 4.1")}` }];
+  expect(numberProblems(pages)).toEqual(["Table 4.1 is on /tools/ and /tools/"]);
+});
+
+test("numberProblems names each number a series skips", () => {
+  const pages = [{ slug: "tools", html: `${title("Table 4.1")}${title("Table 4.3")}` }];
+  expect(numberProblems(pages)).toEqual(["Table 4.2 is missing: numbers skip"]);
+});
+
+test("numberProblems flags a site with no labels at all", () => {
+  expect(numberProblems([{ slug: "tools", html: "<p>No figures.</p>" }])).toEqual([
+    "no figure or table labels found",
+  ]);
 });
 
 test("numberProblems flags a reference to a missing figure", () => {
@@ -70,4 +91,27 @@ test("numberProblems wants a link when the figure is on another page", () => {
     { slug: "literature", html: `${fig("Fig. 2.1")}<p>Like Fig. 1 on the home page.</p>` },
   ];
   expect(numberProblems(pages)).toEqual(["/literature/ names Fig. 1 on / without a link to it"]);
+});
+
+test("numberProblems wants the link to point at the figure's page", () => {
+  const pages = [
+    { slug: "", html: fig("Fig. 1") },
+    {
+      slug: "literature",
+      html: `${fig("Fig. 2.1")}<p>Like <a href="/tools/#x">Fig. 1</a>.</p>`,
+    },
+  ];
+  expect(numberProblems(pages)).toEqual(["/literature/ names Fig. 1 on / without a link to it"]);
+});
+
+test("the CLI exits 1 and prints the problem for a bad dist/", () => {
+  const dir = mkdtempSync(join(tmpdir(), "figure-numbers-"));
+  mkdirSync(join(dir, "dist/tools"), { recursive: true });
+  writeFileSync(join(dir, "dist/tools/index.html"), `${title("Table 4.2")}${title("Table 4.1")}`);
+  const run = spawnSync(process.execPath, [resolve("scripts/figure-numbers.mjs")], {
+    cwd: dir,
+    encoding: "utf8",
+  });
+  expect(run.status).toBe(1);
+  expect(run.stderr).toContain("Table 4.1 on /tools/ comes after Table 4.2");
 });
