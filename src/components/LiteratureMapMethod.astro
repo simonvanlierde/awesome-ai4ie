@@ -38,8 +38,9 @@ const script = `${repoUrl}/blob/main/scripts/embed-literature.mjs`;
       <p>
         t-SNE (t-distributed stochastic neighbour embedding) then squeezes those lists onto a flat
         map that keeps near neighbours near. It runs with a fixed seed, so the same embeddings give
-        the same map, and both axes share one scale. k-means splits the points on that flat map
-        into {K} groups around centres, so each cluster is a group you can see.
+        the same map, and both axes share one scale. k-means splits the unit-normalised embedding
+        vectors into {K} groups directly, before the 2D projection, so t-SNE's density distortion
+        does not decide which cluster a paper belongs to.
       </p>
       <p>
         Each cluster is named for one IE field, topic or technique tag: among the tags on at least

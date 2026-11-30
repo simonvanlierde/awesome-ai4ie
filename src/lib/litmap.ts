@@ -1,8 +1,8 @@
 // The literature map's layout (Fig. 2.1 on /literature/ and its Table 2.1),
 // worked out at build time only: druidjs is a dev dependency and never reaches the browser.
-// Entry vectors go to 2D by t-SNE, and the clusters are found on that 2D layout, so a cluster
-// is a group the reader can see. No randomness reaches the output except through SEED, so the
-// same vectors give the same map on every build.
+// Entry vectors go to 2D by t-SNE, while clusters are found on the unit-normalised
+// embedding vectors so t-SNE's density distortion does not set cluster membership. No randomness
+// reaches the output except through SEED, so the same vectors give the same map on every build.
 import { KMeans, TSNE } from "@saehrimnir/druidjs";
 import { nameWidthPx } from "../components/litMapNav";
 import { tagLabel } from "../data/tags";
@@ -93,11 +93,16 @@ export function project(vectors: ArrayLike<number>[], seed = SEED): [number, num
   return turned.map(([x, y]) => [x / k, y / k]);
 }
 
-/** Cluster index per 2D point: seeded k-means, numbered by first member so the numbering is
- * stable. */
-export function cluster(xy: [number, number][], k = K, seed = SEED): number[] {
-  if (xy.length === 0) return [];
-  const km = new KMeans(xy, { K: Math.min(k, xy.length), seed });
+/** Cluster index per embedding vector: seeded k-means on unit-normalised vectors, numbered by
+ * first member so the numbering is stable. */
+export function cluster(vectors: ArrayLike<number>[], k = K, seed = SEED): number[] {
+  if (vectors.length === 0) return [];
+  const unit = vectors.map((v) => {
+    const a = Array.from(v);
+    const m = Math.hypot(...a) || 1;
+    return a.map((x) => x / m);
+  });
+  const km = new KMeans(unit, { K: Math.min(k, unit.length), seed });
   const label = km.get_cluster_list();
   const order = [...new Set(label)];
   return label.map((c) => order.indexOf(c));
@@ -214,8 +219,9 @@ export type LitMap = {
 export function layoutMap(entries: readonly Entry[], vectors = mapVectors(entries)): LitMap {
   const placed = entries.flatMap((e, i) => (vectors[i] ? [{ e, v: vectors[i] }] : []));
   if (placed.length === 0) return { w: W, h: 0, points: [], clusters: [] };
-  const xy = project(placed.map((p) => p.v));
-  const labels = cluster(xy);
+  const vecs = placed.map((p) => p.v);
+  const xy = project(vecs);
+  const labels = cluster(vecs);
   const [x0, x1] = [Math.min(...xy.map((p) => p[0])), Math.max(...xy.map((p) => p[0]))];
   const [y0, y1] = [Math.min(...xy.map((p) => p[1])), Math.max(...xy.map((p) => p[1]))];
   const s = (W - 2 * PAD) / (x1 - x0 || 1);

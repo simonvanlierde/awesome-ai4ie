@@ -4,7 +4,7 @@
 // what the heights and numbers count.
 import { getCollection } from "astro:content";
 import { shortLabel, tagLabel } from "../data/tags";
-import { bandPath, sankeyLayout, spinePath, topicLenses } from "../lib/sankey";
+import { bandPath, PRIMARY_TYPES, sankeyLayout, spinePath, topicLenses } from "../lib/sankey";
 import { litUrl } from "../lib/urls";
 import { repoUrl } from "../site";
 
@@ -59,9 +59,10 @@ const readout = (dim: "ie" | "ml", n: { tag: string; papers: number }) => {
 };
 const topicReadout = (t: (typeof lenses)[number]) =>
   `${tagLabel("topic", t.tag)}: ${t.papers} of the ${papers} papers, in ${t.fields} of the ${ieNodes.length} IE fields shown`;
+const primaryTypes = [...PRIMARY_TYPES];
 // A topic's list, scoped to the flow like the node links, so it holds exactly the chip's papers.
 const topicUrl = (t: (typeof lenses)[number]) =>
-  litUrl({ topic: [t.tag], ie: ieInFlow, ml: mlInFlow });
+  litUrl({ topic: [t.tag], ie: ieInFlow, ml: mlInFlow, type: primaryTypes });
 const idle =
   "Select a field or technique to list its papers, or a topic to highlight where its papers sit. On a touch screen, tap one for its count, then use the button to open the list.";
 ---
@@ -143,7 +144,7 @@ const idle =
     {
       ieNodes.map((n) => (
         <a
-          href={litUrl({ ie: [n.tag], ml: mlInFlow })}
+          href={litUrl({ ie: [n.tag], ml: mlInFlow, type: primaryTypes })}
           class="flow-node"
           data-dim="ie"
           data-tag={n.tag}
@@ -163,7 +164,7 @@ const idle =
     {
       mlNodes.map((n) => (
         <a
-          href={litUrl({ ie: ieInFlow, ml: [n.tag] })}
+          href={litUrl({ ie: ieInFlow, ml: [n.tag], type: primaryTypes })}
           class="flow-node"
           data-dim="ml"
           data-tag={n.tag}
@@ -184,8 +185,8 @@ const idle =
   <p class="flow-readout" aria-live="polite">{idle}</p>
   <a class="flow-go" href="#top" hidden>Show papers</a>
   <figcaption>
-    <span><b>Fig. 1</b> The {papers} papers, of {entries.length} in the list, that have both an
-      IE field and an AI technique. Each band links an IE field (left) to an AI technique used
+    <span><b>Fig. 1</b> The {papers} method and dataset papers, of {entries.length} in the list, that have both an
+      IE field and an AI technique (reviews and practice papers are left out). Each band links an IE field (left) to an AI technique used
       in it (right), and wider bands mean more papers. A paper with several
       fields or techniques shows up in several bands.{" "}
       <a href={`${repoUrl}/blob/main/src/data/literature.yaml`}>Source data</a>

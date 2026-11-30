@@ -63,6 +63,22 @@ describe("sankeyLayout", () => {
   it("returns an empty figure for no tagged entries", () => {
     expect(sankeyLayout([], 100, 10)).toMatchObject({ bands: [], total: 0 });
   });
+
+  it("excludes review-only and meta-only entries while keeping method and dataset entries", () => {
+    const mixed = [
+      { ie: ["lca"], ml: ["llm"], type: ["method"] },
+      { ie: ["lca"], ml: ["llm"], type: ["dataset"] },
+      { ie: ["lca"], ml: ["llm"], type: ["review"] },
+      { ie: ["lca"], ml: ["tabular-ml"], type: ["meta", "review"] },
+      { ie: ["circular"], ml: ["cv"], type: ["method", "review"] },
+    ];
+    const out = sankeyLayout(mixed, 100, 10);
+    expect(out.papers).toBe(3);
+    expect(out.bands.map((b) => [b.ie, b.ml, b.count])).toEqual([
+      ["lca", "llm", 2],
+      ["circular", "cv", 1],
+    ]);
+  });
 });
 
 describe("topicLenses", () => {
