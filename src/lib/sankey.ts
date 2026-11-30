@@ -4,7 +4,11 @@ type Tagged = {
   ie?: readonly string[];
   ml?: readonly string[];
   topic?: readonly string[];
+  type?: readonly string[];
 };
+
+/** Entry types that represent primary AI-in-IE work (excludes review-only and practice entries). */
+export const PRIMARY_TYPES = ["method", "dataset"] as const;
 
 export type TopicLens = {
   tag: string;
@@ -23,8 +27,15 @@ function flowEntries(entries: readonly Tagged[]) {
       ie: [...new Set(e.ie ?? [])],
       ml: [...new Set(e.ml ?? [])],
       topic: [...new Set(e.topic ?? [])],
+      type: [...new Set(e.type ?? [])],
     }))
-    .filter((e) => e.ie.length > 0 && e.ml.length > 0);
+    .filter(
+      (e) =>
+        e.ie.length > 0 &&
+        e.ml.length > 0 &&
+        (e.type.length === 0 ||
+          e.type.some((t) => (PRIMARY_TYPES as readonly string[]).includes(t))),
+    );
 }
 
 export type SankeyNode = {

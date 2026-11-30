@@ -87,16 +87,16 @@ describe("project", () => {
 });
 
 describe("cluster", () => {
-  it("clusters the 2D layout, keeping each blob together, the same way every time", () => {
-    const xy = project(blobs());
-    const labels = cluster(xy, 3);
-    expect(labels).toEqual(cluster(project(blobs()), 3));
+  it("clusters the embedding vectors, keeping each blob together, the same way every time", () => {
+    const vecs = blobs();
+    const labels = cluster(vecs, 3);
+    expect(labels).toEqual(cluster(blobs(), 3));
     for (let i = 3; i < labels.length; i++) expect(labels[i]).toBe(labels[i - 3]);
     expect(new Set(labels).size).toBe(3);
     expect(labels[0]).toBe(0); // numbered by first member
   });
 
-  it("handles no points", () => {
+  it("handles no vectors", () => {
     expect(cluster([], 3)).toEqual([]);
   });
 });
@@ -144,7 +144,10 @@ describe("liftRanking", () => {
   it("ranks a tag on a third of the cluster above a rarer, weaker one", () => {
     const m = [
       ...Array.from({ length: 6 }, (_, i) => entry(i, { ml: i < 2 ? ["depth"] : [] })),
-    ].map((e, i) => ({ ...e, topic: i < 3 ? ["water"] : [] }));
+    ].map((e, i) => ({
+      ...e,
+      topic: i < 3 ? ["water"] : [],
+    }));
     const rest = Array.from({ length: 30 }, (_, i) => entry(100 + i, { topic: ["water"] }));
     // depth: 2 of 6, lift 6; water: 3 of 6 but common, lift ~0.6. Both on a third: lift decides.
     expect(liftRanking(m, [...m, ...rest])[0].label).toBe("Depth & 3D geometry");
