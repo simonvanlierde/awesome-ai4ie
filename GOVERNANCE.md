@@ -15,9 +15,12 @@ Planned work is in [ROADMAP.md](ROADMAP.md).
 
 ## Who has access
 
-- **Repository:** only I have write and admin access, plus Renovate below. Other contributors send changes as pull requests.
-- **Hosting and domain:** CI deploys `main` to GitHub Pages once every check passes. Only I have access to the Cloudflare account that manages DNS for <https://ai4ie.org/>.
-- **Bots:** Renovate opens monthly dependency updates and merges minor and patch updates after all checks pass. Major updates wait for a maintainer (`renovate.json5`).
+- **Repository:** only I have write and admin access, plus Renovate (monthly dependency updates; see [MAINTAINING.md](MAINTAINING.md#routine)). Other contributors send changes as pull requests.
+- **Hosting and domain:** CI deploys `main` to Cloudflare Workers (which serves <https://ai4ie.org/>, `/api/search`, `/mcp`, `/api/contribute` and `/api/poll`) and to GitHub Pages as a static mirror. Only I have access to the Cloudflare account for the Worker and domain DNS. If the Cloudflare account lapses, the GitHub Pages mirror still serves the static pages, without meaning search, the MCP server, the poll or the on-site form.
+
+## Adopting the site
+
+If the AI4IE working group adopts the site, handover covers three steps: moving the repository into a working-group GitHub organisation, sharing Cloudflare Worker and domain access (details in [MAINTAINING.md](MAINTAINING.md#whats-tied-to-the-owners-account)), and naming at least one second maintainer with shared editorial review. Until then, this file records the current setup.
 
 ## If the maintainer is unavailable
 

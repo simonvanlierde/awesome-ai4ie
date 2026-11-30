@@ -20,18 +20,18 @@ To make the change yourself:
    `feat(literature): add Smith 2025`. One entry per pull request is enough.
 
 Edit the file on GitHub or follow **Edit page** on the site. To run the site locally, see
-the [development section](README.md#development).
+the [development section](README.md#development). Adding a demo, an Agent Skill or code? Jump
+to [Adding an interactive demo](#adding-an-interactive-demo),
+[Adding an Agent Skill](#adding-an-agent-skill), or [Changing code](#changing-code).
 
 ### Adding a paper, an application or a resource
 
 An AI-in-IE paper belongs in the reading list when all four hold:
 
-1. **An AI or ML method is central:** it is built, trained, compared or evaluated. Bayesian and probabilistic inference count, and so do knowledge graphs, NLP, remote sensing or image analysis that maps stocks, and datasets made to train or test such models. Descriptive statistics, fixed thresholds, deterministic balancing (RAS, Leontief projections) and a passing mention of "AI" don't.
+1. **An AI or ML method is central:** it is built, trained, compared or evaluated. Bayesian and probabilistic inference count, and so do knowledge graphs, NLP, remote sensing or image analysis that maps stocks, and datasets made to train or test such models. Descriptive statistics, fixed thresholds, deterministic balancing and a passing mention of "AI" don't.
 2. **The question is industrial ecology,** framed as such by the paper itself: LCA, socio-economic metabolism (material flows and stocks), input-output analysis, the circular economy (waste, end of life, secondary resources), industrial symbiosis, or the materials, chemicals, food, water, energy and supply risk questions those methods answer.
 3. **It is not about the footprint of AI itself.**
 4. **It is worth an IE researcher's time:** a research article, review, dataset, framework, or a perspective written for IE researchers. Surveys of firms adopting "AI for the circular economy", and reviews of neighbouring fields that never use an IE method, don't qualify.
-
-When you reject a weekly lead, give the rule it fails as its `why`.
 
 - Tags come from the [tag vocabulary](#the-tag-vocabulary) (IE field · topic · AI technique · entry type). Need a tag that doesn't exist? Add it in the same PR.
 - Literature entries need an `id` (the citation key), `title`, `authors`, `year`, a one-line `blurb` saying why it's worth reading, tags, and `added: YYYY-MM`.
@@ -44,9 +44,7 @@ When you reject a weekly lead, give the rule it fails as its `why`.
 - If you work locally, run `pnpm run citations` and include the citation cache with the paper.
   A maintainer can fetch the record for a GitHub-only edit. Until the cache has a record,
   the site exports a short citation from the YAML entry.
-- A new paper joins the literature map when a maintainer runs `pnpm run embed`; contributors
-  need no keys. A build without the Cloudflare keys, such as a local one or a fork's pull
-  request, has no map, and that is expected.
+- A new paper joins the literature map when a maintainer runs `pnpm run embed` (contributors need no Cloudflare keys; local builds without keys skip the map).
 
 ### Listing resources on a page
 
@@ -87,7 +85,7 @@ foundation segmenters (<Cite id="kirillovSegmentAnything2023">SAM</Cite>, …)
 - **A claim with a number in it needs a citation.** If the paper behind it isn't in `literature.yaml` yet, add it in the same PR.
 - **Check a number in the paper's body, not its abstract.** Name the metric and the test set behind it. "F1" can be BERTScore F1, which scores wording, not values. An abstract's dataset size can count augmented copies of a much smaller test set.
 - **If you can't find the source, don't guess.** Leave the claim uncited and mark it `TODO`.
-- `pnpm run cited-figures` lists every number the site attributes to a paper, from the pages, the blurbs and the application lines. With `--notes <dir>`, a folder of reading notes named `@<citekey>.md`, it lists only the numbers no note records yet. Only numbers between a note's `%% begin obsidian notes %%` and `%% end obsidian notes %%` lines count.
+- `pnpm run cited-figures` lists every number the site attributes to a paper across pages, blurbs and applications.
 
 ## Ground rules
 
@@ -106,12 +104,12 @@ Create `src/content/docs/your-section.md` with a `title:` in the front matter. T
 { label: 'Your section title', slug: 'your-section' },
 ```
 
-A page inside an existing chapter needs nothing else. A new top-level entry is a new chapter, and it also needs an entry in [`src/lib/chapters.ts`](src/lib/chapters.ts) and one of the five chapter inks in [`src/styles/custom.css`](src/styles/custom.css) (an `--ink-N` pair and the sidebar's `li:nth-child` rule). All five are in use, so open an issue first. `pnpm test` checks that they agree.
+A page inside an existing chapter needs nothing else. A new top-level entry is a new chapter, and it also needs an entry in [`src/lib/chapters.ts`](src/lib/chapters.ts) and a chapter ink in [`src/styles/custom.css`](src/styles/custom.css) (an `--ink-N` pair and the sidebar's `li:nth-child` rule). All six chapter inks are in use, so open an issue first. `pnpm test` checks that they agree.
 
 ### The tag vocabulary
 
 Every tag is a concept in [`src/data/vocabulary.yaml`](src/data/vocabulary.yaml), and the
-[vocabulary page](https://ai4ie.org/vocabulary/) lists them. A concept has these fields:
+[vocabulary page](https://ai4ie.org/vocabulary/) lists them (also published as SKOS, the Simple Knowledge Organization System). A concept has these fields:
 
 - `id`: the tag itself, in kebab-case. It is permanent: never reuse one, not even in another
   scheme. The page has an anchor for it, such as `/vocabulary/#lca`.
@@ -119,18 +117,18 @@ Every tag is a concept in [`src/data/vocabulary.yaml`](src/data/vocabulary.yaml)
   `topic`, `ml` and `type` lists.
 - `prefLabel`: the label that chips, forms and pages show. `short` is the start of it, for
   Fig. 1 on the home page. Every IE field and AI technique needs a `short`.
-- `definition`: one line. An IE field gives its ISIE section as `source`.
+- `definition`: one line. An IE field gives its International Society for Industrial Ecology (ISIE) section as `source`.
 - `broader` and `related`: ids of other concepts.
-- `exactMatch`, `closeMatch`, `broadMatch`, `narrowMatch` and `relatedMatch`: IRIs of
-  concepts elsewhere, by how far they are from this one. `exactMatch` is the same concept,
-  such as the Wikidata item for life cycle assessment; `closeMatch` is near enough to swap
-  in some uses. `broadMatch` is wider: most OpenAlex topics are. `narrowMatch` is part of
-  this concept, such as the Wikidata item for one half of "Detection & segmentation". One
-  IRI goes under one of them only. Open each IRI before you add it; `pnpm run
-  vocabulary-links` prints every link beside the label it points at, and runs weekly in CI.
-- `reserved: true`: no entry uses the concept yet. Set it on a concept added before any entry
-  uses it, such as a planned facet. `pnpm test` fails once an entry uses it, so remove the flag
-  in the same change.
+- `reserved: true`: set on a concept before any entry uses it; `pnpm test` fails once an entry uses it, so remove the flag in the same change.
+- External SKOS match IRIs (put each IRI under one predicate only; open it first; `pnpm run vocabulary-links` checks every link weekly in CI):
+
+| Field | Use when the external concept is |
+| --- | --- |
+| `exactMatch` | The same concept (e.g. Wikidata for LCA) |
+| `closeMatch` | Close enough to swap in some uses |
+| `broadMatch` | Wider (most OpenAlex topics) |
+| `narrowMatch` | Part of this concept |
+| `relatedMatch` | Associated, not equivalent or hierarchical |
 
 To add a tag:
 
@@ -151,12 +149,7 @@ place, add `replacedBy: <id>` too. Then retag the entries. A literature link tha
 the old tag shows its replacement. A retired tag with no `replacedBy` is dropped from old
 links, so the filter it set goes away.
 
-[`vocabulary/context.jsonld`](vocabulary/context.jsonld) maps the YAML fields to SKOS. The
-build uses it to publish the vocabulary at `/vocabulary.ttl` and `/vocabulary.jsonld`, and
-CI checks the Turtle against the SHACL shape of SkoHub Vocabs. It holds no `@base` or
-`@vocab`: `src/lib/skos.ts` adds the namespace when it builds. A new field in
-`vocabulary.yaml` needs a term here, or it is published in the site's namespace instead of
-SKOS.
+[`vocabulary/context.jsonld`](vocabulary/context.jsonld) maps the YAML fields to SKOS for `/vocabulary.ttl` and `/vocabulary.jsonld`. A new field in `vocabulary.yaml` needs a term there so it publishes under SKOS.
 
 ### Look and feel
 
@@ -166,40 +159,26 @@ Visual rules are in [`DESIGN.md`](DESIGN.md); who the site is for is in [`PRODUC
   that names its data file; a hand-written table, such as Table 5.1, needs none.
 - In Markdown, set the title as `<p class="table-title"><b>Table 4.1</b> …</p>` and the source as `<p class="table-src">Source: …</p>`.
 - For a figure that counts entries at build time, see [`FlowFigure.astro`](src/components/FlowFigure.astro).
-- A new IE field needs four things beside its concept in the vocabulary: a short label, a `.field-<tag>` ink rule, a link in the field list on the map page, and its own page at `src/content/docs/applications-map/<tag>.mdx`. That page holds a short definition of the field, what works today with `<Cite>` references, `<FieldPage ie="<tag>" />`, and the field's gaps; copy an existing one. The type check and `pnpm test` flag a missing one. Ink 6 is the one left, so a new field needs a maintainer decision first (see "One meaning per ink" in DESIGN.md). A domain such as water or chemicals is a topic, not a field: topics take no ink.
+- A new IE field needs four things beside its vocabulary concept: a short label, a `.field-<tag>` ink rule, a link on the map page, and `src/content/docs/applications-map/<tag>.mdx` (copy an existing field page). Only ink 6 is left for fields, so open an issue first (see "One meaning per ink" in `DESIGN.md`). Domains such as water or chemicals are topics, not fields, and take no ink.
 
 ### Figure and table numbers
 
-Every label is unique across the site, so "Fig. 2.1" means one figure wherever it is cited.
+Every label is unique across the site:
 
-- Number by chapter. Table 4.1 is the first table in chapter 4, and Fig. 5.2 the second
-  figure in chapter 5. Chapters count in sidebar order (`CHAPTERS` in
-  [`src/lib/chapters.ts`](src/lib/chapters.ts)). Within a chapter, figures and tables count
-  separately, in reading order through its pages in sidebar order.
-- The home page is not a chapter: its one figure is Fig. 1.
-- A page outside the chapters, such as a page linked from the footer, takes a letter: Fig. A.1,
-  Table A.1. Add the page and its letter to `LETTERS` in
-  [`scripts/figure-numbers.mjs`](scripts/figure-numbers.mjs). A footer page keeps its letter
-  even when it also sits in a sidebar group.
-- Refer to a figure by its label, not by "above" or "below". On another page, make the label
-  the link text: `[Fig. 2.1](/literature/)`.
-- A new figure or table in the middle of a chapter renumbers the ones after it, and the
-  references to them. Search the repo for the old labels.
-
-`pnpm run figure-numbers` checks the built site: a label used twice, a number that skips or
-names the wrong chapter, a reference to a label no page has, and a reference to another
-page's figure without a link. It checks order within a page only; order across the pages of a
-chapter is by convention. CI runs it after the build.
+- Number by chapter in sidebar order (`CHAPTERS` in [`src/lib/chapters.ts`](src/lib/chapters.ts)): e.g. Table 4.1, Fig. 5.2. Figures and tables count separately within each chapter.
+- The home page's one figure is Fig. 1. Pages outside the chapters (such as footer pages) take a letter (`Fig. A.1`, `Table A.1`), registered in `LETTERS` in [`scripts/figure-numbers.mjs`](scripts/figure-numbers.mjs).
+- Refer to figures by label, not "above" or "below", and link references to another page: `[Fig. 2.1](/literature/)`.
+- `pnpm run figure-numbers` checks the built site for duplicates, skipped numbers and unlinked cross-page references; CI runs it after the build.
 
 ### Checking accessibility
 
-`pnpm install` sets up the git hooks, which run with [prek](https://prek.j178.dev/). On each commit they check formatting, spelling, links, the workflows and the commit message; before each push they run the type check and the tests. A hook that fixes a file fails the commit: `git add` the file and commit again. The first commit on a clone downloads the hooks' tools, so it needs a network connection. The build and the accessibility check run in CI. To run the accessibility check locally:
+`pnpm install` installs git hooks via [prek](https://prek.j178.dev/) (formatting, spelling, links, commit messages on commit; type check and tests on push). To run the accessibility check locally:
 
 1. Run `pnpm exec playwright install chromium` (once).
 2. Run `pnpm run build`, then `pnpm exec astro preview` in one terminal.
 3. Run `pnpm run test:a11y` in another.
 
-The check runs axe on every page (and the 404 page) in light and dark, at desktop and phone width. It fails on a page wider than the screen, also at 320px with text at 200%, and it checks the literature filter's keyboard behaviour. Lines starting "not decided by axe" are listed but don't fail. One rule, `label-content-name-mismatch`, is skipped for Starlight's search button; see `scripts/a11y.mjs`.
+It runs axe on every page (including 404) in light and dark mode at desktop and phone width, checks horizontal overflow at 320px with 200% text, and tests keyboard behaviour on the literature filter. See [`scripts/a11y.mjs`](scripts/a11y.mjs) for details.
 
 ### Adding an interactive demo
 
@@ -220,18 +199,11 @@ A change to code comes with tests. A fix adds a test that fails without it, and 
 one for what it does. Run `pnpm run check`, `pnpm run lint` and `pnpm test` before you push; CI
 runs them on every pull request.
 
-CI also weighs every built page: the page's gzipped HTML plus the CSS, JS, fonts and images it
-loads on a first visit. A page over its budget fails the build. Check it with `pnpm run build`
-and then `pnpm run page-weight`. If a page has to get heavier, raise its budget in
-[`scripts/page-weight.mjs`](scripts/page-weight.mjs) and say why in the pull request.
-
-The citation files `CITATION.cff`, `codemeta.json` and `.zenodo.json` must agree, and a hook
-checks that they do. Edit `CITATION.cff`, then run
-`pnpm exec prek run citesync-write --stage manual --all-files` to update the other two.
+CI checks page weight with `pnpm run page-weight` (see [`MAINTAINING.md`](MAINTAINING.md#routine) for budgets). If you edit `CITATION.cff`, sync `codemeta.json` and `.zenodo.json` with `pnpm exec prek run citesync-write --stage manual --all-files`.
 
 Coding standards: [Biome](https://biomejs.dev) formats and lints everything, so run
-`pnpm run lint:fix` rather than formatting by hand. Comments say why, not what. A new
-dependency needs a licence the `pnpm run licenses` check allows.
+`pnpm run lint:fix` instead of formatting by hand. Comments say why, not what. A new
+dependency needs a licence that `pnpm run licenses` allows.
 
 Name the pull request like a commit, `type(scope): summary`, such as `fix(literature): sort
 by year`. The title becomes the squash commit.

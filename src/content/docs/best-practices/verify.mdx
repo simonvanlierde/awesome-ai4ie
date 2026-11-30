@@ -17,18 +17,18 @@ If you only do three things: run a [golden test](#golden-tests) (a check against
 
 ### AI-assisted coding
 
-- [ ] Did I read the actual diff, not only the chat summary of what changed?
-- [ ] Are units, defaults and thresholds still what I intended?
+- [ ] Did you read the actual diff, not only the chat summary of what changed?
+- [ ] Are units, defaults and thresholds still what you intended?
 - [ ] Does every imported package and function exist, and do what the AI claims?
-- [ ] Did I run it on a case with a known answer, not only check that it ran without errors?
+- [ ] Did you run it on a case with a known answer, not only check that it ran without errors?
 - [ ] If a coding agent did the work, could it edit the [golden tests](#golden-tests)? It shouldn't.
-- [ ] Have I seen the golden test fail on a planted error, such as a mass in tonnes instead of kg?
-- [ ] Did I read the agent's plan before it edited any file?
+- [ ] Have you seen the golden test fail on a planted error, such as a mass in tonnes instead of kg?
+- [ ] Did you read the agent's plan before it edited any file?
 - [ ] Did the full test suite run after the agent's last edit?
-- [ ] Did I check each cited claim against the primary source, not only that the DOI resolves?
-- [ ] If I didn't understand a change, did I ask for an explanation before accepting it?
-- [ ] Did I [log](#log-the-run) the run's model, tokens (the text units a provider bills by) and cost?
-- [ ] If an AI step runs inside the analysis, did I [score it on known answers](#score-an-ai-step) first?
+- [ ] Did you check each cited claim against the primary source, not only that the DOI resolves?
+- [ ] If you didn't understand a change, did you ask for an explanation before accepting it?
+- [ ] Did you [log](#log-the-run) the run's model, tokens (the text units a provider bills by) and cost?
+- [ ] If an AI step runs inside the analysis, did you [score it on known answers](#score-an-ai-step) first?
 
 ### Machine learning reproducibility
 
@@ -70,6 +70,8 @@ A script can run without errors and still be wrong by three orders of magnitude.
 unit swap (`kg` for `t`) or a swapped impact method turns this test red at once.
 
 ### Keep the agent away from the test
+
+*Skip this section if you run code yourself rather than using a coding agent that edits files and runs commands on its own; jump to [Review in a fresh session](#review-in-a-fresh-session) or [Claim ledger](#claim-ledger).*
 
 If a coding agent can edit both the model code and the tests, it can make a failing golden
 test pass by changing the expected number, loosening the tolerance, or skipping the test.
@@ -165,10 +167,13 @@ split between them is larger than chance. To detect a 20-point
 8. **Keep a held-out split** (questions you never tune the prompt on) outside the public
    repository, and run it only on a frozen prompt.
 
-For example, the [RaMa-Scene explorer eval](https://github.com/simonvanlierde/ramascene-explorer/tree/main/evals/ask)
+<details>
+<summary>Worked example: RaMa-Scene eval</summary>
+
+The [RaMa-Scene explorer eval](https://github.com/simonvanlierde/ramascene-explorer/tree/main/evals/ask)
 scores how well a model turns a question into an EXIOBASE scenario, a what-if change to
 products, regions or industries. Its first version had 8 reworded questions. Qwen3.8-27B got 6
-and Gemma-4-26B-A4B 3, with Wilson 95% intervals (the range of true rates the result is consistent with) of 0.41 to 0.93 and 0.14 to 0.69, and an exact
+and Gemma-4-26B-A4B 3, with Wilson 95% intervals of 0.41 to 0.93 and 0.14 to 0.69, and an exact
 McNemar p of 0.25 (if the two models were equally good, a split at least this lopsided would turn up one time in four): eight items can't rank two models. It also seemed to show Gemma missing 18 of
 153 label questions, 15 of them on one scenario family. They weren't misses. The scorer had
 changed since the run, from comparing names to comparing EXIOBASE products, and the logs still
@@ -181,6 +186,8 @@ McNemar p 0.003: equally good models would rarely split this unevenly). Gemma ag
 misses were the origin region, and four of them, in every model, came from one reading of
 "African producers". Count those as one finding, and fix the question or the gold answer
 before you rank models on them.
+
+</details>
 
 ## Claim ledger
 
@@ -229,7 +236,7 @@ runs a language model in a loop with tools: it reads files, edits code, runs com
 keeps going until it decides it is done. The **harness** is what you put around that loop:
 an instructions file, permissions, tests, and hooks.
 
-The maintainer's example repo, [ie-agent-harness](https://github.com/simonvanlierde/ie-agent-harness),
+My example repo, [ie-agent-harness](https://github.com/simonvanlierde/ie-agent-harness),
 is a small one to fork. It has a toy matrix LCA, a [golden test](#golden-tests) that checks
 it against one result worked out by hand, a short `AGENTS.md`, one skill and CI. A git hook refuses a commit
 that changes the golden tests unless its message has an `Approved-by:` trailer.
@@ -254,13 +261,11 @@ without the trailer. The trailer is a claim anyone can type, so a shared repo al
 - **Ask for a plan first.** A wrong emission factor or system boundary is easier to catch in
   a short plan than in a long diff.
 - **Give each agent its own [git worktree](https://git-scm.com/docs/git-worktree)** when you
-  run two at once, so their edits can't overwrite each other. That stops textual clashes
-  only: two patches that each pass can fail together. On constructed Django tasks this
-  happened in 97% of runs (one of 834 real pull request pairs), and telling each agent about
-  the other's change recovered 82% ([Xia et al.](https://arxiv.org/abs/2609.25396)).
-  On repository-construction tasks, parallel subagents raised hidden-test pass rates by only
-  about 1 to 5 points at up to 3.8 times
-  the cost of one agent ([Lyu et al.](https://arxiv.org/abs/2611.33893)).
+  run two at once, so their edits don't overwrite each other. Worktrees stop file clashes only:
+  two patches that each pass can still fail together unless each agent knows what the other
+  changed ([Xia et al.](https://arxiv.org/abs/2609.25396)), and parallel subagents added only
+  about 1 to 5 points on hidden tests at up to 3.8 times the cost of one agent
+  ([Lyu et al.](https://arxiv.org/abs/2611.33893)).
 - **Use hooks for rules without exceptions.** An `AGENTS.md` line is a request. A hook is a
   script the harness runs at a fixed point, such as before each edit, so it holds whatever the
   agent decides. For example: refuse writes under `tests/golden/`, or run the tests when the

@@ -209,7 +209,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
             if (res.status === 503 || res.status === 404) fallback.hidden = false;
             submitBtn.disabled = false;
             turnstile?.reset();
-            setStatus(payload.error ?? "Submission failed. Please try again or use GitHub Issues.");
+            setStatus(payload.error ?? "Submission failed. Try again or use GitHub Issues.");
             return;
           }
           form.reset();

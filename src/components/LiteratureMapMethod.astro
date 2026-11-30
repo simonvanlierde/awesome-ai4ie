@@ -43,10 +43,9 @@ const script = `${repoUrl}/blob/main/scripts/embed-literature.mjs`;
         does not decide which cluster a paper belongs to.
       </p>
       <p>
-        Each cluster is named for one IE field, topic or technique tag: among the tags on at least
-        a third of its papers, the one most over-represented compared with the whole list (failing
-        that, the most over-represented tag on two or more of its papers). A tie goes to an IE
-        field. Bigger clusters pick first, and a name a bigger cluster took goes to the next tag.
+        Each cluster is named for the tag most over-represented on its papers compared with the
+        whole list (requiring at least a third of the cluster, or two papers if none reaches a
+        third). Ties go to IE fields, and larger clusters pick first.
       </p>
       <p>
         A paper's closest points are mostly its closest papers, but the distance between two
@@ -55,9 +54,9 @@ const script = `${repoUrl}/blob/main/scripts/embed-literature.mjs`;
         on the map, and "(thin)" in Table 2.1, mark a cluster of fewer than {THIN_CLUSTER} papers.
       </p>
       <p>
-        The curators' tags only name the clusters and colour the points. A name is picked to fit
-        its cluster, so it always looks like agreement; Table 2.1 is the check: it shows how well
-        each cluster matches the curators' fields.
+        The curators' tags only name the clusters and colour the points. Cluster names are chosen to
+        fit each group, so check Table 2.1 to see how well each cluster lines up with the curators'
+        fields.
         {perCluster.length > 0 && (
           <>
             {" "}
@@ -66,10 +65,6 @@ const script = `${repoUrl}/blob/main/scripts/embed-literature.mjs`;
             {`"${perCluster[0].name}"`}.
           </>
         )}
-      </p>
-      <p>
-        A new paper joins the map when a maintainer runs <code>pnpm run embed</code>; contributors
-        need no keys.
       </p>
     </>
   ) : (

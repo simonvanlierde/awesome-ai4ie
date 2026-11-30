@@ -13,9 +13,8 @@ full taxonomy, [What can a machine actually see?](https://simonvanlierde.com/cv-
 ## Taxonomy at a glance
 
 Structure means the bill of components (BoC), which lists a product's parts and how they join.
-Other abbreviations: BoM (bill of materials), OCR (optical character recognition: reading text
-from images), VLM (vision-language model: answers questions about images), WEEE (waste
-electrical and electronic equipment) and mAP50 (detection accuracy, from 0 to 1 or as a percentage).
+Other table abbreviations: BoM (bill of materials), OCR (optical character recognition: reading
+text from images) and VLM (vision-language model: answers questions about images).
 
 P = partial, E = emerging but narrow, U = plausible but unvalidated (details below the table).
 
@@ -56,13 +55,14 @@ P = partial, E = emerging but narrow, U = plausible but unvalidated (details bel
   and is more general. But it flags that something is wrong, not how worn a unit is.
 
 **Demo:** the [zero-shot identification demo](/demos/#in-this-browser-zero-shot-identification-clip)
-runs the open-vocabulary part of this cell in your browser.
+runs open-vocabulary naming in your browser.
 
 ## Component-level tasks
 
 - **Structure / BoC (partial detection, emerging-but-narrow relations).** YOLOv8
-  segmented laptop components at 98.8% mAP50 on a test set of 56 images, drawn from
-  560 photos of three MacBook models <Cite id="zhangEvaluatingLargeLightweight2026" />. That study used
+  segmented laptop components at 98.8% mAP50 (detection accuracy, from 0 to 1 or as a percentage)
+  on a test set of 56 images, drawn from 560 photos of three MacBook models
+  <Cite id="zhangEvaluatingLargeLightweight2026" />. That study used
   controlled photos. Segmenters such as <Cite id="kirillovSegmentAnything2023">SAM</Cite>
   outline regions, so identifying parts needs information about their class.
   Single-photo methods such as <Cite id="liuSINGAPOSingleImage2025">SINGAPO</Cite> and
@@ -85,7 +85,8 @@ runs the open-vocabulary part of this cell in your browser.
   23-class in-the-wild baseline, one- or few-shot similarity given a region mask, and
   <Cite id="radfordLearningTransferableVisual2021">CLIP</Cite>-based recognition. CLIP is
   fragile when photos differ from its training data and when a part mixes materials. Only
-  one study measures composition from images: a pilot-scale sorter for shredded WEEE, using
+  one study measures composition from images: a pilot-scale sorter for shredded WEEE (waste
+  electrical and electronic equipment), using
   <Cite id="redmonYouOnlyLook2015">YOLO</Cite> (mAP50 ≈ 0.99 on recorded data)
   <Cite id="vogelgesangAutomatedMaterialFlow2025" />. It measures a mixed flow at a plant, not
   one intact product. The composition of hidden interior parts is an open gap.

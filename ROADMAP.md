@@ -14,7 +14,7 @@ Last reviewed: 2026-11-26
 ## Next
 
 - **More worked Agent Skills and demos.** Add skills under `skills/` and browser demos only where a workflow holds up on real industrial ecology tasks.
-- **Hosting with response headers.** Move deployment so the site can send `Strict-Transport-Security` and response-level Content Security Policy headers.
+- **Response-level CSP headers.** Serve the Content Security Policy as an HTTP response header on Cloudflare Workers instead of a `<meta>` tag (HSTS is already set).
 
 ## Not planned
 
