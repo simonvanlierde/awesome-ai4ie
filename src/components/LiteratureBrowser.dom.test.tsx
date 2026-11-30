@@ -503,7 +503,7 @@ describe("LiteratureBrowser with the map", () => {
       "4 of 4 entries, 3 on the map",
     );
     expect(document.querySelector(".lm-figure figcaption")?.textContent).toContain(
-      "1 paper is not placed yet and is not on the map.",
+      "1 paper is not on the map yet.",
     );
   });
 

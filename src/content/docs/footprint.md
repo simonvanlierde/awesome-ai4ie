@@ -4,12 +4,13 @@ description: The carbon footprint of one page view of this site and of one demo 
 ---
 
 This site is about AI in industrial ecology, so it applies one of the field's methods to
-itself: a carbon footprint estimate, set out in life cycle assessment (LCA) terms, of what it
-costs the climate to read it and to run its demo. The short answer: reading one page emits about %%fp:view%% CO₂e, and one demo run
-as much as about %%fp:viewsPerDemo%% page views. Each build computes the numbers, tables and
-figures from its own pages. Only the demo's file sizes, the median web page, the CI build's
-Eco CI figures and its grid factor are typed in. To run the same check on your own site, see
-[Check your own site](#check-your-own-site).
+itself: a carbon footprint estimate, in life cycle assessment (LCA) terms, of reading a page
+and running its demo. Reading one page emits about %%fp:view%% CO₂e, and one demo run emits as
+much as about %%fp:viewsPerDemo%% page views.
+
+Each build computes the numbers, tables and figures from its own pages. Only the demo's file
+sizes, the median web page, the CI build's Eco CI figures and its grid factor are typed in. To
+run the same check on your own site, see [Check your own site](#check-your-own-site).
 
 ## Result
 
@@ -152,7 +153,7 @@ Outside the boundary:
   CPUs, and the check and deploy jobs are not counted.
 - **Computing on the reader's device.** The model counts the device's energy per gigabyte
   received, not the energy of running the demo's model.
-- **Search, the MCP server, my own devices and the linked Hugging Face Spaces.** Search runs on
+- **Search, the MCP server, development machines and the linked Hugging Face Spaces.** Search runs on
   Workers AI, and only for queries of three or more words. The MCP server runs on Cloudflare
   Workers. The Spaces are demo apps that other people host. None of these is counted.
 
@@ -178,7 +179,7 @@ a reader presses Classify.
 - **Hosting.** The site runs on Cloudflare. The Green Web Foundation's
   [check](https://api.thegreenwebfoundation.org/api/v3/greencheck/ai4ie.org) lists Cloudflare as
   a green host, on the strength of Cloudflare's own reports. I have not checked those reports,
-  so the page shows both green-host cases rather than pick one.
+  so the page shows both green-host cases.
 - **Grid intensity.** The model uses a world average. Readers on cleaner or dirtier grids
   get less or more.
 - **The web median.** The Web Almanac counts every request a page makes while it loads.

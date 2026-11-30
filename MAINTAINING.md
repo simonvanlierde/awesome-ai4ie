@@ -34,26 +34,8 @@ Find suggestions under the `entry` label and other on-site submissions under
   doesn't check README.md or this file. Publishers that block crawlers answer 403 or 429, and
   the check counts those as fine.
 - **Map topics.** After adding entries, run `pnpm run literature-meta` and commit
-  `src/data/literature-meta.json`: each entry's OpenAlex id and primary topic, which colour the
-  map's OpenAlex topic colouring. OpenAlex data is CC0; the file holds only a hash of each abstract.
-  `pnpm run embed` fetches the abstracts live to place the papers.
-- **Weekly candidates.** Every Monday [`candidates.yml`](.github/workflows/candidates.yml) asks
-  OpenAlex for new papers that pair an AI term with an industrial-ecology term. In the core
-  industrial-ecology journals, a method term alone is enough. It adds up to 25 leads to
-  `src/data/candidates.yaml` on the `openalex-candidates` branch, with one open pull request.
-  Each run comments its counts there, and warns when its leads score low.
-  Each lead carries a `score` (closeness to listed papers minus closeness to rejected leads,
-  from a small local embedding model), the ids of its `near`est listed papers, and the tags
-  those share as `hints`. Open leads come first, best score first, and every run re-scores
-  them. Leads below the score of the least typical 6% of listed papers are left out. For
-  each lead, read the paper against the scope in [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-paper-an-application-or-a-resource):
-  add it to `literature.yaml` and set `status: listed`, or set `status: rejected` with a
-  one-line `why`. Keep rejected leads, so the job never proposes them
-  again. A pull request opened by the workflow token starts no checks: close and reopen it to
-  run CI, then merge. The `OPENALEX_API_KEY` secret is optional (a free key from
-  openalex.org/settings/api raises the daily budget). The repository setting *Allow GitHub Actions to
-  create and approve pull requests* (Settings, Actions, General) must be on. To catch up on a
-  longer gap, run `node scripts/openalex-candidates.mjs --since <date> --limit <n>` locally.
+  `src/data/literature-meta.json` (used for the map's OpenAlex topic colouring; see `ARCHITECTURE.md` for details).
+- **Cited figures.** Run `pnpm run cited-figures -- --notes <dir>` against a folder of `@<citekey>.md` reading notes to list numbers not yet checked in notes (only text between `%% begin obsidian notes %%` and `%% end obsidian notes %%` counts).
 - **Meaning search quality.** After changing `src/data/search-eval.yaml`, the embedding model or
   `MIN_SCORE`, run `pnpm run embed && pnpm run search-eval` with `CLOUDFLARE_ACCOUNT_ID` and
   `CLOUDFLARE_API_TOKEN` (a token with Workers AI: Read) set. Tune `MIN_SCORE` on the tuning
@@ -85,6 +67,16 @@ Find suggestions under the `entry` label and other on-site submissions under
 - **Social card.** `public/og.png` is a picture of the logo, the title, the site description and Fig. 1, so it goes stale when
   any of them changes. Rebuild it with `pnpm run build`, `pnpm exec astro preview`
   and then `pnpm run og-card`, and commit the PNG. The `?v=` hash in the og:image URL is computed from the PNG at build time, so there is nothing to bump.
+
+### Weekly paper candidates
+
+Every Monday [`candidates.yml`](.github/workflows/candidates.yml) queries OpenAlex and adds up to 25 leads to `src/data/candidates.yaml` on the `openalex-candidates` branch (see [`scripts/openalex-candidates.mjs`](scripts/openalex-candidates.mjs) for scoring and filtering).
+
+1. Read each open lead against the [scope rules](CONTRIBUTING.md#adding-a-paper-an-application-or-a-resource).
+2. Add accepted papers to `src/data/literature.yaml` and set `status: listed`; otherwise set `status: rejected` with the rule it fails as `why`. Keep rejected leads so the job doesn't propose them again.
+3. Close and reopen the workflow's pull request so CI runs, then merge.
+
+The `OPENALEX_API_KEY` secret is optional (raises the daily budget), and *Allow GitHub Actions to create and approve pull requests* must be enabled in repo settings. To catch up locally, run `node scripts/openalex-candidates.mjs --since <date> --limit <n>`.
 
 ## What's tied to the owner's account
 

@@ -3,7 +3,7 @@ title: Accessibility statement
 description: What the AI4IE site does for accessibility, what is checked and how to report a problem.
 ---
 
-This page covers [ai4ie.org](https://ai4ie.org). Simon van Lierde builds the site and is
+This page covers [ai4ie.org](https://ai4ie.org). I (Simon van Lierde) build the site and am
 responsible for this page.
 
 ## How accessible the site is
@@ -39,7 +39,7 @@ These checks run on every proposed change:
 You can read the pages with JavaScript off. Turn it on to use the filters, map
 explorer and demos.
 
-## Tell us about a problem
+## Report a problem
 
 If part of the site is hard or impossible for you to use, email
 [code@duinlab.nl](mailto:code@duinlab.nl). Say what you tried to do, what happened, and which

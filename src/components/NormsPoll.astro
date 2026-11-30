@@ -10,7 +10,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
 <norms-poll class="norms-poll not-content" data-turnstile-site-key={siteKey}>
   <form class="np-form" hidden novalidate>
     <fieldset class="np-fieldset">
-      <legend class="np-legend">Select the checks you think should be norms in IE work (pick any number)</legend>
+      <legend class="np-legend">Checks to adopt as IE norms (select any)</legend>
       <ul class="np-list">
         {
           POLL_OPTIONS.map((opt) => (
@@ -133,7 +133,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
       const saved = readSavedChoices();
       if (saved.length > 0) {
         markVoted(saved);
-        status.textContent = "Your vote is saved in this browser. Live counts are shown above.";
+        status.textContent = "Your vote is saved in this browser.";
       }
 
       const init = async () => {
@@ -192,7 +192,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
           if (!res.ok) {
             submitBtn.disabled = false;
             turnstile?.reset();
-            status.textContent = payload.error ?? "Could not record your vote. Please try again.";
+            status.textContent = payload.error ?? "Could not record your vote. Try again.";
             return;
           }
           saveChoices(choices);

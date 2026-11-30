@@ -152,8 +152,8 @@ export function MapKey({ legend }: { legend?: Legend }) {
           )}
         </ul>
         <p className="lm-key-note">
-          In this colouring every mark is a disc, so colour is the only cue. The filters above pick
-          out papers by technique or topic.
+          Every mark is a disc in this view; use the filters above to isolate one technique or
+          topic.
         </p>
       </>
     );

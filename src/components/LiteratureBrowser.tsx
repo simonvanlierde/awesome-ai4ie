@@ -486,10 +486,9 @@ export default function LiteratureBrowser({
           <figcaption>
             <b>Fig. 2.1</b> Papers placed by the meaning of their title and abstract: nearby papers
             read alike; the axes have no unit. Colour shows each paper's IE field, or the technique
-            or topic you pick; it was added after the layout, so it checks the map rather than
-            shaping it.
+            or topic you pick. Tags do not affect where papers sit on the map.
             {unplaced > 0 &&
-              ` ${unplaced} ${unplaced === 1 ? "paper is" : "papers are"} not placed yet and ${unplaced === 1 ? "is" : "are"} not on the map.`}{" "}
+              ` ${unplaced} ${unplaced === 1 ? "paper is" : "papers are"} not on the map yet.`}{" "}
             <a href="#how-the-map-is-made">How the map is made</a>
           </figcaption>
         </figure>
@@ -568,8 +567,8 @@ export default function LiteratureBrowser({
             setLimit(visible + PAGE_SIZE);
           }}
         >
-          Show {Math.min(PAGE_SIZE, shown.length - visible)} more ({shown.length - visible} not
-          shown)
+          Show {Math.min(PAGE_SIZE, shown.length - visible)} more ({shown.length - visible}{" "}
+          remaining)
         </button>
       )}
       {shown.length === 0 && (
@@ -736,7 +735,7 @@ function EvidenceBlock({
           </dd>
           <dt>Provenance</dt>
           <dd>{dataset.provenance}</dd>
-          <dt>Modality</dt>
+          <dt>Data type</dt>
           <dd>{dataset.modality}</dd>
           <dt>Access</dt>
           <dd>{dataset.access}</dd>
@@ -751,7 +750,7 @@ function EvidenceBlock({
           <dd>{task.target}</dd>
           <dt>Scope</dt>
           <dd>{task.scope}</dd>
-          <dt>Split / validation</dt>
+          <dt>How it was tested</dt>
           <dd>{task.split}</dd>
           <dt>Metric</dt>
           <dd>{task.metric}</dd>
@@ -780,7 +779,7 @@ function EvidenceBlock({
           </dd>
           <dt>Revision</dt>
           <dd>{method.revision}</dd>
-          <dt>Model / checkpoint</dt>
+          <dt>Model used</dt>
           <dd>{method.model}</dd>
         </dl>
       </section>

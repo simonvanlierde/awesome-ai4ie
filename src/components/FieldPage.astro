@@ -57,6 +57,16 @@ const parts = sections.map((s) => {
 }
 
 {
+  apps.length > 0 && (
+    <p class="field-stage-key">
+      Maturity labels: <em>Early studies</em> (reviews, one study or a prototype),{" "}
+      <em>Tested in research studies</em> (several studies or a benchmark) and{" "}
+      <em>Applied to real data</em> (checked at scale against an independent reference).
+    </p>
+  )
+}
+
+{
   sections.length > 1 && (
     <nav class="field-jump" aria-label="AI techniques on this page">
       <ul>

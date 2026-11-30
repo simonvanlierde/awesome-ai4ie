@@ -31,9 +31,9 @@ flowchart TD
 
 ## Code layout
 
-- `src/data/`: curated YAML data (`literature.yaml`, `applications.yaml`, `resources.yaml`), citation cache (`citations.json`), `literature-meta.json` (each entry's OpenAlex id, primary topic and abstract hash; OpenAlex data is CC0, and no abstract text is stored; `pnpm run literature-meta` rewrites it), tag vocabulary (`vocabulary.yaml`, with the labels the code imports in `vocabulary.gen.ts` and `tags.ts`) and Zod schemas (`schemas.ts`).
-- `src/lib/`: `skos.ts` (the vocabulary as SKOS), `footprint.mjs` (the footprint page's numbers) and pure helpers for citations, RSS feed, URLs, resource lists, Sankey geometry, chapter checks and stall detection; `litmap.ts` lays out the literature map at build time from each paper's own title and abstract (the gitignored `literature-map-vectors.json`, written by `pnpm run embed` with the abstract fetched live from OpenAlex; the tags colour the points and never shape the layout) (t-SNE and k-means from the `@saehrimnir/druidjs` dev dependency, never shipped to the browser).
-- `src/components/`: static components (`AppList.tsx`, `TagChips.tsx`, `Resources.astro`), three React islands (`LiteratureBrowser.tsx`, `ApplicationsExplorer.tsx`, `ZeroShotDemo.tsx`) and their filter and pivot helpers. `LiteratureMapPlot.tsx` draws the literature map inside the literature browser (each mark a link until the island hydrates), `LiteratureMapTable.astro` its clusters as a table; `litMapNav.ts` holds its pointer and arrow-key logic.
+- `src/data/`: curated YAML data (`literature.yaml`, `applications.yaml`, `resources.yaml`), citation cache (`citations.json`), `literature-meta.json` (OpenAlex id, primary topic and abstract hash; CC0, no abstract text stored; updated via `pnpm run literature-meta`), tag vocabulary (`vocabulary.yaml`, `vocabulary.gen.ts`, `tags.ts`) and Zod schemas (`schemas.ts`).
+- `src/lib/`: `skos.ts` (SKOS export), `footprint.mjs` (footprint numbers), `litmap.ts` (build-time t-SNE and k-means layout from `pnpm run embed` vectors, using `@saehrimnir/druidjs` at build time only), and pure helpers for citations, RSS, URLs, resource lists, Sankey geometry and chapter checks.
+- `src/components/`: static components (`AppList.tsx`, `TagChips.tsx`, `Resources.astro`), three React islands (`LiteratureBrowser.tsx`, `ApplicationsExplorer.tsx`, `ZeroShotDemo.tsx`), and the literature map components (`LiteratureMapPlot.tsx`, `LiteratureMapTable.astro`, `litMapNav.ts`).
 - `src/plugins/`: Markdown and HTML build plugins, plus `csp-inline-scripts.mjs` and `footprint.mjs` (fills the footprint page at `astro:build:done`).
 - `src/content/docs/`: guide pages in Markdown and MDX.
 - `worker/`: the Cloudflare Worker: `/api/search`, `/api/contribute` (`contribute.ts`), `/api/poll` (`poll.ts`), the MCP server (`mcp.ts`) and the shared search and rate-limit code (`search.ts`).
@@ -58,7 +58,7 @@ in one transaction.
 
 4. **Worker endpoints (`/api/search`, `/mcp`, `/api/contribute`, `/api/poll`).**
    - *Threats:* spending the Workers AI allowance, issue spam, poll flooding, cross-site calls from a browser page, and oversized input.
-   - *Countermeasures:* search and `/mcp` share per-IP (per /64 for IPv6) and location-wide rate limits and cap queries at 300 characters; `/mcp` checks browser Origin and refuses JSON-RPC batches. `POST /api/contribute` and `POST /api/poll` share per-IP and location-wide rate limits. Both validate submissions and require Cloudflare Turnstile. Contribution requests require a GitHub Issues token and reject a separate email field. Poll requests require the `POLL` binding and the Turnstile secret. The poll stores only totals.
+   - *Countermeasures:* Read endpoints (`/api/search` and `/mcp`) share per-IP (per /64 for IPv6) and location-wide rate limits and cap queries at 300 characters; `/mcp` also checks browser `Origin` and refuses JSON-RPC batches. Write endpoints (`POST /api/contribute` and `POST /api/poll`) share their own rate limits, validate payloads and require Cloudflare Turnstile; contributions also require `GITHUB_ISSUES_TOKEN` and reject email fields, and the poll requires the `POLL` Durable Object binding and stores only totals.
 
 ### Residual risks and non-goals
 
