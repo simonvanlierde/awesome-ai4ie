@@ -9,6 +9,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A footprint page: the carbon footprint of one page view and of one CLIP demo run,
+  set out in life cycle assessment terms, with numbers, tables and figures computed from each build.
+  Figures compare a page view, 1,000 page views and a demo run, split a page view by asset
+  type, and show the pages heavier than the rest against their weight budgets. A table adds
+  the median web page.
 - A map of the literature over the reading list: papers laid out by the meaning of their
   own title and abstract (t-SNE, abstracts from OpenAlex), in named clusters. On `/literature/`
   a "Colour by" control recolours the points by IE field, AI technique or OpenAlex topic.
@@ -97,6 +102,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Figures and tables are numbered by chapter, so no two share a label: the demos are
   Fig. 5.1 and Fig. 5.2 (were Fig. 2 and Fig. 3), and the computer vision table is Table 5.1.
   `pnpm run figure-numbers` checks the built site for repeated, skipped or dangling labels.
+- The page-weight budget counts decimal kB (1 kB = 1,000 bytes). The default budget rises from
+  220 to 225 kB and the per-page overrides rise to match. The 404 page and redirect stubs are
+  no longer weighed, since readers do not view them.
 - Plainer copy across the site: ML terms are explained where a reader first meets them,
   long sentences are split, and each field page's intro no longer repeats the maturity
   calls listed below it.

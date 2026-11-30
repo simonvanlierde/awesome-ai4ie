@@ -140,6 +140,10 @@ jobs:
           jq -e '(.applications | length > 0) and (.resources | length > 0) and (.skills | length > 0)
             and all(.applications[]; .id and .name and .ie and .ml and .href)
             and all(.resources[]; .id and .title and .url and .kind and .ie and .topic)' dist/mcp-data.json
+      - name: Footprint page has no unfilled tokens
+        # grep exits 1 when nothing matches and 2 on an error; only 1 passes. `|| rc=$?` keeps
+        # bash -e from stopping on the expected 1.
+        run: "test -d dist && { rc=0; grep -rq '%%fp:' dist/ || rc=$?; test \"$rc\" -eq 1; }"
       - name: Page weight budget
         run: pnpm run page-weight
       - name: Figure and table numbers
