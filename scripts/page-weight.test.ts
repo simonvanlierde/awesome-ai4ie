@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -78,4 +79,18 @@ test("the CLI names a missing asset, and says when dist/ itself is missing", () 
     "missing asset: /_astro/gone.css in index.html (check basePath)",
   );
   expect(missing.stderr).not.toContain("No dist/ folder");
+});
+
+test("the CLI exits 0 under budget and 1 with the page over it", () => {
+  const script = fileURLToPath(new URL("./page-weight.mjs", import.meta.url));
+  const cwd = mkdtempSync(join(tmpdir(), "pw-"));
+  const run = () => spawnSync(process.execPath, [script], { cwd, encoding: "utf8" });
+  mkdirSync(join(cwd, "dist/big"), { recursive: true });
+  writeFileSync(join(cwd, "dist/index.html"), "<p>tiny</p>");
+  expect(run()).toMatchObject({ status: 0 });
+  // Random base64 barely compresses: about 300 kB gzipped, over any budget.
+  writeFileSync(join(cwd, "dist/big/index.html"), randomBytes(300_000).toString("base64"));
+  const over = run();
+  expect(over.status).toBe(1);
+  expect(over.stderr).toContain("over budget: big/index.html");
 });

@@ -122,7 +122,7 @@ test("the median of an even page count is the mean of the two middle pages", () 
 test("the page table lists every page with its budget and CO2e", () => {
   const html = pageTable(footprint(rows), "a/index.html");
   // Injected after the build, so it carries the focus and name rehypeFocusableTables would add.
-  expect(html).toMatch(/^<table tabindex="0" aria-label="Every page by weight, heaviest first">/);
+  expect(html).toMatch(/^<table tabindex="0" aria-labelledby="table-a-2">/);
   expect(html.match(/<tr>/g)).toHaveLength(3);
   expect(html).toContain("<td>/b/</td><td>300</td><td>400</td><td>36–44</td>");
   expect(html).toContain("<td>/a/ (this page)</td>");
@@ -153,7 +153,9 @@ test("parts are the mean page view by asset type, largest first, as shares of th
     "JavaScript",
     "12%",
   ]);
-  expect(partsFigure(f)).toContain('>Fonts</span><span class="fp-val">100 kB, 80%<');
+  expect(partsFigure(f)).toContain(
+    '>Fonts</span><span class="sr-only">: </span><span class="fp-val">100 kB, 80%<',
+  );
   const small = footprint([{ page: "a.html", kb: 200, parts: { ...parts(199, 0), html: 1 } }]);
   expect(partsFigure(small)).toContain(">1 kB, 0.5%<");
 });

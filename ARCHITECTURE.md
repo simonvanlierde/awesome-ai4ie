@@ -1,6 +1,6 @@
 # Architecture
 
-Last reviewed: 2026-11-21
+Last reviewed: 2026-11-30
 
 Astro and Starlight build the static site. Cloudflare Workers serves it at <https://ai4ie.org/>
 and handles `/api/search`, `/mcp`, `/api/contribute` and `/api/poll`. GitHub Pages
@@ -17,6 +17,8 @@ flowchart TD
     Schemas --> Astro
     Plugins["Remark/Rehype + csp-inline-scripts"] --> Astro
     Astro --> Dist["Static HTML, CSS and JS (dist/)"]
+    Dist -->|astro:build:done| Footprint["Footprint numbers (src/plugins/footprint.mjs)"]
+    Footprint -->|fills the footprint page| Dist
     Dist --> Pages["GitHub Pages (static mirror)"]
     Dist --> Worker["Cloudflare Worker (ai4ie.org)"]
     Worker -->|static pages| Browser["Visitor browser"]

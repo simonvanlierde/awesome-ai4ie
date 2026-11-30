@@ -1,7 +1,7 @@
 /**
  * Fill the footprint page's `%%fp:name%%` tokens from the built site's page weights.
  * Runs at `astro:build:done`, before Pagefind indexes the pages, so the numbers come from
- * this build and cannot go stale.
+ * this build and cannot go stale. `astro dev` shows the raw tokens: only a build fills them.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";

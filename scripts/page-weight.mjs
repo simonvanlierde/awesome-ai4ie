@@ -110,14 +110,8 @@ async function weigh(page, root) {
   const html = await readFile(`${root}/${page}`, "utf8");
   const seen = new Set(extractAssets(html));
   const queue = [...seen];
-  const parts = {
-    html: await gzipped(`${root}/${page}`),
-    css: 0,
-    js: 0,
-    fonts: 0,
-    images: 0,
-    other: 0,
-  };
+  const parts = Object.fromEntries(["html", ...KINDS.map(([k]) => k), "other"].map((k) => [k, 0]));
+  parts.html = await gzipped(`${root}/${page}`);
   while (queue.length) {
     const url = queue.shift();
     const file = toDist(url, basePath, root);

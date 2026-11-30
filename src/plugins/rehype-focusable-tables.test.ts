@@ -53,4 +53,12 @@ describe("rehypeFocusableTables names", () => {
     });
     expect(table.properties).toMatchObject({ ariaLabelledBy: "table-4-1" });
   });
+
+  it("handles the raw HTML paragraph a .md page produces", () => {
+    const p = { type: "raw", value: '<p class="table-title"><b>Table A.1</b> Cases</p>' };
+    const table = el("table");
+    rehypeFocusableTables()(el("root", {}, [p, table]));
+    expect(p.value).toBe('<p id="table-a-1" class="table-title"><b>Table A.1</b> Cases</p>');
+    expect(table.properties).toMatchObject({ ariaLabelledBy: "table-a-1" });
+  });
 });

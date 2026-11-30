@@ -99,6 +99,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The page-weight budget counts decimal kB (1 kB = 1,000 bytes). The default budget rises from
+  220 to 225 kB and the per-page overrides rise to match. The 404 page and redirect stubs are
+  no longer weighed, since readers do not view them.
 - Plainer copy across the site: ML terms are explained where a reader first meets them,
   long sentences are split, and each field page's intro no longer repeats the maturity
   calls listed below it.

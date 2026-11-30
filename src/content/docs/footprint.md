@@ -7,7 +7,8 @@ This site is about AI in industrial ecology, so it applies one of the field's me
 itself: a carbon footprint estimate, set out in life cycle assessment (LCA) terms, of what it
 costs the climate to read it and to run its demo. The short answer: reading one page emits about %%fp:view%% CO₂e, and one demo run
 as much as about %%fp:viewsPerDemo%% page views. Each build computes the numbers, tables and
-figures from its own pages. Only the demo's file sizes and the median web page are typed in. To run the same check on your own site, see
+figures from its own pages. Only the demo's file sizes, the median web page, the CI build's
+Eco CI figures and its grid factor are typed in. To run the same check on your own site, see
 [Check your own site](#check-your-own-site).
 
 ## Result
@@ -34,8 +35,8 @@ own uncertainty is not quantified and is likely larger (see [Uncertainty](#uncer
 <figcaption>
 
 **Fig. A.1** Grams of CO₂e for one page view, 1,000 page views and one demo run, on one linear
-scale. At this scale one page view is a hairline. Solid <span class="fp-key" aria-hidden="true"></span>:
-the estimate for a green host. Faded <span class="fp-key fp-key--high" aria-hidden="true"></span>:
+scale. At this scale one page view is a hairline. Solid part <span class="fp-key" aria-hidden="true"></span>:
+the estimate for a green host; faded part <span class="fp-key fp-key--high" aria-hidden="true"></span>:
 what a host that is not green adds.
 Source: [`src/lib/footprint.mjs`](repo:blob/main/src/lib/footprint.mjs) on this build's page weights.
 
@@ -89,7 +90,7 @@ over it. Source: [`scripts/page-weight.mjs`](repo:blob/main/scripts/page-weight.
 
 <details class="fp-all">
 <summary>All %%fp:pages%% pages</summary>
-<p class="table-title"><b>Table A.2</b> Every page by weight, heaviest first</p>
+<p class="table-title" id="table-a-2"><b>Table A.2</b> Every page by weight, heaviest first</p>
 %%fp:pageTable%%
 </details>
 
@@ -142,9 +143,13 @@ boundary list below).
 
 Outside the boundary:
 
-- **CI builds.** Eco CI estimates the build job at about 600 J, 0.04 g CO₂e from electricity
-  at the Dutch grid's 262 g/kWh and 0.07 to 0.08 g with embodied emissions, about 3 to 4 page
-  views; its model fits only some hosted CPUs, and the check and deploy jobs are not counted.
+- **CI builds.** As of 2026-11-30, [Eco CI](repo:blob/main/.github/workflows/ci.yml) estimates
+  the build job at about 710 J, 0.05 g CO₂e from electricity and 0.09 g with embodied
+  emissions, about 4 to 5 page views
+  ([CI run](https://github.com/simonvanlierde/awesome-ai4ie/actions/runs/46445529087)).
+  The electricity uses the Dutch grid's 262 g/kWh, a location-based 2025 average from
+  [Electricity Maps](https://app.electricitymaps.com/zone/NL). Its model fits only some hosted
+  CPUs, and the check and deploy jobs are not counted.
 - **Computing on the reader's device.** The model counts the device's energy per gigabyte
   received, not the energy of running the demo's model.
 - **Search, the MCP server, my own devices and the linked Hugging Face Spaces.** Search runs on

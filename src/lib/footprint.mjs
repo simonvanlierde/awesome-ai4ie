@@ -4,6 +4,7 @@
  * is the Sustainable Web Design model, version 4, in CO2.js (@tgwf/co2).
  */
 import { co2 } from "@tgwf/co2";
+import { esc } from "./feed.ts";
 
 // Decimal units, as page-weight.mjs reports them: 1,000 views of 190 kB make 190 MB.
 const KB = 1e3;
@@ -161,10 +162,7 @@ export function footprintTokens(f, self = "footprint/index.html") {
   };
 }
 
-const SPECIAL = /[&<>"]/g;
 const INDEX_HTML = /index\.html$/;
-const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
-const esc = (s) => String(s).replace(SPECIAL, (c) => ESC[c]);
 // Whole percents, one decimal under 2% so a small part does not read as 0%.
 const share = (x, total) => {
   const p = (x / total) * 100;
@@ -176,7 +174,7 @@ const urlOf = (page) => (page === "index.html" ? "/ (home)" : `/${page.replace(I
 /** One bar row: the name and value as text, the bar hidden from screen readers. */
 const row = (name, value, track, cls = "") =>
   `<li${cls && ` class="${cls}"`}><span class="fp-name">${name}</span>` +
-  `<span class="fp-val">${value}</span>` +
+  `<span class="sr-only">: </span><span class="fp-val">${value}</span>` +
   `<span class="fp-track" aria-hidden="true">${track}</span></li>`;
 
 const pageName = (r, self) => esc(urlOf(r.page)) + (r.page === self ? " (this page)" : "");
@@ -236,8 +234,8 @@ export function pageTable(f, self) {
     .join("");
   return (
     // Injected after the build, so rehypeFocusableTables never sees it: focusable for
-    // keyboard scrolling at phone width, named after its Table A.2 title.
-    '<table tabindex="0" aria-label="Every page by weight, heaviest first"><thead><tr><th>Page</th><th>Weight (kB)</th><th>Budget (kB)</th>' +
+    // keyboard scrolling at phone width, named by its Table A.2 title (id set in footprint.md).
+    '<table tabindex="0" aria-labelledby="table-a-2"><thead><tr><th>Page</th><th>Weight (kB)</th><th>Budget (kB)</th>' +
     `<th>CO₂e per view (mg)</th></tr></thead><tbody>${body}</tbody></table>`
   );
 }
