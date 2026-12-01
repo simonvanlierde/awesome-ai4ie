@@ -16,7 +16,7 @@ Planned work is in [ROADMAP.md](ROADMAP.md).
 ## Who has access
 
 - **Repository:** only I have write and admin access, plus Renovate (monthly dependency updates; see [MAINTAINING.md](MAINTAINING.md#routine)). Other contributors send changes as pull requests.
-- **Hosting and domain:** CI deploys `main` to Cloudflare Workers (which serves <https://ai4ie.org/>, `/api/search`, `/mcp`, `/api/contribute` and `/api/poll`) and to GitHub Pages as a static mirror. Only I have access to the Cloudflare account for the Worker and domain DNS. If the Cloudflare account lapses, the GitHub Pages mirror still serves the static pages, without meaning search, the MCP server, the poll or the on-site form.
+- **Hosting and domain:** CI deploys `main` to Cloudflare Workers (which serves <https://ai4ie.org/>, `/api/search`, `/mcp`, `/api/contribute` and `/api/poll`). Only I have access to the Cloudflare account for the Worker and domain DNS. If the Cloudflare account lapses, the site goes down until someone redeploys the static build.
 
 ## Adopting the site
 

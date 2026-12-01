@@ -3,8 +3,7 @@
 Last reviewed: 2026-11-30
 
 Astro and Starlight build the static site. Cloudflare Workers serves it at <https://ai4ie.org/>
-and handles `/api/search`, `/mcp`, `/api/contribute` and `/api/poll`. GitHub Pages
-serves a static mirror.
+and handles `/api/search`, `/mcp`, `/api/contribute` and `/api/poll`.
 The site has no accounts or analytics. See the [privacy page](src/content/docs/privacy.md) for
 request logs, browser storage, and public submissions.
 
@@ -19,7 +18,6 @@ flowchart TD
     Astro --> Dist["Static HTML, CSS and JS (dist/)"]
     Dist -->|astro:build:done| Footprint["Footprint numbers (src/plugins/footprint.mjs)"]
     Footprint -->|fills the footprint page| Dist
-    Dist --> Pages["GitHub Pages (static mirror)"]
     Dist --> Worker["Cloudflare Worker (ai4ie.org)"]
     Worker -->|static pages| Browser["Visitor browser"]
     Worker -->|/api/search, /mcp search_papers| AI["Workers AI (question embedding)"]
@@ -62,5 +60,4 @@ in one transaction.
 
 ### Residual risks and non-goals
 
-- GitHub Pages controls the response headers on the static mirror.
 - Embedded Hugging Face Spaces on demo pages run in third-party iframes under Hugging Face's own origin.
