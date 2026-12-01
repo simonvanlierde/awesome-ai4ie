@@ -40,4 +40,3 @@ In scope:
 Out of scope:
 
 - A problem in a dependency that doesn't affect this project. Report it upstream.
-- A response header that GitHub Pages controls on the static mirror.

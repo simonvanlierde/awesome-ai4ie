@@ -36,9 +36,8 @@ application has a demo, the map links to it.
 
 ## Capabilities and Constraints
 
-- Astro with Starlight, deployed to GitHub Pages at ai4ie.org (`domain` in `src/site.ts`), which sets no
-  headers. A Cloudflare Worker serves the same build with `/api/search` and a read-only `/mcp`,
-  and takes over ai4ie.org at the cut-over.
+- Astro with Starlight, served at ai4ie.org (`domain` in `src/site.ts`) by a Cloudflare Worker
+  with `/api/search` and a read-only `/mcp`.
 - Three React islands: the literature browser, the applications explorer, and an in-browser
   CLIP zero-shot demo that loads transformers.js from cdn.jsdelivr.net and a model from
   huggingface.co only on demand.
