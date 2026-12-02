@@ -2,8 +2,8 @@ name: CI & Deploy
 
 # Pull requests run lint, type check, tests and build, and an open, non-draft pull
 # request from this repo gets a Cloudflare Preview (preview-retire.yml deletes it).
-# Pushes to main also deploy, only after check and build pass (`needs:`): to GitHub
-# Pages, which serves ai4ie.org, and to the Worker on workers.dev.
+# Pushes to main also deploy to the Worker, which serves ai4ie.org, only after check
+# and build pass (`needs:`).
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -104,7 +104,7 @@ jobs:
           # Optional: the embed step reads each abstract from OpenAlex, and a key lifts its daily limit.
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: pnpm run embed
-      # Builds the Astro site (also validates internal links) and uploads the Pages artifact.
+      # Builds the Astro site (also validates internal links) and uploads dist/ as the github-pages artifact.
       - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         env:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
@@ -150,7 +150,7 @@ jobs:
         run: pnpm run figure-numbers
       # The vocabulary against SkoHub Vocabs' SHACL shape, pinned to a commit of
       # skohub-io/skohub-shapes. pyshacl exits 1 on a violation.
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: false
           version: "0.13.9"
@@ -199,24 +199,6 @@ jobs:
           # A re-run attempt replaces the earlier attempt's file instead of failing on the name.
           overwrite: true
 
-  deploy:
-    needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
-
   deploy-workers:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -233,7 +215,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-pnpm
-      # The build job's Pages artifact: dist/ as one tar file.
+      # The build job's artifact: dist/ as one tar file.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: github-pages
@@ -296,7 +278,7 @@ jobs:
           persist-credentials: false
       - uses: $/.github/actions/setup-pnpm
         if: steps.policy.outputs.deploy == 'true'
-      # The build job's Pages artifact: dist/ as one tar file.
+      # The build job's artifact: dist/ as one tar file.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.policy.outputs.deploy == 'true'
         with:

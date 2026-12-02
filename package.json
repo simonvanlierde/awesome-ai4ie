@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "private": true,
-  "packageManager": "pnpm@11.28.13",
+  "packageManager": "pnpm@11.29.0",
   "license": "MIT AND CC-BY-4.0",
   "engines": {
     "node": ">=26"
@@ -47,12 +47,12 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.0",
     "@biomejs/biome": "2.6.8",
-    "@fontsource-variable/archivo": "^5.3.0",
-    "@fontsource-variable/martian-mono": "^5.2.7",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
-    "@huggingface/transformers": "^4.3.2",
+    "@fontsource-variable/archivo": "5.3.0",
+    "@fontsource-variable/martian-mono": "5.3.0",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@huggingface/transformers": "4.3.2",
     "@j178/prek": "0.5.11",
-    "@saehrimnir/druidjs": "^0.10.0",
+    "@saehrimnir/druidjs": "0.10.0",
     "@tgwf/co2": "0.19.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
@@ -64,6 +64,6 @@
     "starlight-links-validator": "0.27.0",
     "typescript": "6.0.3",
     "vitest": "5.1.1",
-    "wrangler": "^4.162.0"
+    "wrangler": "4.167.0"
   }
 }

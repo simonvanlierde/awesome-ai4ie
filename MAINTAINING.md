@@ -81,14 +81,13 @@ The `OPENALEX_API_KEY` secret is optional (raises the daily budget), and *Allow 
 ## What's tied to the owner's account
 
 GitHub moves the issues, pull requests, history and secrets with the repo and redirects the
-old repository URLs. The GitHub Pages mirror URL needs its own check
+old repository URLs
 ([GitHub's transfer guide](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository)).
 Check the rest after a move.
 
 | What | Where | After a move |
 | --- | --- | --- |
 | Cloudflare Worker | Cloudflare dashboard, Worker bindings, secrets, and custom domain | Check the deploy credentials and domain. Keep the poll's Durable Object storage. |
-| GitHub Pages mirror | Settings → Pages, source "GitHub Actions" | Check the static mirror URL. |
 | Branch rules (`protect-main`) | Settings → Rules | Check they came across. They require the `check` and `build` jobs and block force pushes and deletion. Admins can bypass them. |
 | Code scanning (CodeQL) | Settings → Code security | Check it's still on. |
 | Renovate | The Renovate GitHub app, installed per account | Install the app on the new owner and give it this repo. Keep Dependabot alerts on: Renovate reads them. |
@@ -100,8 +99,7 @@ the repo's "Website" field.
 
 ## Setting up a custom domain
 
-Cloudflare Workers serves `ai4ie.org`, including `/api/*` and `/mcp`. CI also deploys a
-static mirror to GitHub Pages.
+Cloudflare Workers serves `ai4ie.org`, including `/api/*` and `/mcp`.
 
 For a domain change, update the Worker custom domain under **Settings → Domains & Routes** and
 set `domain` in [`src/site.ts`](src/site.ts). Use the

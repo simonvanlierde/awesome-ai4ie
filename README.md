@@ -26,7 +26,7 @@ Preview it with `pnpm run dev`, at <http://localhost:4321/>. The pages are in [`
 
 [Astro](https://astro.build) with the Starlight docs theme builds a static site from Markdown/MDX pages and YAML collections (`src/data/`). Zod schemas validate every entry, tag and cross-reference at build time and in `pnpm test`, and React islands power the filterable reading list, map explorer and in-browser CLIP demo.
 
-CI checks every built page with axe before deploying to Cloudflare Workers (`ai4ie.org`) and a static GitHub Pages mirror. For the build diagram, directory layout and security model, see [ARCHITECTURE.md](ARCHITECTURE.md); visual rules live in [DESIGN.md](DESIGN.md).
+CI checks every built page with axe before deploying to Cloudflare Workers (`ai4ie.org`). For the build diagram, directory layout and security model, see [ARCHITECTURE.md](ARCHITECTURE.md); visual rules live in [DESIGN.md](DESIGN.md).
 
 ## MCP server
 
