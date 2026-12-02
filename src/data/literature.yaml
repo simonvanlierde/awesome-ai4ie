@@ -73,6 +73,58 @@
   added: 2026-11
 
 # ── Life cycle assessment ────────────────────────────────────────────────────
+- id: bhattaraiLargeLanguageModel2026
+  title: "A large language model-assisted framework for embodied carbon screening of buildings in data-constrained contexts"
+  authors: ["Bhattarai, P."]
+  etAl: true
+  year: 2026
+  doi: "10.1016/j.spc.2026.11.008"
+  blurb: "Uses an LLM to rerank inventory matches for early building embodied-carbon screening and compares the matches against expert selections."
+  ie: [lca]
+  topic: [buildings]
+  ml: [llm, nlp-extraction]
+  type: [method]
+  added: 2026-12
+  status: proposal
+- id: rajiReconciliationIntegrationMethane2026
+  title: "Reconciliation through Integration: A Source-Level Bayesian Framework for Developing Measurement-Integrated Methane Inventories"
+  authors: ["Raji, A."]
+  etAl: true
+  year: 2026
+  doi: "10.1021/acs.est.6c14604"
+  blurb: "Uses Bayesian updating to combine aerial detections with bottom-up inventories and estimate annual methane emissions by source."
+  ie: [lca]
+  topic: [energy]
+  ml: [uncertainty]
+  type: [method]
+  added: 2026-12
+  status: proposal
+- id: ramshankarDataDrivenEmbodied2026
+  title: "Data-driven embodied carbon intensity prediction for commercial buildings using Gaussian Process Regression"
+  authors: ["Ramshankar, A. T.", "Barradas, S. A.", "Bozeman, J. F."]
+  year: 2026
+  doi: "10.1007/s44498-026-00226-6"
+  blurb: "Tests Gaussian process regression for predicting the embodied carbon intensity of US commercial buildings with a small dataset and reports prediction uncertainty."
+  ie: [lca]
+  topic: [buildings]
+  ml: [tabular-ml, uncertainty]
+  type: [method]
+  added: 2026-12
+  status: proposal
+- id: mateogarciaArtificialIntelligenceMethane2026
+  title: "Artificial Intelligence for Methane Detection: From Continuous Monitoring to Verified Mitigation"
+  authors: ["Mateo-García, G."]
+  etAl: true
+  year: 2026
+  doi: "10.1021/acs.est.6c06060"
+  arxiv: "2511.21777"
+  blurb: "Tests satellite machine learning for detecting methane plumes and documents cases where alerts to facility operators led to verified mitigation."
+  ie: [lca]
+  topic: [energy]
+  ml: [remote-sensing]
+  type: [method]
+  added: 2026-12
+  status: proposal
 - id: ghoroghiAdvancesApplicationMachine2022
   title: "Advances in application of machine learning to life cycle assessment: a literature review"
   authors: ["Ghoroghi, A."]
@@ -604,6 +656,17 @@
   status: proposal
 
 # ── Socio-economic metabolism ────────────────────────────────────────────────
+- id: niuReconstructingTrafficEmissions2026
+  title: "Reconstructing Two Decades of Traffic Emissions with a Tabular Foundation Model: Declining Burdens but Persistent Inequality in Hong Kong"
+  authors: ["Niu, C.", "Zhu, M.", "Xu, J."]
+  year: 2026
+  doi: "10.1021/acs.est.6c11322"
+  blurb: "Uses a tabular foundation model to reconstruct traffic emissions by vehicle class and road segment in Hong Kong, then tracks how emission burdens shifted."
+  ie: [sem]
+  ml: [tabular-ml, foundation]
+  type: [method]
+  added: 2026-12
+  status: proposal
 - id: haberlHighResolutionMaps2021
   title: "High-resolution maps of material stocks in buildings and infrastructures in Austria and Germany"
   authors: ["Haberl, H."]
@@ -715,6 +778,54 @@
   added: 2026-11
 
 # ── Circular economy ─────────────────────────────────────────────────────────
+- id: sayedBridgingGapEwaste2026
+  title: "Bridging the gap between e-waste datasets and automated classification: A comprehensive review and case study"
+  authors: ["Sayed, A. N."]
+  etAl: true
+  year: 2026
+  doi: "10.1016/j.wasman.2026.115992"
+  blurb: "Reviews e-waste image datasets and tests classifiers on a dataset that combines recycling-kiosk images with public data."
+  ie: [circular]
+  topic: [electronics]
+  ml: [cv]
+  type: [review, dataset]
+  added: 2026-12
+  status: proposal
+- id: sonmezArtificialIntelligenceConstruction2026
+  title: "Artificial intelligence in construction and demolition waste management: A critical thematic review"
+  authors: ["Sönmez, N.", "Tokdemir, O. B."]
+  year: 2026
+  doi: "10.1177/0734242x261503224"
+  blurb: "Reviews where prediction, classification, robotics and decision support have been applied across the construction and demolition waste chain."
+  ie: [circular]
+  topic: [buildings]
+  ml: [cv, tabular-ml]
+  type: [review]
+  added: 2026-12
+  status: proposal
+- id: bogaSemanticKnowledgeGraph2026
+  title: "A semantic knowledge graph for mapping composition and recoverability of end-of-life products"
+  authors: ["Boga, B."]
+  etAl: true
+  year: 2026
+  doi: "10.1016/j.jclepro.2026.149763"
+  blurb: "Links products, components, materials and elements in a knowledge graph to query end-of-life composition and possible metal recovery routes."
+  ie: [circular]
+  topic: [metals]
+  ml: [knowledge-graph]
+  type: [method]
+  added: 2026-12
+  status: proposal
+- id: taherdoostArtificialIntelligenceEnabled2026
+  title: "Artificial Intelligence-Enabled Resilience in Circular Economy Systems: A Systematic Review and the AICR Framework"
+  authors: ["Taherdoost, H.", "Al-Hourani, S.", "Weraikat, D."]
+  year: 2026
+  doi: "10.1007/s43615-026-01212-7"
+  blurb: "Reviews AI methods used in circular systems and proposes a framework linking those methods to resilience. The framework is conceptual."
+  ie: [circular]
+  type: [review]
+  added: 2026-12
+  status: proposal
 - id: sterkensProductLabelIdentification2023
   title: "Product label identification with OCR for model-specific reuse, repair, and recycling: A case study for washing machines"
   authors: ["Sterkens, W."]

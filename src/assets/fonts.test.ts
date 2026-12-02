@@ -15,8 +15,9 @@ const covered = new Set(
 );
 const FALLBACK = new Set([..."ăłŽθϕ‐₂→↓↔≈⌘─■□"]);
 const TEXT = /\.(mdx?|astro|tsx|ts|ya?ml|json)$/;
-// Unreviewed OpenAlex leads; nothing in it renders until a paper moves to literature.yaml.
-const SKIP = new Set(["candidates.yaml"]);
+// Leads stay in the curator queue. The citation cache is for exports and API responses.
+// The font check still covers the titles and author names displayed from literature.yaml.
+const SKIP = new Set(["candidates.yaml", "citations.json"]);
 const WDTH = /["']wdth["']/;
 
 const files = ["content/docs", "components", "data", "lib", "pages"].flatMap((d) =>

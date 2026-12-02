@@ -103,6 +103,14 @@
     },
     "abstract": "f84b606ed4413287de9b0350942b890b18ab8ab6b30e3169bb8e57506f22b74b"
   },
+  "bhattaraiLargeLanguageModel2026": {
+    "openalex": "W7238868660",
+    "topic": {
+      "id": "T10435",
+      "name": "Environmental Impact and Sustainability"
+    },
+    "abstract": "eafc5efd9a50b9226198237ec7784b548b0252ceac2970e37067f3292b8be8a9"
+  },
   "bochkovskiiDepthProSharp2024": {
     "openalex": "W4403882324",
     "topic": {
@@ -110,6 +118,14 @@
       "name": "Advanced Vision and Imaging"
     },
     "abstract": "52f7f5e0bf671c42b6182d280904963f84fa46f2cd10d65d50a4ce038caeb613"
+  },
+  "bogaSemanticKnowledgeGraph2026": {
+    "openalex": "W7239719201",
+    "topic": {
+      "id": "T10215",
+      "name": "Semantic Web and Ontologies"
+    },
+    "abstract": "5675feacba4d7f49adbe54da08487de4f8b8cd65c7b2c981778b84931050ed36"
   },
   "brownLanguageModelsAre2020": {
     "openalex": "W3030163527",
@@ -623,6 +639,14 @@
     },
     "abstract": "5318952794505bec685ae5dd2d653dd582a705df3b0c3024addcceacf852b418"
   },
+  "mateogarciaArtificialIntelligenceMethane2026": {
+    "openalex": "W7108205369",
+    "topic": {
+      "id": "T11588",
+      "name": "Atmospheric and Environmental Gas Dynamics"
+    },
+    "abstract": "7afb0b893063e8fffe11ea783e842a4a959b832c03a3b57bb826b2398687d163"
+  },
   "mildenhallNeRFRepresentingScenes2020": {
     "openalex": "W3011537551",
     "topic": {
@@ -646,6 +670,14 @@
       "name": "Environmental Impact and Sustainability"
     },
     "abstract": "438d121da79bf840d7ed0cc61e9da8e54d456c53a4a4380191ec0ce2d6f97bd8"
+  },
+  "niuReconstructingTrafficEmissions2026": {
+    "openalex": "W7240555395",
+    "topic": {
+      "id": "T12259",
+      "name": "Environmental Justice and Health Disparities"
+    },
+    "abstract": "0f690e9f15925afe62637694ff8c235c4aebbe6db6b814cda31d563655523e1e"
   },
   "nouriConversationalAIRealtime2026": {
     "openalex": "W7165778564",
@@ -695,6 +727,22 @@
     },
     "abstract": "f57ced1b7f2be5f0911d6e6dd5cd70629c794e5bd533811813cdb59fae0e0f92"
   },
+  "rajiReconciliationIntegrationMethane2026": {
+    "openalex": "W7213443950",
+    "topic": {
+      "id": "T11588",
+      "name": "Atmospheric and Environmental Gas Dynamics"
+    },
+    "abstract": "1c7dfd95a870b5cb0766991005454bde511f595aceec9af579121a4c69772dde"
+  },
+  "ramshankarDataDrivenEmbodied2026": {
+    "openalex": "W7240529581",
+    "topic": {
+      "id": "T10435",
+      "name": "Environmental Impact and Sustainability"
+    },
+    "abstract": "9772e6ac97fcaac45cdd2a2ebd72f3ab2535dbd66f1bd3933d7992cf4be75d79"
+  },
   "rankinCallEnsureReproducibility2026": {
     "openalex": "W7154077305",
     "topic": {
@@ -743,6 +791,14 @@
     },
     "abstract": null
   },
+  "sayedBridgingGapEwaste2026": {
+    "openalex": "W7239726004",
+    "topic": {
+      "id": "T12017",
+      "name": "Recycling and Waste Management Techniques"
+    },
+    "abstract": "223dff65b2f4a8fe555d90d1e5e744c4446d46e4e820d27e6e6132cc6a796023"
+  },
   "schluterAIenhancedIdentificationInspection2021": {
     "openalex": "W3139411728",
     "topic": {
@@ -775,6 +831,14 @@
     },
     "abstract": "08f82d802cc2f55ebd700bb3057b610ceed6b1eab6254f850a545c513a2512be"
   },
+  "sonmezArtificialIntelligenceConstruction2026": {
+    "openalex": "W7239830940",
+    "topic": {
+      "id": "T11847",
+      "name": "Recycled Aggregate Concrete Performance"
+    },
+    "abstract": "5ba13fa26e0a5ec8cfc30edc89798e2f6045947477791585930a91e120570454"
+  },
   "sterkensProductLabelIdentification2023": {
     "openalex": "W4224225337",
     "topic": {
@@ -790,6 +854,14 @@
       "name": "Environmental Impact and Sustainability"
     },
     "abstract": "79f7a79fdd28c3aa8d4ecb6863e35371af5f0b92bd4781c29daf27d7c47a62fd"
+  },
+  "taherdoostArtificialIntelligenceEnabled2026": {
+    "openalex": "W7238802432",
+    "topic": {
+      "id": "T10539",
+      "name": "Sustainable Supply Chain Management"
+    },
+    "abstract": null
   },
   "tautoratDirectionsInnovationDecarbonization2023": {
     "openalex": "W4362697463",
