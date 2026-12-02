@@ -269,9 +269,9 @@ without the trailer. The trailer is a claim anyone can type, so a shared repo al
 
   Xia and colleagues ran 834 trials on 417 pairs of merged Django pull requests. In one
   trial, a test passed with either patch alone but failed with both. In tasks the authors
-  built to test what happens when one patch changes a helper the other uses, 105 of 108
-  runs (97%) showed this kind of failure. That shows how patches can interfere, not how
-  often it happens in practice.
+  built around changes to shared helpers, 105 of 108 runs (97%) showed interference
+  when the agent could not see the other patch. That shows how patches can interfere,
+  not how often it happens in practice.
 - **Use hooks for rules without exceptions.** An `AGENTS.md` line is a request. A hook is a
   script the harness runs at a fixed point, such as before each edit, so it holds whatever the
   agent decides. For example: refuse writes under `tests/golden/`, or run the tests when the
