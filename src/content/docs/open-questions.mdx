@@ -62,10 +62,12 @@ Useful evidence or proposals:
 
 ## Where should human review remain mandatory in AI-assisted IE pipelines?
 
-Automated checks catch syntax errors, broken unit conversions and mass-balance violations, so parts of a pipeline can run on tests alone. Methodological choices such as system boundaries, allocation rules and life cycle impact assessment (LCIA) characterisation factors change a study's conclusions directly, and a script alone can't check them.
+Suppose an agent updates the inventory for a recycled-plastic product. Tests can catch a unit swap or a mass-balance error. Before using the result, ask a named reviewer to sign off on whether collection and sorting belong inside the system boundary and how to allocate recycling burdens between the original and recycled products. A green test suite cannot tell you whether those choices fit the study's goal.
+
+In [Ai2's interviews with 17 scientists across disciplines](https://allenai.org/papers/responsible-ai-survey), participants described task-specific checks and ways to make an agent's work easier to inspect. The interviews motivate this split between tests and review. They do not establish where industrial ecology should draw the line.
 
 Useful evidence or proposals:
 
-- A concrete split between steps verifiable by automated checks and judgements requiring a named human sign-off.
+- Examples of where research teams draw this line in their own workflows and who signs off.
 - Documented failure cases where an AI tool silently changed a boundary, default parameter, or allocation choice.
 - Lightweight review habits that fit a PhD or consultancy workflow, alongside relevant studies in the [reading list](/literature/).
