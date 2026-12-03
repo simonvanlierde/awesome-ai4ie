@@ -64,6 +64,7 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
       let composing = false;
       let served = true;
       let papers: Promise<PaperLookup[] | null> | undefined;
+      let completedQuery: string | undefined;
       let currentHits: Hit[] = [];
       let visibleHrefs: string[] = [];
 
@@ -113,7 +114,7 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
         renderRelated(hits, hits.length ? `${hits.length} related ${plural}` : "These papers are already in the search results.");
       };
       const loadPapers = async () => {
-        papers ??= fetch(siteUrl("paper-lookup.json"))
+        papers ??= fetch(siteUrl("paper-lookup.json"), { signal: AbortSignal.timeout(8000) })
           .then((r) => {
             if (!r.ok) throw new Error(`Paper lookup: ${r.status}`);
             return r.json() as Promise<PaperLookup[]>;
@@ -127,20 +128,19 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
 
       const run = async (q: string, mine: number) => {
         const catalog = await loadPapers();
-        if (mine !== seq || !dialog.open) return;
+        // Without the catalog, the query could still be an exact title.
+        if (mine !== seq || !dialog.open || !catalog) return;
         const idQuery = Boolean(identifier(q));
-        if (!catalog) {
-          // A failed lookup cannot tell whether this is an exact title.
-          if (idQuery) container.removeAttribute("data-identifier-query");
-          return;
-        }
         const matches = exactPapers(catalog, q);
+        container.toggleAttribute("data-identifier-query", idQuery);
         renderExact(matches);
         if (matches.length) {
+          completedQuery = q;
           announce(matches.length === 1 ? "Exact paper match found." : "Exact paper matches found.");
           return;
         }
         if (idQuery) {
+          completedQuery = q;
           idStatus.hidden = false;
           announce(idStatus.textContent ?? "");
           return;
@@ -166,11 +166,14 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
             renderRelated([], "Too many searches. Try again in a minute.");
           } else if (!response.ok) {
             renderRelated([], "Paper search is unavailable. Keyword search still works.");
-          } else if (hits.length) {
-            currentHits = hits;
-            showHits();
           } else {
-            renderRelated([], "No related papers found.", true);
+            if (hits.length) {
+              currentHits = hits;
+              showHits();
+            } else {
+              renderRelated([], "No related papers found.", true);
+            }
+            completedQuery = q;
           }
         } catch {
           if (mine === seq && dialog.open) {
@@ -178,12 +181,18 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
           }
         }
       };
-      const update = () => {
+      const cancel = () => {
         clearTimeout(timer);
         request?.abort();
+        request = undefined;
+        return ++seq;
+      };
+      const update = () => {
         const q = input?.value.trim() ?? "";
-        const mine = ++seq;
-        container.toggleAttribute("data-identifier-query", Boolean(identifier(q)));
+        if (!composing && q === completedQuery) return;
+        const mine = cancel();
+        completedQuery = undefined;
+        container.removeAttribute("data-identifier-query");
         idStatus.hidden = true;
         currentHits = [];
         visibleHrefs = [];
@@ -231,7 +240,13 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
         if (keyword) new MutationObserver(() => {
           if (currentHits.length) showHits();
         }).observe(keyword, { childList: true, subtree: true });
-        new MutationObserver(update).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+        new MutationObserver(() => {
+          if (dialog.open) update();
+          else {
+            cancel();
+            composing = false;
+          }
+        }).observe(dialog, { attributes: true, attributeFilter: ["open"] });
         this.hidden = false;
         return true;
       };

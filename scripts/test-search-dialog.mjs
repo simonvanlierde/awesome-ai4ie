@@ -16,7 +16,7 @@ const PAPER = {
   blurb: "An example response used to test how the search dialog presents a paper.",
 };
 
-async function open(t, { onSearch, lookupFailure, colorScheme = "light" } = {}) {
+async function open(t, { onSearch, onLookup, colorScheme = "light" } = {}) {
   const page = await (
     await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme })
   ).newPage();
@@ -25,8 +25,8 @@ async function open(t, { onSearch, lookupFailure, colorScheme = "light" } = {}) 
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== root.origin) return route.abort();
-    if (url.pathname.endsWith("/paper-lookup.json") && lookupFailure) {
-      return route.fulfill({ status: 503 });
+    if (url.pathname.endsWith("/paper-lookup.json") && onLookup) {
+      return onLookup(route);
     }
     if (!url.pathname.endsWith("/api/search")) return route.continue();
     sent.push(route.request().postDataJSON().q);
@@ -125,11 +125,37 @@ test("typing a new query cancels the previous Worker result immediately", async 
 });
 
 test("a failed local lookup keeps Pagefind available and does not send an exact title", async (t) => {
-  const { page, dialog, input, sent } = await open(t, { lookupFailure: true });
+  const { page, dialog, input, sent } = await open(t, {
+    onLookup: (route) => route.fulfill({ status: 503 }),
+  });
   const response = page.waitForResponse((res) => res.url().endsWith("/paper-lookup.json"));
   await input.fill(TITLE);
   assert.equal((await response).status(), 503);
   await dialog.locator(".pagefind-ui__result-link").first().waitFor();
+  assert.deepEqual(sent, []);
+});
+
+test("a pending identifier lookup leaves Pagefind results visible", async (t) => {
+  const { promise, resolve } = Promise.withResolvers();
+  const { page, dialog, input, sent } = await open(t, {
+    onLookup: async (route) => {
+      await promise;
+      return route.fulfill({ status: 503 });
+    },
+  });
+  const lookup = page.waitForRequest((req) => req.url().endsWith("/paper-lookup.json"));
+  const response = page.waitForResponse((res) => res.url().endsWith("/paper-lookup.json"));
+  const keyword = dialog.locator(".pagefind-ui__result-link").first();
+  await input.fill(DOI);
+  try {
+    await lookup;
+    await keyword.waitFor({ state: "attached" });
+    assert.equal(await keyword.isVisible(), true);
+  } finally {
+    resolve();
+    await response;
+  }
+  assert.equal(await keyword.isVisible(), true);
   assert.deepEqual(sent, []);
 });
 
@@ -162,6 +188,21 @@ test("cancelling the dialog before debounce does not send its query", async (t) 
   await page.clock.runFor(600);
   await dialog.getByRole("heading", { name: "Related papers" }).waitFor();
   assert.deepEqual(sent, [next]);
+});
+
+test("reopening an unchanged search keeps completed results without another request", async (t) => {
+  const { page, dialog, input, sent } = await open(t);
+  await page.clock.install();
+  await input.fill(TOPIC);
+  await page.clock.runFor(600);
+  const paper = dialog.getByRole("link", { name: PAPER.title, exact: true });
+  await paper.waitFor();
+  await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  assert.equal(await input.inputValue(), TOPIC);
+  assert.equal(await paper.isVisible(), true);
+  await page.clock.runFor(600);
+  assert.deepEqual(sent, [TOPIC]);
 });
 
 after(() => browser.close());
