@@ -1,8 +1,4 @@
 ---
-// Starlight's search dialog (Pagefind, keyword matches across every page), plus a
-// meaning search over the reading list: a reader who types a question gets the
-// closest literature entries above the keyword results, from the site's /api/search
-// Worker (worker/index.ts).
 import Default from "@astrojs/starlight/components/Search.astro";
 import { contributeUrl, siteUrl } from "../../lib/urls";
 ---
@@ -10,147 +6,240 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
 <Default />
 
 <semantic-search hidden>
-  <p class="ss-hint">
-    Short terms match keywords; questions of three or more words also go to the server to find
-    related papers by meaning.
-    <a href={siteUrl("privacy/")}>Search privacy</a>
-    <button type="button" class="ss-example">Try an example</button>
-  </p>
-  <p class="ss-status" role="status"></p>
-  <ol class="ss-results" aria-label="Related papers"></ol>
-  <p class="ss-gap" hidden>
-    <a href={contributeUrl("resource")}>Suggest a paper</a>
-  </p>
+  <div class="ss-controls">
+    <p class="ss-hint">
+      Search titles, DOIs or topics. Longer queries may also find related papers using the server.{" "}
+      <a href={siteUrl("privacy/")}>Search privacy</a>
+      <button type="button" class="ss-example">Try an example</button>
+    </p>
+    <ul class="ss-links ss-exact" role="list" aria-label="Exact paper matches" hidden></ul>
+    <p class="ss-id-status" hidden>No paper in the reading list has that identifier. Try a title or topic.</p>
+    <p class="ss-announcement" role="status"></p>
+    <button type="button" class="ss-jump" hidden>Go to related papers</button>
+  </div>
+  <section class="ss-related" aria-labelledby="ss-related-title" hidden>
+    <h2 id="ss-related-title" tabindex="-1">Related papers</h2>
+    <p class="ss-status"></p>
+    <ol class="ss-links ss-results" role="list"></ol>
+    <p class="ss-gap" hidden>
+      <a href={contributeUrl("resource")}>Suggest a paper</a>
+    </p>
+  </section>
 </semantic-search>
 
 <script>
   import type { Hit } from "../../../worker/index";
+  import { additionalPapers, exactPapers, identifier, type PaperLookup } from "../../lib/search-dialog";
   import { isPhrase } from "../../lib/semantic";
-  import { siteUrl } from "../../lib/urls";
+  import { paperUrl, siteUrl } from "../../lib/urls";
 
   const EXAMPLE = "which papers map building stocks from satellites?";
-
-  // A host without the search Worker, such as GitHub Pages, answers 404 or 405.
-  const NOT_SERVED = [404, 405];
-
-  async function search(q: string): Promise<{ status: number; hits: Hit[] }> {
-    const r = await fetch(siteUrl("api/search"), {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ q }),
-      signal: AbortSignal.timeout(8000),
-    });
-    return { status: r.status, hits: r.ok ? (await r.json()).hits : [] };
-  }
 
   class SemanticSearch extends HTMLElement {
     #ready = false;
 
     connectedCallback() {
-      // Moving into the Pagefind form below reconnects the element; set up once.
       if (this.#ready) return;
       this.#ready = true;
 
       const $ = <T extends HTMLElement>(sel: string) => this.querySelector<T>(sel)!;
+      const controls = $(".ss-controls");
+      const exactList = $(".ss-exact");
+      const announcement = $(".ss-announcement");
+      const idStatus = $(".ss-id-status");
+      const jump = $<HTMLButtonElement>(".ss-jump");
+      const related = $(".ss-related");
+      const heading = $("#ss-related-title");
       const status = $(".ss-status");
-      const list = $<HTMLOListElement>(".ss-results");
+      const list = $(".ss-results");
       const gap = $(".ss-gap");
-      let input: HTMLInputElement | null = null;
-      let keywordPlaceholder = "";
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      let seq = 0;
-      let served = true;
+      const container = document.querySelector<HTMLElement>("site-search .search-container");
+      const dialog = container?.closest("dialog");
+      if (!container || !dialog) return;
 
-      const show = (hits: Hit[], msg: string, noMatch = false) => {
-        list.replaceChildren(
-          ...hits.map((e) => {
-            const li = document.createElement("li");
-            const a = document.createElement("a");
-            a.href = e.href;
-            a.textContent = e.title;
-            const year = document.createElement("span");
-            year.className = "ss-year";
-            year.textContent = ` ${e.year}`;
-            const p = document.createElement("p");
-            p.textContent = e.blurb;
-            li.append(a, year, p);
-            return li;
-          }),
-        );
-        status.textContent = msg;
-        gap.hidden = !noMatch;
+      let input: HTMLInputElement | null = null;
+      let timer: ReturnType<typeof setTimeout>;
+      let request: AbortController | undefined;
+      let seq = 0;
+      let composing = false;
+      let served = true;
+      let papers: Promise<PaperLookup[] | null> | undefined;
+      let currentHits: Hit[] = [];
+      let visibleHrefs: string[] = [];
+
+      const announce = (message: string, loading = false) => {
+        announcement.textContent = message;
+        announcement.toggleAttribute("data-loading", loading);
+      };
+      const paperLink = (href: string, title: string) => {
+        const a = document.createElement("a");
+        a.href = href;
+        a.textContent = title;
+        return a;
+      };
+      const renderExact = (hits: PaperLookup[]) => {
+        container.toggleAttribute("data-exact-paper", Boolean(hits.length));
+        exactList.replaceChildren(...hits.map(([id, title]) => {
+          const li = document.createElement("li");
+          li.append(paperLink(paperUrl(id), title));
+          return li;
+        }));
+        exactList.hidden = !hits.length;
+      };
+      const renderRelated = (hits: Hit[], message: string, offerSuggestion = false) => {
+        list.replaceChildren(...hits.map(({ title, href, year, blurb }) => {
+          const li = document.createElement("li");
+          const date = document.createElement("span");
+          date.className = "ss-year";
+          date.textContent = ` · ${year}`;
+          const text = document.createElement("p");
+          text.textContent = blurb;
+          li.append(paperLink(href, title), date, text);
+          return li;
+        }));
+        status.textContent = message;
+        gap.hidden = !offerSuggestion;
+        related.hidden = !message && !hits.length;
+        jump.hidden = !hits.length;
+        announce(message);
+      };
+      const showHits = () => {
+        const keyword = [...container.querySelectorAll<HTMLAnchorElement>(".pagefind-ui__result-link")];
+        const hits = additionalPapers(currentHits, keyword.map((a) => a.href), location.href);
+        const hrefs = hits.map(({ href }) => href);
+        if (!related.hidden && hrefs.length === visibleHrefs.length && hrefs.every((href, i) => href === visibleHrefs[i])) return;
+        visibleHrefs = hrefs;
+        const plural = hits.length === 1 ? "paper" : "papers";
+        renderRelated(hits, hits.length ? `${hits.length} related ${plural}` : "These papers are already in the search results.");
+      };
+      const loadPapers = async () => {
+        papers ??= fetch(siteUrl("paper-lookup.json"))
+          .then((r) => {
+            if (!r.ok) throw new Error(`Paper lookup: ${r.status}`);
+            return r.json() as Promise<PaperLookup[]>;
+          })
+          .catch(() => {
+            papers = undefined;
+            return null;
+          });
+        return papers;
       };
 
-      const run = async () => {
-        clearTimeout(timer);
-        const q = input?.value.trim() ?? "";
-        const mine = ++seq;
-        // The input can change before the next debounced request starts.
-        const isCurrent = () => mine === seq && input?.value.trim() === q;
-        if (!served) return;
-        if (!isPhrase(q)) {
-          show([], "");
+      const run = async (q: string, mine: number) => {
+        const catalog = await loadPapers();
+        if (mine !== seq || !dialog.open) return;
+        const idQuery = Boolean(identifier(q));
+        if (!catalog) {
+          // A failed lookup cannot tell whether this is an exact title.
+          if (idQuery) container.removeAttribute("data-identifier-query");
           return;
         }
+        const matches = exactPapers(catalog, q);
+        renderExact(matches);
+        if (matches.length) {
+          announce(matches.length === 1 ? "Exact paper match found." : "Exact paper matches found.");
+          return;
+        }
+        if (idQuery) {
+          idStatus.hidden = false;
+          announce(idStatus.textContent ?? "");
+          return;
+        }
+        if (!served || !isPhrase(q)) return;
+
+        request = new AbortController();
+        announce("Looking for related papers…", true);
         try {
-          const { status, hits } = await search(q);
-          if (!isCurrent()) return;
-          const n = hits.length;
-          if (NOT_SERVED.includes(status)) {
+          const response = await fetch(siteUrl("api/search"), {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ q }),
+            signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]),
+          });
+          const hits: Hit[] = response.ok ? (await response.json()).hits : [];
+          if (mine !== seq || !dialog.open) return;
+          if (response.status === 404 || response.status === 405) {
             served = false;
-            this.hidden = true;
-            if (input) input.placeholder = keywordPlaceholder;
-          } else if (status === 429)
-            show([], "Too many searches. Wait a minute, then type again.");
-          else if (status !== 200)
-            show([], "Paper search is unavailable. You can still search by keyword.");
-          else if (n) show(hits, `${n} related ${n === 1 ? "paper" : "papers"}`);
-          else show([], "No related papers found.", true);
-        } catch (err) {
-          // biome-ignore lint/suspicious/noConsole: the status line cannot show the cause; the console keeps it for debugging
-          console.error(err);
-          if (!isCurrent()) return;
-          show([], "Paper search did not respond. Check your connection and try again.");
+            $(".ss-hint").hidden = true;
+            announce("");
+          } else if (response.status === 429) {
+            renderRelated([], "Too many searches. Try again in a minute.");
+          } else if (!response.ok) {
+            renderRelated([], "Paper search is unavailable. Keyword search still works.");
+          } else if (hits.length) {
+            currentHits = hits;
+            showHits();
+          } else {
+            renderRelated([], "No related papers found.", true);
+          }
+        } catch {
+          if (mine === seq && dialog.open) {
+            renderRelated([], "Paper search did not respond. Keyword search still works.");
+          }
         }
       };
+      const update = () => {
+        clearTimeout(timer);
+        request?.abort();
+        const q = input?.value.trim() ?? "";
+        const mine = ++seq;
+        container.toggleAttribute("data-identifier-query", Boolean(identifier(q)));
+        idStatus.hidden = true;
+        currentHits = [];
+        visibleHrefs = [];
+        renderExact([]);
+        renderRelated([], "");
+        if (dialog.open && !composing && q.length > 1) timer = setTimeout(() => void run(q, mine), 300);
+      };
 
-      // Starlight closes the dialog on clicks it does not recognise, so each button stops the event.
-      const onClick = (sel: string, fn: () => void) =>
-        $(sel).addEventListener("click", (e) => {
-          e.stopPropagation();
-          fn();
-          input?.focus();
-        });
-      onClick(".ss-example", () => {
+      $<HTMLButtonElement>(".ss-example").addEventListener("click", () => {
         if (!input) return;
         input.value = EXAMPLE;
-        input.dispatchEvent(new Event("input", { bubbles: true })); // Pagefind searches it too
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.focus();
       });
-
-      // Pagefind renders its input after the page is idle; move in below it once it exists.
-      const container = document.querySelector("site-search .search-container");
-      if (!container) return;
+      jump.addEventListener("click", () => heading.focus());
       const attach = () => {
         input = container.querySelector<HTMLInputElement>(".pagefind-ui__search-input");
-        if (!input) return false;
-        keywordPlaceholder = input.placeholder;
-        input.placeholder = "Search, or ask a question";
-        const clear = input.form?.querySelector(".pagefind-ui__search-clear");
-        clear?.after(this);
-        input.addEventListener("input", () => {
-          clearTimeout(timer);
-          timer = setTimeout(run, 300);
+        const form = input?.form;
+        const clear = form?.querySelector(".pagefind-ui__search-clear");
+        if (!input || !clear) return false;
+        container.append(this);
+        clear.after(controls);
+        input.placeholder = "Search titles, DOIs or topics";
+        input.addEventListener("input", (e) => {
+          if (!(e instanceof InputEvent && e.isComposing)) update();
         });
-        // Clear and Escape empty the box in code, which fires no input event.
-        const afterPagefind = () => setTimeout(run);
-        clear?.addEventListener("click", afterPagefind);
-        input.addEventListener("keydown", (e) => e.key === "Escape" && afterPagefind());
+        input.addEventListener("compositionstart", () => {
+          composing = true;
+          update();
+        });
+        input.addEventListener("compositionend", () => {
+          composing = false;
+          update();
+        });
+        // Pagefind clears the input in code, without firing input.
+        clear.addEventListener("click", () => setTimeout(update));
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setTimeout(update);
+          if (e.key === "Enter" && !composing && !e.isComposing && exactList.childElementCount === 1) {
+            e.preventDefault();
+            exactList.querySelector("a")?.click();
+          }
+        });
+        const keyword = form?.querySelector(".pagefind-ui__drawer");
+        if (keyword) new MutationObserver(() => {
+          if (currentHits.length) showHits();
+        }).observe(keyword, { childList: true, subtree: true });
+        new MutationObserver(update).observe(dialog, { attributes: true, attributeFilter: ["open"] });
         this.hidden = false;
         return true;
       };
       if (!attach()) {
-        const mo = new MutationObserver(() => attach() && mo.disconnect());
-        mo.observe(container, { childList: true, subtree: true });
+        const observer = new MutationObserver(() => {
+          if (attach()) observer.disconnect();
+        });
+        observer.observe(container, { childList: true, subtree: true });
       }
     }
   }
@@ -158,73 +247,103 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
 </script>
 
 <style is:global>
-  semantic-search {
+  semantic-search,
+  .ss-controls {
     display: block;
-    margin-block: 0.75rem;
     font-size: var(--sl-text-sm);
   }
   semantic-search[hidden],
-  semantic-search [hidden] {
+  semantic-search [hidden],
+  .ss-controls [hidden] {
     display: none;
   }
-  .ss-hint {
-    margin: 0 0 0.25rem;
-    color: var(--sl-color-gray-2);
+  .ss-controls {
+    margin-block-start: 0.6rem;
   }
-  .ss-hint button {
-    margin-inline-start: 0.25rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--sl-color-gray-4);
-    border-radius: 0;
-    background: var(--sl-color-black);
-    color: var(--sl-color-white);
-    font: inherit;
-    font-stretch: 85%;
-    cursor: pointer;
-  }
-  .ss-hint button:hover {
-    border-color: var(--sl-color-accent);
-  }
-  .ss-status:empty,
-  .ss-results:empty {
+  .search-container[data-identifier-query] :is(.pagefind-ui__drawer, .ss-hint),
+  .search-container[data-exact-paper] .ss-hint {
     display: none;
   }
+  .ss-hint,
+  .ss-gap,
   .ss-status {
-    margin: 0.5rem 0 0;
     color: var(--sl-color-gray-2);
   }
-  .ss-results {
-    margin: 0.5rem 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 2px solid var(--sl-color-accent);
-  }
-  .ss-results li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--sl-color-gray-5);
-  }
-  .ss-results a {
-    color: var(--sl-color-white);
-    font-weight: 600;
-    font-stretch: 85%;
-  }
-  .ss-year {
-    color: var(--sl-color-gray-3);
-    font-variant-numeric: tabular-nums;
-  }
-  .ss-results p {
-    margin: 0.25rem 0 0;
-    max-width: 68ch;
-    color: var(--sl-color-gray-2);
-    font-family: var(--font-read);
-  }
+  .ss-hint,
+  .ss-status,
   .ss-gap {
-    margin: 0.25rem 0 0;
+    margin: 0;
+  }
+  .ss-id-status {
     color: var(--sl-color-gray-2);
+    margin: 0.5rem 0 0;
   }
   .ss-hint a,
   .ss-gap a {
     color: var(--sl-color-text-accent);
     text-decoration: underline;
+  }
+  .ss-example,
+  .ss-jump {
+    min-height: 2rem;
+    padding: 0.15rem 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--sl-color-text-accent);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+  .ss-jump {
+    margin-block: 0.25rem;
+  }
+  .ss-announcement[data-loading] {
+    margin: 0.25rem 0 0;
+    color: var(--sl-color-gray-2);
+  }
+  .ss-announcement:not([data-loading]) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ss-related {
+    margin-block: 1.25rem 0;
+    border-top: 2px solid var(--sl-color-accent);
+    padding-block-start: 0.65rem;
+  }
+  .ss-related h2 {
+    margin: 0;
+    font-size: var(--sl-text-lg);
+  }
+  .ss-links {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ss-links li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  .ss-links a {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .ss-exact {
+    border-top: 2px solid var(--sl-color-accent);
+  }
+  .ss-year {
+    color: var(--sl-color-gray-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .ss-links p {
+    margin: 0.25rem 0 0;
+    max-width: 68ch;
+    color: var(--sl-color-gray-2);
+    font-family: var(--font-read);
   }
 </style>

@@ -10,11 +10,12 @@ This page covers [ai4ie.org](https://ai4ie.org), built and maintained by Simon v
 
 ## Search
 
-Keyword search runs in your browser against a downloaded index.
+Keyword, exact paper title and identifier searches run in your browser against downloaded
+indexes.
 
-Queries of three or more words go to a small program the site runs on Cloudflare (a
-Worker) and then to Cloudflare Workers AI
-to find related papers. The site's code does not store your query.
+Queries of three or more words go to a small program the site runs on Cloudflare (a Worker)
+and then to Cloudflare Workers AI to find related papers, unless they match an exact paper
+title or are a DOI or arXiv identifier. The site's code does not store your query.
 
 The [MCP server](/literature/#ask-an-ai-assistant) works the same way: `search_papers`
 sends the question to the same Worker and Workers AI without storing it. Its other tools
@@ -55,4 +56,4 @@ The [Contribute](/contribute/) page uses two endpoints on the same Cloudflare Wo
 Email [code@duinlab.nl](mailto:code@duinlab.nl) or
 [open an issue](https://github.com/simonvanlierde/awesome-ai4ie/issues/new).
 
-Last reviewed: 21 November 2026.
+Last reviewed: 3 December 2026.
