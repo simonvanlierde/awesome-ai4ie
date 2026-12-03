@@ -1,0 +1,102 @@
+[
+  {
+    "kind": "identifier",
+    "q": "10.2196/54345",
+    "expect": ["aljamaanReferenceHallucinationScore2024"]
+  },
+  {
+    "kind": "identifier",
+    "q": "https://doi.org/10.1021/ACS.EST.6C02808",
+    "expect": ["zhuMappingAluminumFlows2026"]
+  },
+  {
+    "kind": "identifier",
+    "q": "DOI: 10.1016/j.resconrec.2021.105509",
+    "expect": ["peledSpatialMaterialStock2021"]
+  },
+  {
+    "kind": "identifier",
+    "q": "10.48550/arXiv.2603.27441",
+    "expect": ["zhangEvaluatingLargeLightweight2026"]
+  },
+  {
+    "kind": "title",
+    "q": "Forecasting future states of the environment with machine learning: a case study on water scarcity",
+    "expect": ["engbergForecastingFutureStates2026"]
+  },
+  {
+    "kind": "title",
+    "q": "Expert elicitation and data noise learning for material flow analysis using Bayesian inference",
+    "expect": ["dongExpertElicitationData2023"]
+  },
+  {
+    "kind": "title",
+    "q": "Global emission factor dataset for Scope 3 machine learning applications",
+    "expect": ["guoGlobalEmissionFactor2026"]
+  },
+  {
+    "kind": "title",
+    "q": "Bayesian material flow analysis of the construction aggregate cycle in England",
+    "expect": ["masonBayesianMaterialFlow2025"]
+  },
+  {
+    "kind": "topic",
+    "q": "Can a bakery schedule production to throw away less bread?",
+    "expect": ["hubnerMachinelearningbasedDemandForecasting2024"]
+  },
+  {
+    "kind": "topic",
+    "q": "Where has nighttime brightness been used to find building stocks?",
+    "expect": ["peledSpatialMaterialStock2021"]
+  },
+  {
+    "kind": "topic",
+    "q": "Can satellite images help spot unlicensed dumps for building debris?",
+    "expect": ["chenDetectingInterpretingPotential2026"]
+  },
+  {
+    "kind": "topic",
+    "q": "What work merges methane measurements into an emissions inventory?",
+    "expect": ["rajiReconciliationIntegrationMethane2026"]
+  },
+  {
+    "kind": "topic",
+    "q": "Has anyone used SAM to measure scratches when grading electronics?",
+    "expect": ["wuEnhancingElectronicsGrading2025"]
+  },
+  {
+    "kind": "topic",
+    "q": "Where do Bayesian models track US aluminium flows?",
+    "expect": ["zhuMappingAluminumFlows2026"]
+  },
+  {
+    "kind": "out-of-scope",
+    "q": "10.9999/ai4ie-missing-record-example",
+    "expect": []
+  },
+  {
+    "kind": "out-of-scope",
+    "q": "Do you have hourly river levels for issuing flood warnings?",
+    "expect": []
+  },
+  {
+    "kind": "out-of-scope",
+    "q": "Which paper uses language models to optimise urban traffic lights?",
+    "expect": []
+  },
+  {
+    "kind": "out-of-scope",
+    "q": "Which papers compare the weather resistance of photovoltaic roof shingles?",
+    "expect": []
+  },
+  {
+    "kind": "out-of-scope",
+    "q": "Can I find a dataset of municipal waste pickup timetables?",
+    "expect": []
+  },
+  {
+    "kind": "out-of-scope",
+    "q": "Are there national fire risk forecasts for warehouse insurance?",
+    "expect": []
+  }
+]

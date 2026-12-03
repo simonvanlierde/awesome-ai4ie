@@ -1,0 +1,7 @@
+{
+  "pagefind.zero_results": "No page matches for [SEARCH_TERM]",
+  "pagefind.one_result": "[COUNT] page match for [SEARCH_TERM]",
+  "pagefind.many_results": "[COUNT] page matches for [SEARCH_TERM]",
+  "pagefind.alt_search": "No page matches for [SEARCH_TERM]. Showing page matches for [DIFFERENT_TERM] instead",
+  "pagefind.search_suggestion": "No page matches for [SEARCH_TERM]. Try one of the following searches:"
+}

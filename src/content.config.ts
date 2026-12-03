@@ -1,12 +1,13 @@
 import { defineCollection } from "astro:content";
-import { docsLoader } from "@astrojs/starlight/loaders";
-import { docsSchema } from "@astrojs/starlight/schema";
+import { docsLoader, i18nLoader } from "@astrojs/starlight/loaders";
+import { docsSchema, i18nSchema } from "@astrojs/starlight/schema";
 import { file } from "astro/loaders";
 import { parse } from "yaml";
 import { applicationSchema, literatureSchema, resourceSchema } from "./data/schemas";
 
 export const collections = {
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+  i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
   literature: defineCollection({
     loader: file("src/data/literature.yaml", { parser: parse }),
     schema: literatureSchema,

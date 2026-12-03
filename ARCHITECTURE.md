@@ -21,7 +21,7 @@ flowchart TD
     Dist --> Worker["Cloudflare Worker (ai4ie.org)"]
     Worker -->|static pages| Browser["Visitor browser"]
     Worker -->|/api/search, /mcp search_papers| AI["Workers AI (question embedding)"]
-    Browser -->|3+ words in search| Worker
+    Browser -->|3+ words without an exact title or identifier| Worker
     Client["MCP client"] -->|/mcp| Worker
     Browser -->|on click only| CDN["cdn.jsdelivr.net (@huggingface/transformers@4.2.0)"]
     Browser -->|on click only| HF["huggingface.co / hf.co (pinned CLIP commit)"]

@@ -41,6 +41,27 @@ Find suggestions under the `entry` label and other on-site submissions under
   `CLOUDFLARE_API_TOKEN` (a token with Workers AI: Read) set. Tune `MIN_SCORE` on the tuning
   half only, and set `HIT1_MIN` and `MRR_MIN` in `scripts/lib/eval-metrics.mjs` just below the
   held-out scores it prints.
+- **Search dialog.** With the built site running at `http://localhost:4321/`, use
+  `pnpm test:search` for the real Pagefind UI with local Worker responses. The tests cover exact
+  titles and identifiers, keyboard navigation, deduplication, and failed or stale requests.
+  `pnpm search-dialog-eval` reports the first and first-three paper matches for a separate
+  [20-query set](src/data/search-dialog-eval.json). Pagefind searches pages; the evaluator
+  counts an individual paper link, not the literature page on its own. To compare the three
+  lanes with a pinned local model, run:
+
+  ```sh
+  uv run --script scripts/search-dialog-embeddings.py > "$TMPDIR/ai4ie-hits.json"
+  pnpm search-dialog-eval --hits "$TMPDIR/ai4ie-hits.json"
+  ```
+
+  [BGE-small](https://huggingface.co/BAAI/bge-small-en-v1.5) is a local stand-in, not the
+  production Qwen model. Its raw top five have no cutoff.
+  Keep the live meaning-search evaluation above for model and threshold changes.
+  In the December 2026 run over 150 reading-list entries, none of the eight known-title or
+  DOI queries put a direct paper link first in Pagefind. The combined dialog put all eight
+  first. The raw local model found six of six topic papers first, and the visible dialog
+  presented five first. It also suggested papers for five of six out-of-scope queries.
+  That last count describes the unthresholded fixture, not the live Worker.
 - **Citation records.** After a publisher corrects a record at Crossref, run
   `pnpm run citations -- --refresh` and review the diff of `src/data/citations.json` before
   you commit it.
