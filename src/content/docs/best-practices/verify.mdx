@@ -293,3 +293,18 @@ without the trailer. The trailer is a claim anyone can type, so a shared repo al
   - If a test cannot pass without changing expected values, stop and report the mismatch.
 - When this file and the code disagree, follow the code and say so.
 ```
+
+### Run agents in parallel (level 5)
+
+Start with one agent. Try several when a hard task splits into parts you can check
+separately. For example, give one agent the LCA calculation and another the importer, agree
+on the units and input columns first, and run a known case after combining the changes.
+Use a separate worktree for each agent that edits code.
+
+On randomly drawn tasks to build whole programs, agents with parallel helpers passed about
+1 to 5 percentage points more hidden tests at the end of their runs, at 2.6 to 3.8 times the
+cost of one agent. At the same budget, one agent matched or beat them. Gains were larger on
+hard tasks in ProgramBench, which supplied a working program to check against, but not on
+NL2Repo, which supplied only a written specification. If you have a known answer, ask one
+agent to check against it before paying for parallel runs
+([Lyu et al.](https://arxiv.org/abs/2611.33893)).
