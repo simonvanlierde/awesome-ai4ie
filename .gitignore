@@ -8,6 +8,8 @@ coverage/
 node_modules/
 # `wrangler dev` local state
 .wrangler/
+# Local SourceLedger snapshots and logs for the literature refresh
+.literature-provenance/
 # meaning-search and literature-map vectors, written by `pnpm run embed` before a build
 src/data/literature-vectors.json
 src/data/literature-map-vectors.json
