@@ -41,6 +41,10 @@ Find suggestions under the `entry` label and other on-site submissions under
   not contain abstract text or credentials. Run `pnpm run literature-meta --replay`
   to verify and replay the latest snapshot without querying OpenAlex. Keep the
   snapshot with its log if you need to replay it after another refresh.
+  Run only one refresh or replay per checkout at a time. If an interrupted run
+  leaves a lock behind, make sure no refresh or replay is still running, then
+  remove the empty lock directory with `rmdir .literature-provenance/refresh.lock`
+  and retry.
 - **Cited figures.** Run `pnpm run cited-figures -- --notes <dir>` against a folder of `@<citekey>.md` reading notes to list numbers not yet checked in notes (only text between `%% begin obsidian notes %%` and `%% end obsidian notes %%` counts).
 - **Meaning search quality.** After changing `src/data/search-eval.yaml`, the embedding model or
   `MIN_SCORE`, run `pnpm run embed && pnpm run search-eval` with `CLOUDFLARE_ACCOUNT_ID` and

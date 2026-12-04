@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Keep only the OpenAlex fields the map reads. Never store publisher abstracts.
 import { execFile } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rmdir, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -14,6 +14,7 @@ const SOURCE = "openalex-literature-projection";
 const manifest = fileURLToPath(new URL("./literature-sources.toml", import.meta.url));
 const root = new URL("../", import.meta.url);
 const cache = new URL(".literature-provenance/", root);
+const lock = new URL("refresh.lock", cache);
 const metaPath = new URL("src/data/literature-meta.json", root);
 const raw = new URL(`data/raw/${SOURCE}`, cache);
 
@@ -60,7 +61,7 @@ function ledger(args) {
   });
 }
 
-async function main(replay) {
+async function writeMetadata(replay) {
   const entries = parse(await readFile(new URL("src/data/literature.yaml", root), "utf8"));
   const queries = literatureQueries(entries);
   let snapshot;
@@ -68,12 +69,16 @@ async function main(replay) {
     await ledger(["build", "--dry-run"]);
     snapshot = JSON.parse(await readFile(raw, "utf8"));
   } else {
-    const previous = JSON.parse(await readFile(metaPath, "utf8"));
+    const previous = JSON.parse(
+      await readFile(metaPath, "utf8").catch((error) => {
+        if (error.code === "ENOENT") return "{}";
+        throw error;
+      }),
+    );
     const dois = [...new Set(queries.map(({ doi }) => doi))].sort();
     const works = await worksByDoi(dois, SELECT);
     const retrievedAt = new Date().toISOString();
     snapshot = projectSnapshot(queries, works, previous);
-    await mkdir(cache, { recursive: true });
     const input = new URL("projection.json", cache);
     await writeFile(input, `${JSON.stringify(snapshot, null, 2)}\n`);
     await ledger([
@@ -96,5 +101,16 @@ async function main(replay) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await main(process.argv.includes("--replay"));
+  await mkdir(cache, { recursive: true });
+  await mkdir(lock).catch((error) => {
+    if (error.code === "EEXIST") {
+      throw new Error("A literature metadata command is already running. See MAINTAINING.md.");
+    }
+    throw error;
+  });
+  try {
+    await writeMetadata(process.argv.includes("--replay"));
+  } finally {
+    await rmdir(lock);
+  }
 }
