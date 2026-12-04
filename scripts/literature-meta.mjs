@@ -1,36 +1,116 @@
 #!/usr/bin/env node
-/**
- * Records, for each literature.yaml entry with a DOI or arXiv id, its OpenAlex work id, primary
- * topic and a sha256 of its abstract in src/data/literature-meta.json. The map colours papers
- * by that topic. The abstract text is never stored (publisher copyright); `pnpm run embed`
- * fetches it live. OpenAlex data is CC0 (https://openalex.org/about). Keys are sorted, so a
- * rerun with unchanged data leaves the file byte-identical.
- *
- *   pnpm run literature-meta
- *
- * OPENALEX_API_KEY is optional (scripts/lib/openalex.mjs).
- */
-import { readFile, writeFile } from "node:fs/promises";
+// Keep only the OpenAlex fields the map reads. Never store publisher abstracts.
+import { execFile } from "node:child_process";
+import { mkdir, readFile, rmdir, writeFile } from "node:fs/promises";
+import process from "node:process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { parse } from "yaml";
 import { entryDoi, metaRow, worksByDoi } from "./lib/openalex.mjs";
 
-const META = new URL("../src/data/literature-meta.json", import.meta.url);
-const prev = JSON.parse(await readFile(META, "utf8").catch(() => "{}"));
-const entries = parse(await readFile("src/data/literature.yaml", "utf8"));
-const dois = entries.flatMap((e) => entryDoi(e) ?? []);
-const works = await worksByDoi(dois, "id,doi,primary_topic,abstract_inverted_index");
-// A work OpenAlex did not return this run keeps its previous row, so a gap does not drop it.
-const kept = [];
-const missing = [];
-const rows = entries.flatMap((e) => {
-  const work = works.get(entryDoi(e) ?? "");
-  if (work) return [[e.id, metaRow(work)]];
-  if (!entryDoi(e)) return [];
-  (prev[e.id] ? kept : missing).push(e.id);
-  return prev[e.id] ? [[e.id, prev[e.id]]] : [];
-});
-rows.sort(([a], [b]) => (a < b ? -1 : 1));
-await writeFile(META, `${JSON.stringify(Object.fromEntries(rows), null, 2)}\n`);
-console.log(`${rows.length - kept.length} of ${entries.length} entries found on OpenAlex`);
-if (kept.length) console.log(`kept the previous row for ${kept.length}: ${kept.join(", ")}`);
-if (missing.length) console.log(`no row for ${missing.length}: ${missing.join(", ")}`);
+const exec = promisify(execFile);
+const SELECT = "id,doi,primary_topic,abstract_inverted_index";
+const SOURCE = "openalex-literature-projection";
+const manifest = fileURLToPath(new URL("./literature-sources.toml", import.meta.url));
+const root = new URL("../", import.meta.url);
+const cache = new URL(".literature-provenance/", root);
+const lock = new URL("refresh.lock", cache);
+const metaPath = new URL("src/data/literature-meta.json", root);
+const raw = new URL(`data/raw/${SOURCE}`, cache);
+
+export function literatureQueries(entries) {
+  return entries
+    .flatMap((entry) => {
+      const doi = entryDoi(entry);
+      return doi ? [{ id: entry.id, doi }] : [];
+    })
+    .toSorted((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+export function projectSnapshot(queries, works, previous) {
+  const fetched = Object.create(null);
+  const carried = Object.create(null);
+  for (const { id, doi } of queries) {
+    const work = works.get(doi);
+    if (work) fetched[doi] = metaRow(work);
+    else if (Object.hasOwn(previous, id)) carried[id] = previous[id];
+  }
+  return { queries, fetched, carried };
+}
+
+export function metadataFromSnapshot(queries, snapshot) {
+  if (JSON.stringify(queries) !== JSON.stringify(snapshot.queries)) {
+    throw new Error(
+      "The recorded query list differs from literature.yaml. Refresh the metadata first.",
+    );
+  }
+  return Object.fromEntries(
+    queries.flatMap(({ id, doi }) => {
+      const row =
+        snapshot.fetched[doi] ??
+        (Object.hasOwn(snapshot.carried, id) ? snapshot.carried[id] : undefined);
+      return row ? [[id, row]] : [];
+    }),
+  );
+}
+
+function ledger(args) {
+  return exec("uvx", ["sourceledger@0.9.0", ...args, "--manifest", manifest], {
+    cwd: fileURLToPath(cache),
+    timeout: 60_000,
+  });
+}
+
+async function writeMetadata(replay) {
+  const entries = parse(await readFile(new URL("src/data/literature.yaml", root), "utf8"));
+  const queries = literatureQueries(entries);
+  let snapshot;
+  if (replay) {
+    await ledger(["build", "--dry-run"]);
+    snapshot = JSON.parse(await readFile(raw, "utf8"));
+  } else {
+    const previous = JSON.parse(
+      await readFile(metaPath, "utf8").catch((error) => {
+        if (error.code === "ENOENT") return "{}";
+        throw error;
+      }),
+    );
+    const dois = [...new Set(queries.map(({ doi }) => doi))].sort();
+    const works = await worksByDoi(dois, SELECT);
+    const retrievedAt = new Date().toISOString();
+    snapshot = projectSnapshot(queries, works, previous);
+    const input = new URL("projection.json", cache);
+    await writeFile(input, `${JSON.stringify(snapshot, null, 2)}\n`);
+    await ledger([
+      "record",
+      SOURCE,
+      fileURLToPath(input),
+      "--retrieved-at",
+      retrievedAt,
+      "--parameter",
+      `select=${SELECT}`,
+    ]);
+  }
+  const metadata = metadataFromSnapshot(queries, snapshot);
+  await writeFile(metaPath, `${JSON.stringify(metadata, null, 2)}\n`);
+  console.log(
+    `${Object.keys(snapshot.fetched).length} OpenAlex records, ${Object.keys(snapshot.carried).length} previous rows retained.`,
+  );
+  const missing = queries.filter(({ id }) => !Object.hasOwn(metadata, id)).map(({ id }) => id);
+  if (missing.length) console.log(`No row for ${missing.length}: ${missing.join(", ")}`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await mkdir(cache, { recursive: true });
+  await mkdir(lock).catch((error) => {
+    if (error.code === "EEXIST") {
+      throw new Error("A literature metadata command is already running. See MAINTAINING.md.");
+    }
+    throw error;
+  });
+  try {
+    await writeMetadata(process.argv.includes("--replay"));
+  } finally {
+    await rmdir(lock);
+  }
+}

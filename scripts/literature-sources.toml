@@ -1,0 +1,11 @@
+[[source]]
+id = "openalex-literature-projection"
+name = "AI4IE OpenAlex literature metadata projection"
+status = "implemented"
+url = "https://api.openalex.org/works"
+format = "file"
+vintage = "Recorded OpenAlex query and projected results"
+terms = "OpenAlex data is available under CC0. The projection omits abstract text."
+terms_url = "https://openalex.org/about"
+license = "CC0-1.0"
+redistribute = false
