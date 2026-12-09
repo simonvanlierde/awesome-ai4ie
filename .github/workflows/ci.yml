@@ -27,6 +27,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-pnpm
+        with:
+          save-cache: "true"
       - name: Lint & format check
         run: pnpm run lint
       - name: Dependency licences
@@ -91,7 +93,8 @@ jobs:
       # embed fails the job.
       - uses: $/.github/actions/setup-pnpm
         with:
-          save-cache: "true"
+          # Do not restore a shared package store before running with embedding credentials.
+          cache: ${{ env.EMBED != 'true' }}
       - name: Embed the reading list
         if: env.EMBED == 'true'
         env:
