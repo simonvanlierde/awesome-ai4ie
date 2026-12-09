@@ -1,9 +1,9 @@
 name: Set up pnpm
 description: Node, pnpm and the locked dependencies.
 inputs:
-  cache:
-    description: Cache the pnpm store. Off where a later step sets pnpm up again and moves the store.
-    default: "true"
+  save-cache:
+    description: Save the store after install on the default branch.
+    default: "false"
 runs:
   using: composite
   steps:
@@ -13,12 +13,12 @@ runs:
         cache: false
         install: false
     - id: pnpm-store
-      if: inputs.cache == 'true'
       shell: bash
-      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      run: |
+        store=$(pnpm store path --silent)
+        echo "path=$store" >> "$GITHUB_OUTPUT"
 
     - id: pnpm-cache
-      if: inputs.cache == 'true'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ steps.pnpm-store.outputs.path }}
@@ -26,7 +26,7 @@ runs:
     - run: pnpm install --frozen-lockfile
       shell: bash
 
-    - if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && inputs.cache == 'true' && steps.pnpm-cache.outputs.cache-hit != 'true'
+    - if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && inputs.save-cache == 'true' && steps.pnpm-cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ steps.pnpm-store.outputs.path }}

@@ -74,9 +74,6 @@ jobs:
           # Full history: the sitemap's <lastmod> and each page's "Last updated" come
           # from git, and a shallow clone has no dates to give.
           fetch-depth: 0
-      # withastro/action has no node-version-file input, so read .nvmrc here.
-      - id: node
-        run: echo "version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
       # Brings back the last build's vectors so `pnpm run embed` only embeds changed entries.
       - id: literature-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -92,11 +89,9 @@ jobs:
       # dependencies' install and build code never sees them. A fork's pull request gets no
       # secrets and builds without vectors; on this repo's pull requests and on main a failed
       # embed fails the job.
-      # withastro/action sets pnpm up again, so this store cache would have nothing to save.
-      - if: env.EMBED == 'true'
-        uses: $/.github/actions/setup-pnpm
+      - uses: $/.github/actions/setup-pnpm
         with:
-          cache: "false"
+          save-cache: "true"
       - name: Embed the reading list
         if: env.EMBED == 'true'
         env:
@@ -105,13 +100,28 @@ jobs:
           # Optional: the embed step reads each abstract from OpenAlex, and a key lifts its daily limit.
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: pnpm run embed
-      # Builds the Astro site (also validates internal links) and uploads dist/ as the github-pages artifact.
-      - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
+      - name: Restore Astro's build cache
+        id: astro-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ./node_modules/.astro
+          key: astro-cache-${{ runner.os }}-${{ github.sha }}
+          restore-keys: astro-cache-${{ runner.os }}-
+      - name: Build the site and validate internal links
         env:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+        run: pnpm run build
+      - name: Save Astro's build cache
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && steps.astro-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          node-version: ${{ steps.node.outputs.version }}
-          build-cmd: pnpm run build
+          path: ./node_modules/.astro
+          key: ${{ steps.astro-cache.outputs.cache-primary-key }}
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: dist/
+          include-hidden-files: true
       - name: Configured Turnstile key is present in the build
         if: vars.PUBLIC_TURNSTILE_SITE_KEY != ''
         env:
@@ -162,7 +172,7 @@ jobs:
       # Checks wrangler.jsonc against dist/ here, not first on the push-to-main deploy.
       - name: Workers config (dry run)
         run: pnpm exec wrangler deploy --dry-run --outdir "$RUNNER_TEMP/wrangler"
-      # withastro/action leaves node_modules and dist/ in place, so axe can scan the build.
+      # Scan the built site with axe.
       # No --with-deps: the runner has Chromium's libraries, and apt would only add
       # fonts the site does not use, from a mirror that can take minutes for them.
       - run: pnpm exec playwright install chromium

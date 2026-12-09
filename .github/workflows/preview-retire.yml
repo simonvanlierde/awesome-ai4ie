@@ -44,8 +44,21 @@ jobs:
         if: steps.policy.outputs.retire == 'true'
         with:
           runtime: node@26
-          cache: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+          cache: false
           install: false
+      - id: pnpm-store
+        if: steps.policy.outputs.retire == 'true'
+        run: |
+          store=$(pnpm store path --silent)
+          echo "path=$store" >> "$GITHUB_OUTPUT"
+
+      - id: pnpm-cache
+        if: steps.policy.outputs.retire == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'package.json', 'pnpm-workspace.yaml') }}
+
       - if: steps.policy.outputs.retire == 'true'
         run: pnpm install --frozen-lockfile
       - name: Delete the Preview
