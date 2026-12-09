@@ -142,6 +142,19 @@
   ml: [llm]
   checked: 2026-07
 
+- id: orkas
+  title: Orkas
+  url: https://orkas.ai/use/chat-with-documents/?source=gh_ai4ie
+  kind: tool
+  group: research
+  blurb: "MIT-licensed desktop workspace for asking questions about PDFs and checking citations against the source passages. A selected cloud model receives content needed by the task."
+  good: "tracing statements about system boundaries and reference years to the original pages in public environmental product declarations."
+  notFor: "checking inventory calculations or making product-category-rule judgments. Read the cited passages and verify the methods directly before using an extraction."
+  cost: Free tier + paid
+  data: leaves
+  ml: [llm]
+  checked: 2026-12
+
 # ── Software tools: data and modeling libraries ──────────────────────────────
 - id: brightway
   title: Brightway
