@@ -25,6 +25,8 @@
   --sl-color-gray-3: #7d94b5;
   --sl-color-gray-4: #52688d;
   --sl-color-gray-5: #293c59;
+  /* Text field and select edges: 3:1 against the page and gray-6 panels (WCAG 1.4.11). */
+  --field-border: #586e94;
   --sl-color-gray-6: #101e33;
   --sl-color-black: #091322;
   --sl-color-bg: #091322;
@@ -61,6 +63,7 @@
   --sl-color-gray-3: #536a87;
   --sl-color-gray-4: #7f95b0;
   --sl-color-gray-5: #c4d2e3;
+  --field-border: #6c829f;
   --sl-color-gray-6: #e1e9f3;
   --sl-color-gray-7: #ffffff;
   --sl-color-black: #f1f5f9;
@@ -891,7 +894,7 @@ starlight-menu-button button {
   fill-opacity: 0.9;
 }
 /* Keyboard focus rings the whole node, label included, and strokes its bar; a tap needs no ring. */
-.flow a:focus {
+.flow svg a:focus {
   outline: none;
 }
 .flow a.flow-node:focus-visible {
@@ -1409,7 +1412,7 @@ starlight-menu-button button {
   font-size: 1rem; /* 16px keeps iOS from zooming the page on focus */
   color: var(--sl-color-white);
   background: var(--sl-color-black);
-  border: 1px solid var(--sl-color-gray-5);
+  border: 1px solid var(--field-border);
 }
 @media (scripting: enabled) {
   .lit-entry[data-late] {
@@ -1698,7 +1701,7 @@ starlight-menu-button button {
   font: inherit;
   color: var(--sl-color-white);
   background: var(--sl-color-black);
-  border: 1px solid var(--sl-color-gray-5);
+  border: 1px solid var(--field-border);
   padding: 0.15rem 0.35rem;
 }
 /* Inline citation link (<Cite>). Only "(Author, Year)" stays on one line. */
@@ -2113,7 +2116,7 @@ starlight-menu-button button {
   width: 100%;
   margin-top: 0.3rem;
   padding: 0.5rem 0.6rem;
-  border: 1px solid var(--sl-color-gray-4);
+  border: 1px solid var(--field-border);
   background: var(--sl-color-black);
   color: var(--sl-color-white);
   font: inherit;

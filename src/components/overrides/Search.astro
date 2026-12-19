@@ -275,6 +275,10 @@ import { contributeUrl, siteUrl } from "../../lib/urls";
   .ss-controls {
     margin-block-start: 0.6rem;
   }
+  /* Starlight's gray-5 field edge is under 3:1; focus still swaps in the accent. */
+  #starlight__search .pagefind-ui__search-input {
+    --pagefind-ui-border: var(--field-border);
+  }
   .search-container[data-identifier-query] :is(.pagefind-ui__drawer, .ss-hint),
   .search-container[data-exact-paper] .ss-hint {
     display: none;

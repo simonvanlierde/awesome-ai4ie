@@ -193,16 +193,32 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     }).observe(list, { childList: true });
   });
   await page.unroute("**/api/search");
+  const answered = Promise.withResolvers();
   await page.route("**/api/search", async (route) => {
     await searchInput.fill("metal");
-    await route.fulfill({
-      json: {
-        hits: [{ href: "/literature/", title: "Test paper", year: 2026, blurb: "Test result" }],
-      },
-    });
+    await route
+      .fulfill({
+        json: {
+          hits: [
+            {
+              href: "/literature/#late-result",
+              title: "Test paper",
+              year: 2026,
+              blurb: "Test result",
+            },
+          ],
+        },
+      })
+      .catch(() => {
+        // The new query aborts the request before the fixture can respond.
+      });
+    answered.resolve();
   });
   await searchInput.fill("what papers sort waste");
   await suggest.waitFor({ state: "hidden" });
+  // Give the late answer the time it would need to render before asserting it did not.
+  await answered.promise;
+  await page.evaluate(() => new Promise(requestAnimationFrame));
   if (await results.getAttribute("data-unexpected-hit"))
     fail(`${name}: a previous search result appeared after the query changed`);
 
@@ -228,6 +244,75 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
         () => false,
       );
     if (!shown) fail(`${name}: a failed paper search did not say "${said}"`);
+  }
+}
+// Fig. 1's HTML links keep a visible focus ring; only the SVG nodes swap it for their own.
+{
+  const page = await (await browser.newContext({ viewport: VIEWPORTS.desktop })).newPage();
+  await page.goto(root);
+  await page.locator(".flow svg:visible .flow-node").last().focus();
+  await page.keyboard.press("Tab");
+  const ring = await page.evaluate(() => {
+    const el = document.activeElement;
+    return el?.textContent === "Source data" ? getComputedStyle(el).outlineStyle : "not focused";
+  });
+  if (ring === "none" || ring === "not focused")
+    fail(`Tab past Fig. 1: the Source data link shows no focus ring (${ring})`);
+}
+// WCAG 1.4.11: a text field's or select's border reaches 3:1 against the colours on both sides.
+{
+  function luminance(colour) {
+    const [r, g, b] = colour
+      .match(/[\d.]+/g)
+      .map(Number)
+      .map((v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function ratio(a, b) {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  const fields = {
+    "": ".pagefind-ui__search-input",
+    "literature/": ".lit-search input, .lit-sort select",
+    "contribute/": ".cf-field :is(input, select, textarea)",
+    "demos/": ".zsd-labels input",
+  };
+  for (const colorScheme of ["light", "dark"]) {
+    const page = await (await browser.newContext({ colorScheme })).newPage();
+    for (const [path, selector] of Object.entries(fields)) {
+      await page.goto(new URL(path, root).href);
+      if (path === "") await page.locator("site-search button[data-open-modal]").click();
+      await page.locator(selector).first().waitFor({ state: "attached" });
+      // A focused field shows the accent instead; measure the resting edge.
+      await page.evaluate(() => document.activeElement?.blur());
+      // Each field's border, then the first opaque background inside and outside it.
+      const found = await page.locator(selector).evaluateAll((els) =>
+        els.map((el) => {
+          const colours = [el.name, getComputedStyle(el).borderTopColor];
+          for (const start of [el, el.parentElement]) {
+            let bg = "rgb(255, 255, 255)";
+            for (let e = start; e; e = e.parentElement) {
+              const c = getComputedStyle(e).backgroundColor;
+              if (c !== "rgba(0, 0, 0, 0)") {
+                bg = c;
+                break;
+              }
+            }
+            colours.push(bg);
+          }
+          return colours;
+        }),
+      );
+      for (const [field, border, inside, outside] of found) {
+        const min = Math.min(ratio(border, inside), ratio(border, outside));
+        if (min < 3)
+          fail(`${colorScheme} /${path}: ${selector} ${field} border is ${min.toFixed(2)}:1`);
+      }
+    }
   }
 }
 
