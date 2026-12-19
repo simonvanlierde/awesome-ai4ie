@@ -64,6 +64,13 @@ describe("pagePath", () => {
   ])("serves %s at %s", (file, path) => {
     expect(pagePath(file)).toBe(path);
   });
+
+  it.each(["a:b/index.html", "*.html", "100%.html", "a b/index.html"])(
+    "rejects %s, which _headers would read as a pattern",
+    (file) => {
+      expect(() => pagePath(file)).toThrow("not a literal _headers path");
+    },
+  );
 });
 
 describe("headerRules", () => {

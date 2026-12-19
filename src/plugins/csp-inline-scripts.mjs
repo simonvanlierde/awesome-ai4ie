@@ -17,16 +17,19 @@ import { appendFile, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const META = /(<meta http-equiv="content-security-policy" content=")([^"]*)(")/;
-const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
-const INLINE_STYLE = /<style[^>]*>([\s\S]*?)<\/style>/g;
+export const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
+export const INLINE_STYLE = /<style[^>]*>([\s\S]*?)<\/style>/g;
 const HASH = / 'sha256-[^']*'/g;
 const INDEX_HTML = /(^|\/)index\.html$/;
 const HTML = /\.html$/;
+// `_headers` reads `:name` as a placeholder, `*` as a splat and `%` as an escape.
+const PATTERN_SYNTAX = /[:*%\s]/;
 // Cloudflare's documented limits for Workers static assets `_headers`.
 export const MAX_LINE = 2000;
 export const MAX_RULES = 100;
 
-const hashes = (html, pattern) => [
+/** The CSP sources of the bodies `pattern` matches in `html`, one per distinct body. */
+export const hashes = (html, pattern) => [
   ...new Set(
     [...html.matchAll(pattern)].map(
       ([, body]) => `'sha256-${createHash("sha256").update(body).digest("base64")}'`,
@@ -60,7 +63,10 @@ export function addInlineScriptHashes(html) {
 
 /** The URL path Workers static assets serve a built HTML file at (`tools/index.html` is `/tools/`). */
 export function pagePath(file) {
-  return `/${file.replace(INDEX_HTML, "$1").replace(HTML, "")}`;
+  const path = `/${file.replace(INDEX_HTML, "$1").replace(HTML, "")}`;
+  if (PATTERN_SYNTAX.test(path))
+    throw new Error(`page path ${JSON.stringify(path)} is not a literal _headers path`);
+  return path;
 }
 
 /** `_headers` rules that send each page's policy, `pages` mapping a URL path to its policy. */
