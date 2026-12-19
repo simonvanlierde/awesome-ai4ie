@@ -11,7 +11,7 @@ Anyone can propose a change in an issue or pull request. I decide what goes in u
 [contribution rules](CONTRIBUTING.md#ground-rules). If I turn a proposal down, I say why in
 the issue or pull request.
 
-Planned work is in [ROADMAP.md](ROADMAP.md).
+Planned work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Who has access
 

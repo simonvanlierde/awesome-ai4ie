@@ -1,14 +1,14 @@
 # Roadmap
 
 Planned work for the next year. Issues and pull requests can change the order.
-[Governance](GOVERNANCE.md), [released changes](CHANGELOG.md) and
-[routine upkeep](MAINTAINING.md#routine).
+[Governance](../GOVERNANCE.md), [released changes](../CHANGELOG.md) and
+[routine upkeep](../MAINTAINING.md#routine).
 
 Last reviewed: 2026-11-26
 
 ## Now
 
-- **Working-group adoption and a second maintainer.** Review the guide with the AI4IE working group, decide whether to move the repository into a shared organisation, and add a second maintainer ([MAINTAINING.md](MAINTAINING.md)).
+- **Working-group adoption and a second maintainer.** Review the guide with the AI4IE working group, decide whether to move the repository into a shared organisation, and add a second maintainer ([MAINTAINING.md](../MAINTAINING.md)).
 - **Fill open gaps on the applications map.** Add vetted entries for the fields and techniques under "Not mapped yet" as papers and suggestions arrive, and give each a maturity stage.
 
 ## Next
@@ -22,4 +22,4 @@ Last reviewed: 2026-11-26
 - Entries without a primary source that a person has read.
 - Turning the site into a general machine learning textbook outside industrial ecology.
 
-To suggest a paper, application, tool or site change, open an issue. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send a pull request.
+To suggest a paper, application, tool or site change, open an issue. [CONTRIBUTING.md](../CONTRIBUTING.md) says how to send a pull request.
