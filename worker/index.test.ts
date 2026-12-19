@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { POLL_OPTION_IDS } from "../src/lib/poll";
+import { contributePayload } from "../src/lib/contribute";
+import { POLL_OPTION_IDS, pollPayload } from "../src/lib/poll";
 import { EMBED_DIM, EMBED_MODEL, queryText } from "../src/lib/semantic";
 import worker, { Poll } from "./index";
 import { AI_TIMEOUT_MS, type Env, limitKey } from "./search";
@@ -934,5 +935,40 @@ describe("/api/poll", () => {
       e,
     );
     expect(ok.status).toBe(200);
+  });
+});
+
+describe("payloads the site sends", () => {
+  beforeEach(() => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input).includes("turnstile")
+        ? Response.json({ success: true })
+        : Response.json({ number: 7, html_url: "https://example.org/issues/7" }, { status: 201 }),
+    );
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("the contribute form's payload is accepted", async () => {
+    const data = new FormData();
+    for (const [name, value] of Object.entries({
+      type: "resource",
+      title: " OpenLCA Python bridge ",
+      details: "A small Python wrapper that exports LCI results with unit checks.",
+      url: "https://example.org/openlca-bridge",
+      attribution: "",
+    }))
+      data.set(name, value);
+    const body = JSON.stringify(contributePayload(data, "ok-token"));
+    const res = await worker.fetch(post(body, { path: "/api/contribute" }), contributeEnv());
+    expect(res.status).toBe(201);
+  });
+
+  it("the norms poll's payload is accepted", async () => {
+    const body = JSON.stringify(pollPayload(["golden-test"], "ok-token"));
+    const res = await worker.fetch(post(body, { path: "/api/poll" }), contributeEnv());
+    expect(res.status).toBe(200);
   });
 });
