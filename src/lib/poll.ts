@@ -55,3 +55,8 @@ export interface PollResponse {
   voters: number;
   turnstileRequired: boolean;
 }
+
+/** The /api/poll vote body, as worker/poll.ts reads it. */
+export function pollPayload(choices: readonly string[], token: string) {
+  return { choices, token };
+}

@@ -101,6 +101,78 @@ for (const colorScheme of ["light", "dark"]) {
     }
   }
 }
+// The contribute form and the norms poll: field errors sit by the field, and a failed or
+// finished send keeps focus on its button. Turnstile is stubbed, so any site key works.
+await checkForms();
+async function checkForms() {
+  const page = await (await browser.newContext({ viewport: VIEWPORTS.desktop })).newPage();
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: `window.turnstile = {
+        cbs: [],
+        render(_, o) { setTimeout(() => o.callback("t")); return String(this.cbs.push(o.callback) - 1); },
+        reset(id) { setTimeout(() => this.cbs[id]("t")); },
+      };`,
+    }),
+  );
+  await page.goto(new URL("contribute/", root).href);
+  if (!(await page.locator("contribute-form").getAttribute("data-turnstile-site-key"))) {
+    console.log("forms: skipped, the build has no PUBLIC_TURNSTILE_SITE_KEY");
+    return;
+  }
+  const title = page.locator("#cf-title");
+  const send = page.locator(".cf-submit");
+  await send.waitFor();
+  await title.fill("ab");
+  await page.locator("#cf-details").fill("Enough detail to pass the check.");
+  await send.click();
+  const error = page.locator("#cf-title-error");
+  if (
+    (await title.getAttribute("aria-invalid")) !== "true" ||
+    !(await title.getAttribute("aria-describedby"))?.split(" ").includes("cf-title-error") ||
+    !(await error.isVisible()) ||
+    !(await error.evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight))
+  )
+    fail("contribute: a short title shows no error by the field");
+  await title.fill("A long enough title");
+  if ((await title.getAttribute("aria-invalid")) || (await error.isVisible()))
+    fail("contribute: the title error stays after the title is fixed");
+
+  const issues = "https://example.org/issues?q=label%3Ax";
+  await page.route("**/api/contribute", (route) =>
+    route.fulfill({ status: 502, json: { error: "Stubbed failure.", issueUrl: issues } }),
+  );
+  await send.focus();
+  await page.keyboard.press("Enter");
+  await page.locator(".cf-status", { hasText: "Stubbed failure." }).waitFor();
+  if (!(await send.evaluate((el) => el === document.activeElement)))
+    fail("contribute: a failed send moved focus off the submit button");
+  const links = page.locator(".cf-status a");
+  if ((await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).join() !== issues)
+    fail("contribute: the issueUrl of a send error is not a link");
+
+  const counts = { counts: {}, voters: 0, turnstileRequired: true };
+  let ok = false;
+  await page.route("**/api/poll", (route) =>
+    route.request().method() === "GET" || ok
+      ? route.fulfill({ json: counts })
+      : route.fulfill({ status: 500, json: { error: "Stubbed failure." } }),
+  );
+  await page.reload();
+  const vote = page.locator(".np-submit");
+  await vote.waitFor();
+  await page.locator(".np-checkbox").first().check();
+  for (const outcome of ["failed", "recorded"]) {
+    ok = outcome === "recorded";
+    await vote.focus();
+    await page.keyboard.press("Enter");
+    await page.locator(".np-status", { hasText: ok ? "Vote recorded" : "Stubbed" }).waitFor();
+    if (!(await vote.evaluate((el) => el === document.activeElement)))
+      fail(`poll: a ${outcome} vote moved focus off the vote button`);
+  }
+}
+
 // Interactions axe cannot reach by loading a page: open states and focus.
 function fail(msg) {
   console.log(`interaction: ${msg}`);

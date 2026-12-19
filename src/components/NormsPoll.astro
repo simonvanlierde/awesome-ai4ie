@@ -53,7 +53,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
 </norms-poll>
 
 <script>
-  import { POLL_OPTION_IDS, type PollResponse } from "../lib/poll";
+  import { POLL_OPTION_IDS, type PollResponse, pollPayload } from "../lib/poll";
   import { mountTurnstile, type TurnstileHandle } from "../lib/turnstile";
   import { siteUrl } from "../lib/urls";
 
@@ -96,6 +96,13 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
       const checkboxes = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="choices"]'));
       const siteKey = this.dataset.turnstileSiteKey ?? "";
       let turnstile: TurnstileHandle | null = null;
+      // Not `disabled` once the button is in use: a disabled button drops keyboard focus to
+      // the page.
+      let busy = false;
+      const setBusy = (on: boolean) => {
+        busy = on;
+        submitBtn.setAttribute("aria-disabled", String(on));
+      };
 
       const renderCounts = (data: PollResponse) => {
         const total = data.voters;
@@ -119,7 +126,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
           cb.checked = chosen.has(cb.value);
           cb.disabled = true;
         }
-        submitBtn.disabled = true;
+        setBusy(true);
         submitBtn.textContent = "Vote recorded";
         turnstileBox.hidden = true;
       };
@@ -161,7 +168,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
 
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (submitBtn.disabled || readSavedChoices().length > 0) return;
+        if (busy || submitBtn.disabled || readSavedChoices().length > 0) return;
 
         const choices = checkboxes.filter((cb) => cb.checked).map((cb) => cb.value);
         if (choices.length === 0) {
@@ -176,21 +183,21 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
           return;
         }
 
-        submitBtn.disabled = true;
+        setBusy(true);
         status.textContent = "Recording vote…";
 
         try {
           const res = await fetch(siteUrl("api/poll"), {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ choices, token }),
+            body: JSON.stringify(pollPayload(choices, token)),
             signal: AbortSignal.timeout(8000),
           });
           const payload = (await res.json().catch(() => ({}))) as Partial<PollResponse> & {
             error?: string;
           };
           if (!res.ok) {
-            submitBtn.disabled = false;
+            setBusy(false);
             turnstile?.reset();
             status.textContent = payload.error ?? "Could not record your vote. Try again.";
             return;
@@ -200,7 +207,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
           markVoted(choices);
           status.textContent = "Vote recorded. Counts updated.";
         } catch {
-          submitBtn.disabled = false;
+          setBusy(false);
           turnstile?.reset();
           status.textContent = "Could not reach the server. Check your connection and try again.";
         }
@@ -345,11 +352,12 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
     font-size: var(--sl-text-sm);
     cursor: pointer;
   }
-  .np-submit:hover:not(:disabled) {
+  .np-submit:hover:not(:disabled, [aria-disabled="true"]) {
     border-color: var(--sl-color-accent);
     color: var(--sl-color-text-accent);
   }
-  .np-submit:disabled {
+  .np-submit:disabled,
+  .np-submit[aria-disabled="true"] {
     opacity: 0.65;
     cursor: default;
   }

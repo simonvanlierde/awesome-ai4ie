@@ -40,6 +40,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
         maxlength="140"
         autocomplete="off"
       />
+      <p id="cf-title-error" class="cf-error" hidden></p>
     </div>
 
     <div class="cf-field">
@@ -51,6 +52,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
         required
         minlength="10"
         maxlength="4000"></textarea>
+      <p id="cf-details-error" class="cf-error" hidden></p>
     </div>
 
     <div class="cf-field">
@@ -63,6 +65,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
         placeholder="https://doi.org/..."
         autocomplete="off"
       />
+      <p id="cf-url-error" class="cf-error" hidden></p>
     </div>
 
     <div class="cf-field">
@@ -91,6 +94,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
 </contribute-form>
 
 <script>
+  import { contributePayload } from "../lib/contribute";
   import { mountTurnstile, type TurnstileHandle } from "../lib/turnstile";
 
   const TYPE_HINTS: Record<string, string> = {
@@ -135,6 +139,12 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
       if (!siteKey) return;
 
       let turnstile: TurnstileHandle | null = null;
+      // Not `disabled` while sending: a disabled button drops keyboard focus to the page.
+      let busy = false;
+      const setBusy = (on: boolean) => {
+        busy = on;
+        submitBtn.setAttribute("aria-disabled", String(on));
+      };
       const showFallback = () => {
         submitBtn.disabled = true;
         form.hidden = true;
@@ -147,78 +157,116 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
       typeSelect.addEventListener("change", updateHint);
       updateHint();
 
-      const setStatus = (msg: string, issueUrl?: string | null) => {
+      const setStatus = (
+        msg: string,
+        issueUrl?: string | null,
+        linkText = "View the issue on GitHub",
+      ) => {
         status.replaceChildren();
         status.append(document.createTextNode(msg));
         if (issueUrl) {
           status.append(document.createTextNode(" "));
           const link = document.createElement("a");
           link.href = issueUrl;
-          link.textContent = "View the issue on GitHub";
+          link.textContent = linkText;
           status.append(link, document.createTextNode("."));
         }
       };
 
+      // Each check's message shows under its field; the status line is for the send itself.
+      const checks = [
+        {
+          name: "title",
+          valid: (v: string) => v.length >= 3,
+          error: "Enter a short title (at least 3 characters).",
+        },
+        {
+          name: "details",
+          valid: (v: string) => v.length >= 10,
+          error: "Add a bit more detail (at least 10 characters).",
+        },
+        {
+          name: "url",
+          valid: (v: string) => !v || /^https?:\/\//i.test(v),
+          error: "Link must start with http:// or https://.",
+        },
+      ] as const;
+      const fieldOf = (name: string) =>
+        form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+      const showError = (name: string, error: string | null) => {
+        const field = fieldOf(name);
+        const errorEl = form.querySelector<HTMLElement>(`#${field.id}-error`);
+        if (!errorEl) return;
+        errorEl.textContent = error ?? "";
+        errorEl.hidden = !error;
+        if (error) {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", errorEl.id);
+        } else {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        }
+      };
+      for (const check of checks)
+        fieldOf(check.name).addEventListener("input", (event) => {
+          const field = event.currentTarget as HTMLInputElement | HTMLTextAreaElement;
+          if (field.hasAttribute("aria-invalid") && check.valid(field.value.trim()))
+            showError(check.name, null);
+        });
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const data = new FormData(form);
-        const type = String(data.get("type") ?? "");
-        const title = String(data.get("title") ?? "").trim();
-        const details = String(data.get("details") ?? "").trim();
-        const url = String(data.get("url") ?? "").trim();
-        const attribution = String(data.get("attribution") ?? "").trim();
+        if (busy) return;
+        const payload = contributePayload(new FormData(form), turnstile?.getToken() ?? "");
 
-        if (title.length < 3) {
-          setStatus("Enter a short title (at least 3 characters).");
-          form.querySelector<HTMLInputElement>("#cf-title")?.focus();
-          return;
-        }
-        if (details.length < 10) {
-          setStatus("Add a bit more detail (at least 10 characters).");
-          form.querySelector<HTMLTextAreaElement>("#cf-details")?.focus();
-          return;
-        }
-        if (url && !/^https?:\/\//i.test(url)) {
-          setStatus("Link must start with http:// or https://.");
-          form.querySelector<HTMLInputElement>("#cf-url")?.focus();
+        const failed = checks.filter((check) => !check.valid(payload[check.name]));
+        for (const check of checks)
+          showError(check.name, failed.includes(check) ? check.error : null);
+        if (failed.length > 0) {
+          setStatus("");
+          fieldOf(failed[0].name).focus();
           return;
         }
 
-        const token = turnstile?.getToken() ?? "";
-        if (!token) {
+        if (!payload.token) {
           setStatus("Complete the verification check before submitting.");
           return;
         }
 
-        submitBtn.disabled = true;
+        setBusy(true);
         setStatus("Sending submission…");
 
         try {
           const res = await fetch(form.action, {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ type, title, details, url, attribution, token }),
+            body: JSON.stringify(payload),
             signal: AbortSignal.timeout(10000),
           });
-          const payload = (await res.json().catch(() => ({}))) as {
+          const reply = (await res.json().catch(() => ({}))) as {
             ok?: boolean;
             issueUrl?: string | null;
             error?: string;
           };
           if (!res.ok) {
             if (res.status === 503 || res.status === 404) fallback.hidden = false;
-            submitBtn.disabled = false;
+            setBusy(false);
             turnstile?.reset();
-            setStatus(payload.error ?? "Submission failed. Try again or use GitHub Issues.");
+            // A timed-out send may still have opened an issue; the Worker then links the list.
+            setStatus(
+              reply.error ?? "Submission failed. Try again or use GitHub Issues.",
+              reply.issueUrl,
+              "See recent submissions on GitHub",
+            );
             return;
           }
           form.reset();
           updateHint();
           turnstile?.reset();
-          submitBtn.disabled = false;
-          setStatus("Submission received for review.", payload.issueUrl);
+          setBusy(false);
+          setStatus("Submission received for review.", reply.issueUrl);
         } catch {
-          submitBtn.disabled = false;
+          setBusy(false);
           turnstile?.reset();
           setStatus("Could not reach the server. Check your connection or use GitHub Issues.");
         }
@@ -297,6 +345,17 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-2);
   }
+  .cf-field [aria-invalid="true"] {
+    border-color: var(--sl-color-white);
+    box-shadow: inset 0 0 0 1px var(--sl-color-white);
+  }
+  .cf-error {
+    margin: 0;
+    font-family: var(--font-read);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
   .cf-actions {
     display: flex;
     flex-wrap: wrap;
@@ -316,10 +375,11 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
     font-size: var(--sl-text-sm);
     cursor: pointer;
   }
-  .cf-submit:hover:not(:disabled) {
+  .cf-submit:hover:not(:disabled, [aria-disabled="true"]) {
     opacity: 0.9;
   }
-  .cf-submit:disabled {
+  .cf-submit:disabled,
+  .cf-submit[aria-disabled="true"] {
     opacity: 0.6;
     cursor: default;
   }
