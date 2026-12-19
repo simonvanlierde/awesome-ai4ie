@@ -20,7 +20,7 @@ To make the change yourself:
    `feat(literature): add Smith 2025`. One entry per pull request is enough.
 
 Edit the file on GitHub or follow **Edit page** on the site. To run the site locally, see
-the [development section](README.md#development). Adding a demo, an Agent Skill or code? Jump
+[DEVELOPMENT.md](DEVELOPMENT.md). Adding a demo, an Agent Skill or code? Jump
 to [Adding an interactive demo](#adding-an-interactive-demo),
 [Adding an Agent Skill](#adding-an-agent-skill), or [Changing code](#changing-code).
 
@@ -199,7 +199,7 @@ A change to code comes with tests. A fix adds a test that fails without it, and 
 one for what it does. Run `pnpm run check`, `pnpm run lint` and `pnpm test` before you push; CI
 runs them on every pull request.
 
-CI checks page weight with `pnpm run page-weight` (see [`MAINTAINING.md`](MAINTAINING.md#routine) for budgets). If you edit `CITATION.cff`, sync `codemeta.json` and `.zenodo.json` with `pnpm exec prek run citesync-write --stage manual --all-files`.
+CI checks page weight with `pnpm run page-weight` (see [`DEVELOPMENT.md`](DEVELOPMENT.md#routine) for budgets). If you edit `CITATION.cff`, sync `codemeta.json` and `.zenodo.json` with `pnpm exec prek run citesync-write --stage manual --all-files`.
 
 Coding standards: [Biome](https://biomejs.dev) formats and lints everything, so run
 `pnpm run lint:fix` instead of formatting by hand. Comments say why, not what. A new
