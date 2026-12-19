@@ -27,6 +27,31 @@ export type Env = {
 // Longer than any question a reader types; caps what one request can spend.
 export const MAX_QUERY = 300;
 
+// Bytes. The largest legitimate POST is a contribution: 4000 characters of details, under
+// 30 KiB even with every character JSON-escaped.
+export const MAX_BODY = 64 * 1024;
+
+/** The body's bytes, or null once it passes `max`: reading stops there, so a client cannot
+ * make the Worker buffer an unbounded body. */
+export async function readCapped(request: Request, max = MAX_BODY): Promise<ArrayBuffer | null> {
+  if (Number(request.headers.get("content-length")) > max) return null;
+  if (!request.body) return new ArrayBuffer(0);
+  const reader = request.body.getReader();
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  for (;;) {
+    // biome-ignore lint/performance/noAwaitInLoops: a stream yields its chunks in order
+    const { done, value } = await reader.read();
+    if (done) return new Blob(chunks).arrayBuffer();
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+}
+
 // One isolate serves many requests; the assets change only with a deploy.
 const assets = new Map<string, Promise<unknown>>();
 /** What `load` gives, worked out once per isolate under `key`. */

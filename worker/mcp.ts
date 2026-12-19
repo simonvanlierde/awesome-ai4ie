@@ -12,7 +12,15 @@ import type { AppEntry, ResourceEntry } from "../src/data/schemas.ts";
 import { RESOURCE_KINDS } from "../src/data/schemas.ts";
 import { currentTag, IE_TAGS, ML_TAGS, type TagDim, TOPIC_TAGS } from "../src/data/tags.ts";
 import { CONCEPTS } from "../src/data/vocabulary.gen.ts";
-import { cachedJson, type Env, loadIndex, MAX_QUERY, searchPapers, withinLimit } from "./search.ts";
+import {
+  cachedJson,
+  type Env,
+  loadIndex,
+  MAX_QUERY,
+  readCapped,
+  searchPapers,
+  withinLimit,
+} from "./search.ts";
 
 type Data = {
   applications: (AppEntry & { href: string })[];
@@ -287,7 +295,11 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
   if (rejected) return rejected;
   // MCP dropped JSON-RPC batches in 2025-06-18, but the SDK still takes up to 100 per POST,
   // which would let one request fan out into many searches.
-  if (request.method === "POST" && (await request.clone().text()).trimStart().startsWith("["))
+  if (request.method !== "POST")
+    return createMcpHandler(() => buildServer(request, env)).fetch(request);
+  const body = await readCapped(request.clone());
+  if (!body) return new Response("Request body too large", { status: 413 });
+  if (new TextDecoder().decode(body).trimStart().startsWith("["))
     return Response.json(
       {
         jsonrpc: "2.0",

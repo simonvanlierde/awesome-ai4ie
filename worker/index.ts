@@ -5,7 +5,7 @@ import type { IndexEntry } from "../src/lib/semantic.ts";
 import { handleContribute } from "./contribute.ts";
 import { handleMcp } from "./mcp.ts";
 import { handlePoll, Poll } from "./poll.ts";
-import { type Env, MAX_QUERY, searchPapers, withinLimit } from "./search.ts";
+import { type Env, MAX_QUERY, readCapped, searchPapers, withinLimit } from "./search.ts";
 
 export { Poll };
 
@@ -13,7 +13,13 @@ export { Poll };
 export type Hit = Pick<IndexEntry, "title" | "year" | "blurb" | "href">;
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(incoming: Request, env: Env): Promise<Response> {
+    let request = incoming;
+    if (request.method === "POST") {
+      const body = await readCapped(request);
+      if (!body) return new Response("Request body too large", { status: 413 });
+      request = new Request(request, { body });
+    }
     const url = new URL(request.url);
     if (url.pathname === "/mcp") return handleMcp(request, env);
     if (url.pathname === "/api/contribute") return handleContribute(request, env);

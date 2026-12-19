@@ -20,13 +20,11 @@ function jsonError(message: string, status: number): Response {
   return Response.json({ error: message }, { status, headers: NO_STORE });
 }
 
+// Totals stored before an option was added lack its id; it starts at 0, not undefined (NaN after +1).
 async function readTotals(storage: Pick<PollTransaction, "get">): Promise<Totals> {
-  return (
-    (await storage.get<Totals>(COUNTS_KEY)) ?? {
-      counts: Object.fromEntries(POLL_OPTION_IDS.map((id) => [id, 0])) as PollCounts,
-      voters: 0,
-    }
-  );
+  const stored = await storage.get<Totals>(COUNTS_KEY);
+  const zeros = Object.fromEntries(POLL_OPTION_IDS.map((id) => [id, 0])) as PollCounts;
+  return { counts: { ...zeros, ...stored?.counts }, voters: stored?.voters ?? 0 };
 }
 
 // One object stores totals for this poll. A ballot changes the option counts and voter count

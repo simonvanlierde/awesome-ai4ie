@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     coverage: {
-      include: ["src/**/*.{ts,tsx,mjs}"],
+      include: ["src/**/*.{ts,tsx,mjs}", "worker/**/*.ts"],
       reporter: ["text", "lcov"],
       thresholds: { lines: 80, statements: 80 },
     },

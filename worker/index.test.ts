@@ -235,6 +235,8 @@ describe("worker", () => {
 
   it.each([
     ["one row short", (3 - 1) * EMBED_DIM * 4],
+    // Every row still slices; only the length check catches it.
+    ["one row long", (3 + 1) * EMBED_DIM * 4],
     ["rows of another length", 3 * 2 * 4],
     ["empty", 0],
   ])("answers 503 when the vectors file is %s, without calling the model", async (_, n) => {
@@ -251,6 +253,64 @@ describe("worker", () => {
     const w = await fresh();
     expect((await w.fetch(post('{"q": "a b c"}'), e)).status).toBe(503);
     expect((await w.fetch(post('{"q": "a b c"}'), e)).status).toBe(200);
+  });
+});
+
+describe("request size", () => {
+  const MiB = 1024 * 1024;
+  const CHUNK = 16 * 1024;
+  /** A 50 MiB body sent in chunks, with no content-length, counting the bytes pulled. */
+  const flood = () => {
+    let pulled = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (pulled >= 50 * MiB) return controller.close();
+        pulled += CHUNK;
+        controller.enqueue(new Uint8Array(CHUNK).fill(32));
+      },
+    });
+    return { body, pulled: () => pulled };
+  };
+
+  it.each(["/api/search", "/mcp", "/api/contribute", "/api/poll"])(
+    "answers 413 to a 50 MiB body on %s, reading little past 64 KiB",
+    async (path) => {
+      const { body, pulled } = flood();
+      const e = contributeEnv();
+      const r = await worker.fetch(
+        new Request(`https://ai4ie.org${path}`, {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body,
+          duplex: "half",
+        } as RequestInit),
+        e,
+      );
+      expect(r.status).toBe(413);
+      expect(pulled()).toBeLessThanOrEqual(64 * 1024 + 2 * CHUNK);
+      expect((e as ReturnType<typeof env>).runs).toEqual([]);
+    },
+  );
+
+  it("answers 413 from content-length alone, before reading the body", async () => {
+    const { body, pulled } = flood();
+    const r = await worker.fetch(
+      new Request("https://ai4ie.org/api/search", {
+        method: "POST",
+        headers: { "content-type": "application/json", "content-length": String(50 * MiB) },
+        body,
+        duplex: "half",
+      } as RequestInit),
+      env(),
+    );
+    expect(r.status).toBe(413);
+    expect(pulled()).toBeLessThanOrEqual(CHUNK);
+  });
+
+  it("still answers a body just under the cap", async () => {
+    const q = "waste sorting with cameras";
+    const padded = JSON.stringify({ q }).padEnd(64 * 1024, " ");
+    expect((await worker.fetch(post(padded), env())).status).toBe(200);
   });
 });
 
@@ -564,8 +624,7 @@ describe("/mcp", () => {
   });
 });
 
-function memoryPoll() {
-  let committed: unknown;
+function memoryPoll(committed?: unknown) {
   let pending = Promise.resolve();
   let fail = false;
   const object = new Poll({
@@ -611,6 +670,7 @@ type ContributeEnvOpts = {
   turnstileSecret?: string;
   githubToken?: string;
   poll?: ReturnType<typeof memoryPoll> | null;
+  keys?: string[];
 };
 
 function contributeEnv({
@@ -620,6 +680,7 @@ function contributeEnv({
   turnstileSecret = "test-turnstile-secret",
   githubToken = "test-github-token",
   poll = memoryPoll(),
+  keys = [],
 }: ContributeEnvOpts = {}): Env {
   const base = env();
   return {
@@ -627,10 +688,12 @@ function contributeEnv({
     ...(withLimiter
       ? {
           CONTRIBUTE_LIMIT: {
-            limit: () =>
-              allowed === "throws"
+            limit: ({ key }: { key: string }) => {
+              keys.push(key);
+              return allowed === "throws"
                 ? Promise.reject(new Error("limiter down"))
-                : Promise.resolve({ success: allowed }),
+                : Promise.resolve({ success: allowed });
+            },
           },
           CONTRIBUTE_LIMIT_GLOBAL: {
             limit: () => Promise.resolve({ success: globalAllowed }),
@@ -689,8 +752,21 @@ describe("/api/contribute", () => {
     expect((await worker.fetch(req(), contributeEnv({ allowed: "throws" }))).status).toBe(503);
   });
 
+  it("keys the per-IP limit on the visitor's IPv6 /64", async () => {
+    const keys: string[] = [];
+    const e = contributeEnv({ allowed: false, keys });
+    const ips = ["2001:db8:0:1::1", "2001:db8:0:1:ffff::2", "198.51.100.7"];
+    await Promise.all(
+      ips.map((ip) =>
+        worker.fetch(post(JSON.stringify(validBody), { path: "/api/contribute", ip }), e),
+      ),
+    );
+    expect(keys).toEqual(["2001:db8:0:1", "2001:db8:0:1", "198.51.100.7"]);
+  });
+
   it("validates payload fields and rejects any email field", async () => {
     const e = contributeEnv();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ success: true }));
     const cases: unknown[] = [
       { ...validBody, email: "person@example.org" },
       { ...validBody, type: "unknown-type" },
@@ -702,6 +778,8 @@ describe("/api/contribute", () => {
       { ...validBody, url: "not-a-url" },
       { ...validBody, attribution: "x".repeat(121) },
       { ...validBody, token: "   " },
+      { ...validBody, token: "x".repeat(2049) },
+      { ...validBody, title: "\u0000\u0007ab\u001f" },
     ];
     for (const body of cases) {
       // biome-ignore lint/performance/noAwaitInLoops: small sequential validation table
@@ -764,6 +842,14 @@ describe("/api/contribute", () => {
 
     expect(calls).toHaveLength(2);
     expect(calls[1].url).toBe("https://api.github.com/repos/simonvanlierde/awesome-ai4ie/issues");
+    expect(Object.fromEntries(new URLSearchParams(String(calls[0].init?.body)))).toEqual({
+      secret: "test-turnstile-secret",
+      response: "ok-token",
+      remoteip: "198.51.100.7",
+    });
+    const ghHeaders = new Headers(calls[1].init?.headers);
+    expect(ghHeaders.get("authorization")).toBe("Bearer test-github-token");
+    expect(ghHeaders.get("x-github-api-version")).toBe("2022-11-28");
     const ghBody = JSON.parse(String(calls[1].init?.body)) as {
       title: string;
       body: string;
@@ -774,6 +860,49 @@ describe("/api/contribute", () => {
     expect(ghBody.body).toContain("Anonymous");
     expect(ghBody.body).toContain("candidate benchmark question");
     expect(ghBody.body).toContain("cc @\u200boctocat");
+  });
+
+  it("strips control characters from the title and unmentions the attribution", async () => {
+    const calls: RequestInit[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      if (String(input).includes("turnstile"))
+        return Promise.resolve(Response.json({ success: true }));
+      calls.push(init ?? {});
+      return Promise.resolve(Response.json({ number: 1 }, { status: 201 }));
+    });
+    const res = await worker.fetch(
+      post(
+        JSON.stringify({
+          ...validBody,
+          title: "Open\u0000LCA\u0007 bridge\n",
+          attribution: "@octocat",
+        }),
+        { path: "/api/contribute" },
+      ),
+      contributeEnv(),
+    );
+    expect(res.status).toBe(201);
+    const ghBody = JSON.parse(String(calls[0].body)) as { title: string; body: string };
+    expect(ghBody.title).toBe("[Resource] Open LCA  bridge");
+    expect(ghBody.body).toContain("**Attribution:** @\u200boctocat");
+  });
+
+  it("says the issue may exist when GitHub does not answer, so a resubmit is not blind", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) =>
+      String(input).includes("turnstile")
+        ? Promise.resolve(Response.json({ success: true }))
+        : Promise.reject(new DOMException("The operation timed out.", "TimeoutError")),
+    );
+    const res = await worker.fetch(
+      post(JSON.stringify(validBody), { path: "/api/contribute" }),
+      contributeEnv(),
+    );
+    expect(res.status).toBe(502);
+    const { error } = (await res.json()) as { error: string };
+    expect(error).toContain("may already have been created");
+    expect(error).toContain(
+      "https://github.com/simonvanlierde/awesome-ai4ie/issues?q=label%3Acommunity-submission",
+    );
   });
 
   it("returns 502 without leaking tokens when GitHub API fails", async () => {
@@ -913,6 +1042,40 @@ describe("/api/poll", () => {
     ).toBe(429);
   });
 
+  it("rejects an overlong token and choices that are not strings", async () => {
+    const poll = memoryPoll();
+    const e = contributeEnv({ poll });
+    const bodies = [
+      { choices: ["golden-test"], token: "x".repeat(2049) },
+      { choices: [1], token: "ok" },
+      { choices: [["golden-test"]], token: "ok" },
+      { choices: [null], token: "ok" },
+    ];
+    for (const body of bodies) {
+      // biome-ignore lint/performance/noAwaitInLoops: small sequential validation table
+      const r = await worker.fetch(post(JSON.stringify(body), { path: "/api/poll" }), e);
+      expect(r.status, JSON.stringify(body)).toBe(400);
+    }
+    const totals = await (await worker.fetch(new Request("https://ai4ie.org/api/poll"), e)).json();
+    expect(totals.voters).toBe(0);
+  });
+
+  it("answers 503 when poll storage answers an error", async () => {
+    const broken = { getByName: () => ({ fetch: async () => new Response("", { status: 500 }) }) };
+    const e = { ...contributeEnv(), POLL: broken };
+    expect((await worker.fetch(new Request("https://ai4ie.org/api/poll"), e)).status).toBe(503);
+    expect((await worker.fetch(vote(["golden-test"]), e)).status).toBe(503);
+  });
+
+  it("counts a vote for an option the stored totals do not have yet", async () => {
+    const [added, ...rest] = POLL_OPTION_IDS;
+    const counts = Object.fromEntries(rest.map((id) => [id, 2]));
+    const e = contributeEnv({ poll: memoryPoll({ counts, voters: 2 }) });
+    const r = await worker.fetch(vote([added]), e);
+    expect(r.status).toBe(200);
+    expect(await r.json()).toMatchObject({ voters: 3, counts: { [added]: 1, [rest[0]]: 2 } });
+  });
+
   it("requires and verifies Turnstile on POST", async () => {
     const e = contributeEnv({ turnstileSecret: "poll-secret" });
     const missingToken = await worker.fetch(
@@ -928,11 +1091,22 @@ describe("/api/poll", () => {
     );
     expect(failed.status).toBe(403);
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json({ success: true }));
+    const verify = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ success: true }));
     const ok = await worker.fetch(
-      post(JSON.stringify({ choices: ["golden-test"], token: "good" }), { path: "/api/poll" }),
+      post(JSON.stringify({ choices: ["golden-test"], token: " good " }), {
+        path: "/api/poll",
+        ip: "192.0.2.1",
+      }),
       e,
     );
     expect(ok.status).toBe(200);
+    const [, init] = verify.mock.calls.at(-1) ?? [];
+    expect(Object.fromEntries(new URLSearchParams(String(init?.body)))).toEqual({
+      secret: "poll-secret",
+      response: "good",
+      remoteip: "192.0.2.1",
+    });
   });
 });
