@@ -139,6 +139,18 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     !bibtex.includes(paper)
   )
     fail(`${name}: the filtered BibTeX download is missing its citation`);
+  await page.getByRole("button", { name: /^Details/ }).click();
+  const entryDownload = page.waitForEvent("download");
+  await page.locator(".lit-details").getByRole("button", { name: "BibTeX" }).click();
+  const entryFile = await entryDownload;
+  const entryBib = await readFile(await entryFile.path(), "utf8");
+  if (
+    entryFile.suggestedFilename() !== `${paper}.bib` ||
+    !entryBib.startsWith("@") ||
+    entryBib.match(/^@\w+\{/gm)?.length !== 1 ||
+    !entryBib.includes(paper)
+  )
+    fail(`${name}: an entry's BibTeX download has the wrong name or content`);
 
   await page.goto(new URL("applications-map/", root).href, { waitUntil: "networkidle" });
   const extra = await page.$eval(".apx-grid-wrap", (w) => w.scrollWidth - w.offsetWidth);
@@ -159,6 +171,16 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
       .map((label) => label.textContent),
   );
   if (clippedLabels.length) fail(`${name}: clipped Fig. 1 labels: ${clippedLabels.join(", ")}`);
+  // As an img, the plate's links would be presentational children, hidden from screen readers.
+  if (!(await page.locator(".flow svg:visible").ariaSnapshot()).startsWith('- group "'))
+    fail(`${name}: Fig. 1 is not exposed as a labelled group`);
+  // The topic buttons sit just before the plate, so one Tab from the last must land on a label.
+  await page.locator(".flow-lenses button").last().focus();
+  await page.keyboard.press("Tab");
+  const stop = await page.evaluate(() => document.activeElement?.getAttribute("class"));
+  if (!stop?.includes("flow-node"))
+    fail(`${name}: Tab from the topic buttons does not go straight to a Fig. 1 label: ${stop}`);
+  await page.evaluate(() => document.activeElement?.blur());
   const readout = page.locator(".flow-readout");
   const idle = await readout.textContent();
   const node = page.locator(".flow svg:visible .flow-node").first();
