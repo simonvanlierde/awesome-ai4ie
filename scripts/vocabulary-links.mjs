@@ -44,13 +44,17 @@ export function wikidataLabel(qid, entity) {
   return (names.en ?? names.mul)?.value ?? "";
 }
 
-/** GET with the link-check User-Agent; a timeout names the URL that hung. */
-export async function get(url) {
+/**
+ * GET with the link-check User-Agent and read the JSON body of a 2xx answer (body is null
+ * otherwise). The timeout covers the body read too, so a stalled body also names the URL.
+ */
+export async function getJson(url) {
   try {
-    return await fetch(url, {
+    const res = await fetch(url, {
       headers: { "User-Agent": UA },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    return { ok: res.ok, status: res.status, body: res.ok ? await res.json() : null };
   } catch (err) {
     if (err?.name === "TimeoutError")
       throw new Error(`No answer within ${TIMEOUT_MS / 1000} s from ${url}`, { cause: err });
@@ -69,9 +73,8 @@ async function wikidataLabels(qids) {
       languages: "en|mul",
       format: "json",
     });
-    const res = await get(`https://www.wikidata.org/w/api.php?${query}`);
-    if (!res.ok) throw new Error(`Wikidata answered ${res.status}`);
-    const body = await res.json();
+    const { ok, status, body } = await getJson(`https://www.wikidata.org/w/api.php?${query}`);
+    if (!ok) throw new Error(`Wikidata answered ${status}`);
     // One unknown id fails the whole batch with no-such-entity.
     if (body.error) throw new Error(`Wikidata: ${body.error.code}: ${body.error.info}`);
     for (const qid of batch) labels.set(qid, wikidataLabel(qid, body.entities?.[qid]));
@@ -80,10 +83,9 @@ async function wikidataLabels(qids) {
 }
 
 async function openalexLabel(tid) {
-  const res = await get(`https://api.openalex.org/topics/${tid}`);
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`OpenAlex answered ${res.status} for ${tid}`);
-  const topic = await res.json();
+  const { ok, status, body: topic } = await getJson(`https://api.openalex.org/topics/${tid}`);
+  if (status === 404) return null;
+  if (!ok) throw new Error(`OpenAlex answered ${status} for ${tid}`);
   return topic.id === `https://openalex.org/${tid}` ? topic.display_name : null;
 }
 

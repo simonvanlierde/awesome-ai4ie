@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { get, links, wikidataLabel } from "./vocabulary-links.mjs";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { getJson, links, wikidataLabel } from "./vocabulary-links.mjs";
 
 describe("wikidataLabel", () => {
   it("reads the English label, or the language-neutral one", () => {
@@ -50,14 +50,26 @@ describe("links", () => {
   });
 });
 
-describe("get", () => {
+describe("getJson", () => {
+  afterEach(() => vi.restoreAllMocks());
+  const timeout = () =>
+    new DOMException("The operation was aborted due to timeout", "TimeoutError");
+  const url = "https://api.openalex.org/topics/T1";
+
   it("names the URL when a request times out", async () => {
-    vi.spyOn(globalThis, "fetch").mockRejectedValue(
-      new DOMException("The operation was aborted due to timeout", "TimeoutError"),
-    );
-    await expect(get("https://api.openalex.org/topics/T1")).rejects.toThrow(
-      "No answer within 30 s from https://api.openalex.org/topics/T1",
-    );
-    vi.restoreAllMocks();
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(timeout());
+    await expect(getJson(url)).rejects.toThrow(`No answer within 30 s from ${url}`);
+  });
+
+  it("names the URL when the body stalls after the headers", async () => {
+    const res = new Response("{}");
+    vi.spyOn(res, "json").mockRejectedValue(timeout());
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(res);
+    await expect(getJson(url)).rejects.toThrow(`No answer within 30 s from ${url}`);
+  });
+
+  it("does not read the body of an error answer", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("not json", { status: 404 }));
+    await expect(getJson(url)).resolves.toEqual({ ok: false, status: 404, body: null });
   });
 });
