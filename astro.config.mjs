@@ -10,6 +10,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import starlightLinksValidator from "starlight-links-validator";
 import { IE_TAGS } from "./src/data/tags.ts";
 import { lastmod } from "./src/lib/lastmod.ts";
+import { ONNX_RUNTIME_URL, TRANSFORMERS_URL } from "./src/lib/transformers.ts";
 import { cspInlineScripts } from "./src/plugins/csp-inline-scripts.mjs";
 import { footprintNumbers } from "./src/plugins/footprint.mjs";
 import { rehypeFocusableTables } from "./src/plugins/rehype-focusable-tables.mjs";
@@ -114,7 +115,7 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data: blob:",
-        "connect-src 'self' blob: data: https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/ https://huggingface.co https://*.huggingface.co https://*.hf.co",
+        `connect-src 'self' blob: data: https://challenges.cloudflare.com ${ONNX_RUNTIME_URL} https://huggingface.co https://*.huggingface.co https://*.hf.co`,
         "frame-src https://*.hf.space https://challenges.cloudflare.com",
         "worker-src 'self' blob:",
         "object-src 'none'",
@@ -125,8 +126,8 @@ export default defineConfig({
         resources: [
           "'self'",
           "https://challenges.cloudflare.com",
-          "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.2.0",
-          "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist/",
+          TRANSFORMERS_URL,
+          ONNX_RUNTIME_URL,
           "'wasm-unsafe-eval'",
           "blob:",
         ],

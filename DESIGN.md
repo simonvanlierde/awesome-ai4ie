@@ -33,6 +33,9 @@ Cobalt is also the accent: links, focus rings, the primary button.
   3 or more). An empty cell is a dashed outline.
 - **Contrast.** Every ink passes 4.5:1 as text on its own theme's page colour; check a new
   use in both themes.
+- **Fields show their edges.** A text field or select takes the field-border token, which
+  reaches 3:1 against the page and the panels it sits on in both themes, so its shape reads
+  without a label. Buttons and dividers keep the quieter grays.
 
 ## Type
 

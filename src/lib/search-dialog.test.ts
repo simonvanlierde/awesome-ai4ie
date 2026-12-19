@@ -9,6 +9,7 @@ const entries: PaperLookup[] = [
 describe("exact paper lookup", () => {
   it.each([
     " a   SEARCH for HEAT ",
+    "Ａ Search for Heat", // full-width A only matches after NFKC
     "10.9999/HEAT",
     "doi: 10.9999/heat",
     "https://doi.org/10.9999/heat",

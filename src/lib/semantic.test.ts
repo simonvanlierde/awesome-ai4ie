@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import {
@@ -89,14 +89,6 @@ describe("vector dimensions", () => {
   it("is 1024 float32 values, 4096 bytes a row, as ci.yml checks", () => {
     expect(EMBED_DIM).toBe(1024);
   });
-
-  it.skipIf(!existsSync("src/data/literature-vectors.json"))(
-    "holds EMBED_DIM values in every stored vector",
-    async () => {
-      const { loadVectors } = await import("./vectors");
-      for (const v of Object.values(loadVectors())) expect(decodeVector(v)).toHaveLength(EMBED_DIM);
-    },
-  );
 });
 
 describe("unit", () => {
