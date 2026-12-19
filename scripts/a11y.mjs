@@ -143,9 +143,12 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   const entryDownload = page.waitForEvent("download");
   await page.locator(".lit-details").getByRole("button", { name: "BibTeX" }).click();
   const entryFile = await entryDownload;
+  const entryBib = await readFile(await entryFile.path(), "utf8");
   if (
     entryFile.suggestedFilename() !== `${paper}.bib` ||
-    !(await readFile(await entryFile.path(), "utf8")).startsWith("@")
+    !entryBib.startsWith("@") ||
+    entryBib.match(/^@\w+\{/gm)?.length !== 1 ||
+    !entryBib.includes(paper)
   )
     fail(`${name}: an entry's BibTeX download has the wrong name or content`);
 
@@ -171,13 +174,12 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   // As an img, the plate's links would be presentational children, hidden from screen readers.
   if (!(await page.locator(".flow svg:visible").ariaSnapshot()).startsWith('- group "'))
     fail(`${name}: Fig. 1 is not exposed as a labelled group`);
-  const stops = [];
-  for (let i = 0; i < 40; i++) {
-    await page.keyboard.press("Tab");
-    stops.push(await page.evaluate(() => document.activeElement?.getAttribute("class")));
-  }
-  if (!stops.some((c) => c?.includes("flow-node")) || stops.some((c) => c?.includes("flow-plate")))
-    fail(`${name}: Tab does not go straight to the Fig. 1 labels: ${stops.join(" ")}`);
+  // The topic buttons sit just before the plate, so one Tab from the last must land on a label.
+  await page.locator(".flow-lenses button").last().focus();
+  await page.keyboard.press("Tab");
+  const stop = await page.evaluate(() => document.activeElement?.getAttribute("class"));
+  if (!stop?.includes("flow-node"))
+    fail(`${name}: Tab from the topic buttons does not go straight to a Fig. 1 label: ${stop}`);
   await page.evaluate(() => document.activeElement?.blur());
   const readout = page.locator(".flow-readout");
   const idle = await readout.textContent();
