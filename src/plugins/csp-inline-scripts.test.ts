@@ -4,7 +4,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
-import { addInlineScriptHashes, cspInlineScripts } from "./csp-inline-scripts.mjs";
+import {
+  addInlineScriptHashes,
+  cspInlineScripts,
+  headerRules,
+  MAX_LINE,
+  pagePath,
+} from "./csp-inline-scripts.mjs";
 
 const hash = (body: string) => `'sha256-${createHash("sha256").update(body).digest("base64")}'`;
 const page = (policy: string, scripts: string) =>
@@ -33,8 +39,42 @@ describe("addInlineScriptHashes", () => {
     expect(out.split(hash("a()")).length).toBe(2);
   });
 
+  it("drops hashes of scripts and styles the page does not hold", () => {
+    const out = addInlineScriptHashes(
+      page(
+        `script-src 'self' ${hash("gone()")}; style-src 'self' ${hash("p{}")}; style-src-attr 'unsafe-inline'`,
+        "<style>a{}</style><script>a()</script>",
+      ),
+    );
+    expect(out).toContain(
+      `script-src 'self' ${hash("a()")}; style-src 'self' ${hash("a{}")}; style-src-attr 'unsafe-inline'`,
+    );
+  });
+
   it("returns a page without a policy unchanged", () => {
     expect(addInlineScriptHashes("<script>a()</script>")).toBe("<script>a()</script>");
+  });
+});
+
+describe("pagePath", () => {
+  it.each([
+    ["index.html", "/"],
+    ["tools/index.html", "/tools/"],
+    ["404.html", "/404"],
+  ])("serves %s at %s", (file, path) => {
+    expect(pagePath(file)).toBe(path);
+  });
+});
+
+describe("headerRules", () => {
+  it("writes one rule per page", () => {
+    expect(headerRules(new Map([["/", "default-src 'self'"]]))).toBe(
+      "/\n  Content-Security-Policy: default-src 'self'\n",
+    );
+  });
+
+  it("fails on a line over Cloudflare's limit", () => {
+    expect(() => headerRules(new Map([["/", "x".repeat(MAX_LINE)]]))).toThrow(`over ${MAX_LINE}`);
   });
 });
 
@@ -59,6 +99,11 @@ describe("cspInlineScripts", () => {
       expect(await readFile(nestedPath, "utf8")).toContain(hash("d()"));
       expect(await readFile(cleanPath, "utf8")).toBe(alreadyHashed);
       expect(await readFile(txtPath, "utf8")).toBe("<script>b()</script>");
+      const headers = await readFile(join(dir, "_headers"), "utf8");
+      expect(headers).toContain(
+        `/sub/nested\n  Content-Security-Policy: script-src 'self' ${hash("d()")}\n`,
+      );
+      expect(headers).toContain(`/\n  Content-Security-Policy: script-src 'self' ${hash("b()")}\n`);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

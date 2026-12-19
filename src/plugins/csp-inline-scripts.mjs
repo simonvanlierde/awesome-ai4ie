@@ -1,29 +1,76 @@
 /**
- * Add the hashes of a page's own inline scripts to its Content-Security-Policy.
+ * Hash each page's own inline scripts and styles into its Content-Security-Policy, and send that
+ * policy as a response header on Cloudflare Workers.
  *
  * Astro's `security.csp` hashes the scripts it renders, but not the `is:inline` ones that
- * Starlight writes (the theme provider and the search button). The policy then blocks them,
- * and the theme toggle and search stop working. This reads the built pages and lists every
- * inline script, so a Starlight update that changes one needs no manual hash.
+ * Starlight writes (the theme provider and the search button), and it lists every hash of the
+ * whole site on every page. This reads the built pages and sets each page's script-src and
+ * style-src hashes to the inline scripts and styles that page holds, so a Starlight update that
+ * changes one needs no manual hash.
+ *
+ * It then writes one `_headers` rule per page with the same policy. The <meta> tag stays: GitHub
+ * Pages and `astro preview` ignore `_headers`, and the Worker's 404 page is served on any path,
+ * which no per-path rule matches.
  */
 import { createHash } from "node:crypto";
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const META = /(<meta http-equiv="content-security-policy" content=")([^"]*)(")/;
 const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
-const SCRIPT_SRC = /(script-src [^;]*)/;
+const INLINE_STYLE = /<style[^>]*>([\s\S]*?)<\/style>/g;
+const HASH = / 'sha256-[^']*'/g;
+const INDEX_HTML = /(^|\/)index\.html$/;
+const HTML = /\.html$/;
+// Cloudflare's documented limits for Workers static assets `_headers`.
+export const MAX_LINE = 2000;
+export const MAX_RULES = 100;
 
-/** `html` with every inline script's hash in the `script-src` of its CSP meta tag. */
+const hashes = (html, pattern) => [
+  ...new Set(
+    [...html.matchAll(pattern)].map(
+      ([, body]) => `'sha256-${createHash("sha256").update(body).digest("base64")}'`,
+    ),
+  ),
+];
+
+/** `policy` with the hashes of `directive` replaced by `list`. */
+function setHashes(policy, directive, list) {
+  return policy.replace(new RegExp(`(${directive} )([^;]*)`), (_, name, sources) =>
+    [name + sources.replace(HASH, ""), ...list].join(" "),
+  );
+}
+
+/** The CSP of a built page's meta tag, or undefined for a page without one. */
+export function metaPolicy(html) {
+  return META.exec(html)?.[2];
+}
+
+/** `html` with the script-src and style-src hashes of its CSP meta tag set to its inline scripts and styles. */
 export function addInlineScriptHashes(html) {
-  const meta = META.exec(html);
-  if (!meta) return html;
-  const hashes = [...html.matchAll(INLINE_SCRIPT)]
-    .map(([, body]) => `'sha256-${createHash("sha256").update(body).digest("base64")}'`)
-    .filter((hash) => !meta[2].includes(hash));
-  if (!hashes.length) return html;
-  const policy = meta[2].replace(SCRIPT_SRC, `$1 ${[...new Set(hashes)].join(" ")}`);
-  return html.replace(META, (_, open, __, close) => open + policy + close);
+  const policy = metaPolicy(html);
+  if (policy === undefined) return html;
+  const fixed = setHashes(
+    setHashes(policy, "script-src", hashes(html, INLINE_SCRIPT)),
+    "style-src",
+    hashes(html, INLINE_STYLE),
+  );
+  return html.replace(META, (_, open, __, close) => open + fixed + close);
+}
+
+/** The URL path Workers static assets serve a built HTML file at (`tools/index.html` is `/tools/`). */
+export function pagePath(file) {
+  return `/${file.replace(INDEX_HTML, "$1").replace(HTML, "")}`;
+}
+
+/** `_headers` rules that send each page's policy, `pages` mapping a URL path to its policy. */
+export function headerRules(pages) {
+  const rules = [...pages].map(
+    ([path, policy]) => `${path}\n  Content-Security-Policy: ${policy}\n`,
+  );
+  const long = rules.flatMap((rule) => rule.split("\n")).find((line) => line.length > MAX_LINE);
+  if (long) throw new Error(`_headers line over ${MAX_LINE} characters: ${long.slice(0, 80)}...`);
+  return rules.join("\n");
 }
 
 export function cspInlineScripts() {
@@ -32,12 +79,27 @@ export function cspInlineScripts() {
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const root = fileURLToPath(dir);
-        for (const file of await readdir(root, { recursive: true })) {
+        const pages = new Map();
+        const files = (await readdir(root, { recursive: true })).sort();
+        for (const file of files) {
           if (!file.endsWith(".html")) continue;
           const html = await readFile(`${root}/${file}`, "utf8");
           const fixed = addInlineScriptHashes(html);
           if (fixed !== html) await writeFile(`${root}/${file}`, fixed);
+          const policy = metaPolicy(fixed);
+          if (policy !== undefined) pages.set(pagePath(file), policy);
         }
+        if (!pages.size) return;
+        const headers = `${root}/_headers`;
+        const existing = await readFile(headers, "utf8").catch(() => "");
+        const count = existing.split("\n").filter((line) => line.startsWith("/")).length;
+        if (count + pages.size > MAX_RULES) {
+          throw new Error(`_headers would hold ${count + pages.size} rules, over ${MAX_RULES}`);
+        }
+        await appendFile(
+          headers,
+          `\n# Each page's Content-Security-Policy, as in its <meta> tag.\n${headerRules(pages)}`,
+        );
       },
     },
   };

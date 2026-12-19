@@ -99,6 +99,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- On Cloudflare Workers each page now gets its Content Security Policy as a response header,
+  the same policy as its `<meta>` tag, which stays for GitHub Pages and the 404 page. Each
+  page's policy lists only the hashes of the inline scripts and styles that page holds, not
+  every hash on the site, which keeps the header under Cloudflare's 2,000-character line limit.
 - Figures and tables are numbered by chapter, so no two share a label: the demos are
   Fig. 5.1 and Fig. 5.2 (were Fig. 2 and Fig. 3), and the computer vision table is Table 5.1.
   `pnpm run figure-numbers` checks the built site for repeated, skipped or dangling labels.

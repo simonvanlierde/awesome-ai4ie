@@ -24,6 +24,7 @@
     "citations": "node scripts/fetch-citations.mjs",
     "licenses": "node scripts/check-licenses.mjs",
     "page-weight": "node scripts/page-weight.mjs",
+    "csp-headers": "node scripts/csp-headers.mjs",
     "search-dialog-eval": "node scripts/search-dialog-eval.mjs",
     "search-eval": "node scripts/search-eval.mjs",
     "embed": "node scripts/embed-literature.mjs",
