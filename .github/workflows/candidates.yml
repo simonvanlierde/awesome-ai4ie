@@ -72,3 +72,37 @@ jobs:
           fi
           # Each run's counts, and a warning when its leads score low, for the curator.
           gh pr comment "$BRANCH" --body-file "$RUNNER_TEMP/summary.txt"
+
+  notify:
+    # Scheduled runs only. The run log shows which step failed.
+    name: "candidates: report failure"
+    needs: ['candidates']
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Weekly OpenAlex candidates run failed
+
+  resolved:
+    # A clean scheduled run closes the failure issue, so it never goes stale.
+    name: "candidates: close the failure issue"
+    needs: ['candidates']
+    if: github.event_name == 'schedule' && needs.candidates.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write # closes the failure issue
+    steps:
+      - name: close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Weekly OpenAlex candidates run failed # the notify job's title
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |-
+          issue=$(gh issue list --state open --author app/github-actions --search "in:title \"$TITLE\"" --json number -q '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "A clean scheduled run: $RUN_URL"
+          fi
