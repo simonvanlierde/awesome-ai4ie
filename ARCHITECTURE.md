@@ -29,7 +29,7 @@ flowchart TD
 
 ## Code layout
 
-- `src/data/`: curated YAML data (`literature.yaml`, `applications.yaml`, `resources.yaml`), citation cache (`citations.json`), `literature-meta.json` (OpenAlex id, primary topic and abstract hash; CC0, no abstract text stored; updated via `pnpm run literature-meta`), tag vocabulary (`vocabulary.yaml`, `vocabulary.gen.ts`, `tags.ts`) and Zod schemas (`schemas.ts`).
+- `src/data/`: curated YAML data (`literature.yaml`, `applications.yaml`, `resources.yaml`), citation cache (`citations.json`), `literature-meta.json` (DOI, OpenAlex id, primary topic and abstract hash; CC0, no abstract text stored; updated via `pnpm run literature-meta`), tag vocabulary (`vocabulary.yaml`, `vocabulary.gen.ts`, `tags.ts`) and Zod schemas (`schemas.ts`).
 - `src/lib/`: `skos.ts` (SKOS export), `footprint.mjs` (footprint numbers), `litmap.ts` (build-time t-SNE and k-means layout from `pnpm run embed` vectors, using `@saehrimnir/druidjs` at build time only), and pure helpers for citations, RSS, URLs, resource lists, Sankey geometry and chapter checks.
 - `src/components/`: static components (`AppList.tsx`, `TagChips.tsx`, `Resources.astro`), three React islands (`LiteratureBrowser.tsx`, `ApplicationsExplorer.tsx`, `ZeroShotDemo.tsx`), and the literature map components (`LiteratureMapPlot.tsx`, `LiteratureMapTable.astro`, `litMapNav.ts`).
 - `src/plugins/`: Markdown and HTML build plugins, plus `csp-inline-scripts.mjs` and `footprint.mjs` (fills the footprint page at `astro:build:done`).

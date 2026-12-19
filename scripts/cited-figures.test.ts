@@ -1,6 +1,10 @@
+import { execFile } from "node:child_process";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { expect, test } from "vitest";
 import { citedFigures, readNotes, unchecked } from "./cited-figures.mjs";
 
@@ -72,4 +76,13 @@ test("readNotes finds notes by DOI, URL-form DOI and arXiv id, and keeps both of
   expect(notes.has("10.1000/xyz")).toBe(true);
   expect(notes.has("10.48550/arxiv.2510.19886")).toBe(true);
   expect(notes.has("10.1000/skip")).toBe(false);
+});
+
+test("an empty --notes is an error, not a run without notes", async () => {
+  const script = fileURLToPath(new URL("./cited-figures.mjs", import.meta.url));
+  const error = await promisify(execFile)(process.execPath, [script, "--notes", ""], {
+    timeout: 5000,
+  }).catch((e) => e);
+  expect(error.code).toBe(2);
+  expect(error.stderr).toContain("--notes needs a directory");
 });

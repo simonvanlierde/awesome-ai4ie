@@ -3,6 +3,9 @@
 //   pnpm run citations             fetch only ids missing from the cache
 //   pnpm run citations -- --refresh  refetch everything
 //
+// A record whose refetch fails keeps its previous version, and the run exits 1 so the
+// failures are retried.
+//
 // DOI entries come from Crossref/DataCite content negotiation at doi.org;
 // arXiv-only entries come from the arXiv Atom API and are formatted here. Every
 // run passes the whole cache through `normalise` (no network needed), so a
@@ -13,6 +16,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { parse } from "yaml";
 import { bibEscape } from "../src/lib/citations.ts";
+import { cliArgs } from "./lib/cli.mjs";
 
 const UA = "awesome-ai4ie-citations (https://github.com/simonvanlierde/awesome-ai4ie)";
 const YAML_PATH = new URL("../src/data/literature.yaml", import.meta.url);
@@ -81,10 +85,18 @@ export function arxivRis(id, { title, year, authors }) {
   ].join("\n");
 }
 
-async function get(url, accept) {
-  const res = await fetch(url, { headers: { "User-Agent": UA, Accept: accept } });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.text();
+/** GET as text. The timeout covers the body read too, since the signal aborts the stream. */
+export async function get(url, accept, timeoutMs = 30_000) {
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": UA, Accept: accept },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
+  } catch (error) {
+    throw new Error(`${url}: ${error.message}`);
+  }
 }
 
 async function fetchEntry({ id, doi, arxiv }) {
@@ -195,32 +207,50 @@ function sleep() {
   return new Promise((r) => setTimeout(r, 1500));
 }
 
-async function main() {
-  const refresh = process.argv.includes("--refresh");
-  const entries = parse(await readFile(YAML_PATH, "utf8"));
-  const cache = refresh ? {} : JSON.parse(await readFile(CACHE_PATH, "utf8").catch(() => "{}"));
+/**
+ * Fetch the entries whose record is missing or was fetched for another source (all of them
+ * with `refresh`). A failed fetch keeps the previous record when it is for the same source
+ * (listed in `stale`); entries no longer in the literature are dropped.
+ */
+export async function updateCache(
+  entries,
+  previous,
+  fetchOne,
+  { refresh = false, pause = sleep } = {},
+) {
   const known = new Set(entries.map((e) => e.id));
-  for (const id of Object.keys(cache)) if (!known.has(id)) delete cache[id];
-
+  const cache = Object.fromEntries(Object.entries(previous).filter(([id]) => known.has(id)));
   const failed = [];
-  const todo = entries.filter((e) => cache[e.id]?.source !== sourceOf(e));
+  const stale = [];
+  const todo = refresh ? entries : entries.filter((e) => cache[e.id]?.source !== sourceOf(e));
   for (const [i, e] of todo.entries()) {
     const n = `${i + 1}/${todo.length}`;
     try {
-      cache[e.id] = { source: sourceOf(e), ...(await fetchEntry(e)) };
+      cache[e.id] = { source: sourceOf(e), ...(await fetchOne(e)) };
       console.log(`${n} ok    ${e.id}`);
     } catch (err) {
-      delete cache[e.id];
       failed.push(e.id);
+      if (cache[e.id]?.source === sourceOf(e)) stale.push(e.id);
+      else delete cache[e.id];
       console.error(`${n} FAIL  ${e.id}: ${err.message}`);
     }
-    if (i < todo.length - 1) await sleep();
+    if (i < todo.length - 1) await pause();
   }
+  return { cache, failed, stale };
+}
+
+async function main() {
+  const { refresh } = cliArgs(import.meta.url, { refresh: { type: "boolean" } });
+  const entries = parse(await readFile(YAML_PATH, "utf8"));
+  const previous = JSON.parse(await readFile(CACHE_PATH, "utf8").catch(() => "{}"));
+  const { cache, failed, stale } = await updateCache(entries, previous, fetchEntry, { refresh });
   for (const e of entries) if (cache[e.id]) cache[e.id] = normalise(cache[e.id], e);
   const sorted = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => (a < b ? -1 : 1)));
   await writeFile(CACHE_PATH, `${JSON.stringify(sorted, null, 2)}\n`);
   if (failed.length > 0) {
-    console.error(`${failed.length} failed; rerun to retry: ${failed.join(", ")}`);
+    console.error(
+      `${failed.length} failed (${stale.length} kept their previous record); rerun to retry: ${failed.join(", ")}`,
+    );
     process.exitCode = 1;
   }
 }

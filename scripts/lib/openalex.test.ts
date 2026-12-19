@@ -23,16 +23,19 @@ describe("openalex helpers", () => {
   it("keeps ids, the primary topic and a hash, never the abstract", () => {
     const row = metaRow({
       id: "https://openalex.org/W1",
+      doi: "https://doi.org/10.1234/ABC",
       primary_topic: { id: "https://openalex.org/T2", display_name: "Life Cycle Assessment" },
       abstract_inverted_index: { hello: [0] },
     });
     expect(row).toEqual({
+      doi: "10.1234/abc",
       openalex: "W1",
       topic: { id: "T2", name: "Life Cycle Assessment" },
       abstract: abstractHash({ hello: [0] }),
     });
     expect(JSON.stringify(row)).not.toContain("hello");
     expect(metaRow({ id: "https://openalex.org/W3" })).toEqual({
+      doi: undefined,
       openalex: "W3",
       topic: null,
       abstract: null,

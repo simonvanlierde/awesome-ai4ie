@@ -20,6 +20,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import process from "node:process";
 import { parse } from "yaml";
+import { cliArgs } from "./lib/cli.mjs";
 
 const CONTENT = "src/content";
 const CITE = /<Cite id="([^"]+)"[^>]*?(?:\/>|>[\s\S]*?<\/Cite>)/g;
@@ -119,9 +120,12 @@ async function dataClaims() {
 }
 
 async function main() {
-  const i = process.argv.indexOf("--notes");
-  if (i > 0 && !process.argv[i + 1]) throw new Error("--notes needs a folder");
-  const notes = i > 0 ? await readNotes(process.argv[i + 1]) : undefined;
+  const args = cliArgs(import.meta.url, { notes: { type: "string" } });
+  if (args.notes === "") {
+    console.error("--notes needs a directory of literature notes.");
+    process.exit(2);
+  }
+  const notes = args.notes !== undefined ? await readNotes(args.notes) : undefined;
   const dois = new Map(
     parse(await readFile("src/data/literature.yaml", "utf8")).map((e) => [
       e.id,

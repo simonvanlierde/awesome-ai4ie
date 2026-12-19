@@ -18,9 +18,11 @@ import process from "node:process";
 import { parse } from "yaml";
 import { decodeVector, entryText, queryText, rank, scores } from "../src/lib/semantic.ts";
 import { loadVectors, textKey } from "../src/lib/vectors.ts";
+import { cliArgs } from "./lib/cli.mjs";
 import { formatScore, HIT1_MIN, isHeldOut, MRR_MIN, summarize } from "./lib/eval-metrics.mjs";
 import { embed } from "./lib/workers-ai.mjs";
 
+cliArgs(import.meta.url);
 const entries = parse(await readFile("src/data/literature.yaml", "utf8"));
 const questions = parse(await readFile("src/data/search-eval.yaml", "utf8"));
 const stored = loadVectors();

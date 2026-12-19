@@ -1,3 +1,7 @@
+import { execFile } from "node:child_process";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
 import {
   floor,
@@ -95,4 +99,18 @@ describe("openalex-candidates", () => {
     expect(score(at(8), listed, rejected).score).toBeGreaterThanOrEqual(cut);
     expect(score(at(85), listed, rejected).score).toBeLessThan(cut);
   });
+});
+
+describe("openalex-candidates command", () => {
+  it.each(["2026-1-5", "yesterday", "2026-13-40", ""])(
+    "rejects --since %j before any request",
+    async (since) => {
+      const script = fileURLToPath(new URL("./openalex-candidates.mjs", import.meta.url));
+      const error = await promisify(execFile)(process.execPath, [script, "--since", since], {
+        timeout: 5000,
+      }).catch((e) => e);
+      expect(error.code).toBe(2);
+      expect(error.stderr).toContain("--since must be a date as YYYY-MM-DD");
+    },
+  );
 });
