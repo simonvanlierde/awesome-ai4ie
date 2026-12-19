@@ -1,11 +1,38 @@
-# Maintaining
+# Developing awesome-ai4ie
+
+How to set up the project, run its checks and look after it. [The README](README.md) is for the people who use the site.
+
+## Set up
+
+You need Node 26 or newer (see `.nvmrc`) and pnpm.
+
+```bash
+pnpm install
+```
+
+## Check
+
+To build the site and run the checks:
+
+```bash
+pnpm run check
+pnpm run lint
+pnpm test
+pnpm run build
+```
+
+Preview it with `pnpm run dev`, at <http://localhost:4321/>. The pages are in [`src/content/docs/`](src/content/docs/) and their data is in [`src/data/`](src/data/). For questions and bug reports, see the [README](README.md).
+
+[`cold-install.yml`](.github/workflows/cold-install.yml) runs the `bash` blocks under "Set up" and "Check" in a fresh container, so keep long-running commands (the dev server, the browser tests) out of them.
+
+## Maintainer tasks
 
 Maintainer: Simon van Lierde ([@simonvanlierde](https://github.com/simonvanlierde)). A second
 maintainer from the AI4IE working group is wanted. [`.github/CODEOWNERS`](.github/CODEOWNERS)
 asks the maintainers to review every pull request. Until there are two of us, that request is
 advisory.
 
-## Turning a form into an entry
+### Turning a form into an entry
 
 Find suggestions under the `entry` label and other on-site submissions under
 `community-submission`.
@@ -21,7 +48,7 @@ Find suggestions under the `entry` label and other on-site submissions under
 4. Add `Closes #<issue>` to the pull request and thank the person who suggested the entry.
    If you decline a suggestion, explain why on the issue before closing it.
 
-## Routine
+### Routine
 
 - **Dependencies.** Renovate opens one pull request a month for minor and patch updates and
   merges it once CI passes. Majors wait for a maintainer. Everything it plans is on the
@@ -99,7 +126,7 @@ Find suggestions under the `entry` label and other on-site submissions under
   any of them changes. Rebuild it with `pnpm run build`, `pnpm exec astro preview`
   and then `pnpm run og-card`, and commit the PNG. The `?v=` hash in the og:image URL is computed from the PNG at build time, so there is nothing to bump.
 
-### Weekly paper candidates
+#### Weekly paper candidates
 
 Every Monday [`candidates.yml`](.github/workflows/candidates.yml) queries OpenAlex and adds up to 25 leads to `src/data/candidates.yaml` on the `openalex-candidates` branch (see [`scripts/openalex-candidates.mjs`](scripts/openalex-candidates.mjs) for scoring and filtering).
 
@@ -109,7 +136,7 @@ Every Monday [`candidates.yml`](.github/workflows/candidates.yml) queries OpenAl
 
 The `OPENALEX_API_KEY` secret is optional (raises the daily budget), and *Allow GitHub Actions to create and approve pull requests* must be enabled in repo settings. To catch up locally, run `node scripts/openalex-candidates.mjs --since <date> --limit <n>`.
 
-## What's tied to the owner's account
+### What's tied to the owner's account
 
 GitHub moves the issues, pull requests, history and secrets with the repo and redirects the
 old repository URLs
@@ -123,12 +150,12 @@ Check the rest after a move.
 | Code scanning (CodeQL) | Settings → Code security | Check it's still on. |
 | Renovate | The Renovate GitHub app, installed per account | Install the app on the new owner and give it this repo. Keep Dependabot alerts on: Renovate reads them. |
 | Coverage (Codecov) | codecov.io, uploads without a token | Add the repo under the new owner, then fix the badge in README.md. |
-| Discord invite | `astro.config.mjs`, the home page, README.md, CONTRIBUTING.md, [`config.yml`](.github/ISSUE_TEMPLATE/config.yml) | The invite can expire. A Discord admin can make a permanent one. |
+| Discord invite | `astro.config.mjs`, the home, contribute and open-questions pages, README.md, CONTRIBUTING.md, [`config.yml`](.github/ISSUE_TEMPLATE/config.yml) (search for `discord.gg`) | The invite can expire. A Discord admin can make a permanent one. |
 
 For a move, set `owner` in [`src/site.ts`](src/site.ts), and fix the badges in README.md and
 the repo's "Website" field.
 
-## Setting up a custom domain
+### Setting up a custom domain
 
 Cloudflare Workers serves `ai4ie.org`, including `/api/*` and `/mcp`.
 
@@ -137,7 +164,7 @@ set `domain` in [`src/site.ts`](src/site.ts). Use the
 [Cloudflare custom-domain guide](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 After deploy, check the home page, `/mcp`, and `/api/poll` on the new host.
 
-### Contributions and poll setup
+#### Contributions and poll setup
 
 Keep these values in sync when rotating credentials or moving the Worker.
 

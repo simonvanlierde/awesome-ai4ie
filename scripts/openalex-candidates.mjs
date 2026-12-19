@@ -1,6 +1,6 @@
 // Find new AI-in-IE papers on OpenAlex and append them to src/data/candidates.yaml
 // as leads for a curator. A lead is never an entry: its blurb still has to come
-// from the full text (MAINTAINING.md, "Weekly candidates").
+// from the full text (DEVELOPMENT.md, "Weekly paper candidates").
 //
 //   node scripts/openalex-candidates.mjs                       last 14 days, top 25
 //   node scripts/openalex-candidates.mjs --since 2024-01-01 --limit 60   backfill

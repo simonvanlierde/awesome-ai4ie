@@ -104,7 +104,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   await mkdir(cache, { recursive: true });
   await mkdir(lock).catch((error) => {
     if (error.code === "EEXIST") {
-      throw new Error("A literature metadata command is already running. See MAINTAINING.md.");
+      throw new Error("A literature metadata command is already running. See DEVELOPMENT.md.");
     }
     throw error;
   });

@@ -1,5 +1,5 @@
 # Managed by copier. Do not edit by hand. Run: copier update
-_commit: v0.16.1
+_commit: v0.19.0
 _src_path: gh:simonvanlierde/project-templates
 author_email: code@duinlab.nl
 author_name: Simon van Lierde
@@ -15,6 +15,7 @@ node_version: '26'
 project_description: A community-curated guide to using AI in industrial ecology.
 project_name: awesome-ai4ie
 public: true
+public_data: false
 site: none
 site_url: https://ai4ie.org
 stacks:

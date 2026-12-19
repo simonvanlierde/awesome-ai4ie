@@ -191,7 +191,7 @@ a reader presses Classify.
 - **Gzip.** Page weight is the gzipped size, a proxy for bytes on the wire. Cloudflare may
   send Brotli, which is smaller.
 - **Demo files.** The sizes are typed into the code, and I update them when the demo's
-  model or library version changes ([MAINTAINING.md](repo:blob/main/MAINTAINING.md)). The sizes are uncompressed, so the demo total is an upper bound.
+  model or library version changes ([DEVELOPMENT.md](repo:blob/main/DEVELOPMENT.md)). The sizes are uncompressed, so the demo total is an upper bound.
 - **Embodied emissions.** These come from the model's constants. I did not check them.
 
 ## Check your own site

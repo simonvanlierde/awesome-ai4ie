@@ -16,3 +16,5 @@ src/data/literature-map-vectors.json
 # misc
 .DS_Store
 npm-debug.log*
+# Agent instructions are part of the repo, even where a global git ignore lists AGENTS.md.
+!AGENTS.md
