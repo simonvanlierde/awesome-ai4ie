@@ -72,4 +72,8 @@ describe("paperExtras", () => {
     expect(x.noVector.similar).toEqual([]);
     expect(x.farPaper.similar).toEqual([]);
   });
+
+  it("returns nothing for an empty list", () => {
+    expect(paperExtras([], apps, [])).toEqual({});
+  });
 });
