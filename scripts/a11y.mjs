@@ -297,7 +297,10 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
       // Each field's border, then the first opaque background inside and outside it.
       const found = await page.locator(selector).evaluateAll((els) =>
         els.map((el) => {
-          const colours = [el.name, getComputedStyle(el).borderTopColor];
+          const colours = [
+            el.name || el.getAttribute("aria-label") || el.tagName.toLowerCase(),
+            getComputedStyle(el).borderTopColor,
+          ];
           for (const start of [el, el.parentElement]) {
             let bg = "rgb(255, 255, 255)";
             for (let e = start; e; e = e.parentElement) {
