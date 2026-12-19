@@ -1,6 +1,7 @@
-# Response headers for every static file the Worker serves (wrangler.jsonc). The
-# Content-Security-Policy itself stays a <meta> tag that Astro writes with script hashes
-# (astro.config.mjs); a meta tag cannot set frame-ancestors, so the header adds it.
+# Response headers for every static file the Worker serves (wrangler.jsonc). The build appends
+# one rule per page that sends the page's Content-Security-Policy, the same as its <meta> tag
+# (src/plugins/csp-inline-scripts.mjs). Browsers enforce both policies; this one adds
+# frame-ancestors, which the page policy leaves out because a meta tag cannot carry it.
 # Previews on workers.dev get X-Robots-Tag: noindex from Cloudflare.
 /*
   Strict-Transport-Security: max-age=31536000

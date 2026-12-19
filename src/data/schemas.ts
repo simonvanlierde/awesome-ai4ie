@@ -13,6 +13,10 @@ import {
   type TypeTag,
 } from "./tags";
 
+// Before any z.object: each one probes `new Function("")` for its fast path, which the site's
+// CSP (no 'unsafe-eval') reports as a violation in the islands that import these schemas.
+z.config({ jitless: true });
+
 const ieTag = z.enum(Object.keys(IE_TAGS) as [IeTag, ...IeTag[]]);
 const topicTag = z.enum(Object.keys(TOPIC_TAGS) as [TopicTag, ...TopicTag[]]);
 const mlTag = z.enum(Object.keys(ML_TAGS) as [MlTag, ...MlTag[]]);
