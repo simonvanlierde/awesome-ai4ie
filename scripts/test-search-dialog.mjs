@@ -102,16 +102,15 @@ test("keyword results come before deduplicated related papers, with a keyboard j
 });
 
 test("typing a new query cancels the previous Worker result immediately", async (t) => {
-  let finish;
-  const delayed = new Promise((resolve) => {
-    finish = resolve;
-  });
-  const { dialog, input, sent } = await open(t, {
+  const delayed = Promise.withResolvers();
+  const answered = Promise.withResolvers();
+  const { page, dialog, input, sent } = await open(t, {
     onSearch: async (route) => {
-      await delayed;
+      await delayed.promise;
       await route.fulfill({ json: { hits: [PAPER] } }).catch(() => {
         // Typing the next query cancels the request before the fixture can respond.
       });
+      answered.resolve();
     },
   });
   await input.fill(TOPIC);
@@ -119,7 +118,10 @@ test("typing a new query cancels the previous Worker result immediately", async 
   await input.fill(TITLE);
   const exact = dialog.getByRole("list", { name: "Exact paper matches" });
   await exact.waitFor();
-  finish();
+  delayed.resolve();
+  // Give the late answer the time it would need to render before asserting it did not.
+  await answered.promise;
+  await page.evaluate(() => new Promise(requestAnimationFrame));
   assert.deepEqual(sent, [TOPIC]);
   assert.equal(await dialog.getByRole("heading", { name: "Related papers" }).isVisible(), false);
 });
