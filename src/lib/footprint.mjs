@@ -15,7 +15,7 @@ const MB = 1e6;
 // (the quantized ONNX file the browser's wasm backend loads, plus tokenizer.json and the
 // config files), and from jsDelivr transformers.js 4.2.0 (the minified file a bare package
 // URL serves) and the wasm runtime it loads from onnxruntime-web 1.26.0-dev.20260416-b7804b056c.
-// NOTE: update by hand when MODEL, MODEL_REVISION or TRANSFORMERS_URL change.
+// NOTE: update by hand when MODEL, MODEL_REVISION or TRANSFORMERS_URL (src/lib/transformers.ts) change.
 export const DEMO_DOWNLOAD = {
   "model_quantized.onnx": 153_695_702,
   "tokenizer.json": 2_224_119,
