@@ -145,7 +145,7 @@ repos:
     hooks:
       - id: biome
         name: biome check
-        entry: pnpm exec biome check --write --no-errors-on-unmatched
+        entry: pnpm exec biome check --write --no-errors-on-unmatched --error-on-warnings
         language: system
         files: \.(m?[jt]sx?|astro|jsonc?|css)$
 
