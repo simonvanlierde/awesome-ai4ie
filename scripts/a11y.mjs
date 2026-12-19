@@ -18,7 +18,7 @@ import process from "node:process";
 import AxeBuilder from "@axe-core/playwright";
 // biome-ignore lint/correctness/noUnresolvedImports: playwright re-exports chromium from playwright-core, which Biome does not follow
 import { chromium } from "playwright";
-import { basePath } from "../src/site.ts";
+import { basePath, repoUrl } from "../src/site.ts";
 import { withoutSearchHint } from "./lib/axe-filter.mjs";
 
 const root = process.argv[2] ?? `http://localhost:4321${basePath}/`;
@@ -111,8 +111,9 @@ async function checkForms() {
       contentType: "text/javascript",
       body: `window.turnstile = {
         cbs: [],
+        resets: 0,
         render(_, o) { setTimeout(() => o.callback("t")); return String(this.cbs.push(o.callback) - 1); },
-        reset(id) { setTimeout(() => this.cbs[id]("t")); },
+        reset(id) { this.resets += 1; setTimeout(() => this.cbs[id]("t")); },
       };`,
     }),
   );
@@ -124,21 +125,42 @@ async function checkForms() {
   const title = page.locator("#cf-title");
   const send = page.locator(".cf-submit");
   await send.waitFor();
-  await title.fill("ab");
-  await page.locator("#cf-details").fill("Enough detail to pass the check.");
+  // Each field starts with a hint id that its error must not displace.
+  const fields = [
+    ["title", "ab", "A long enough title"],
+    ["details", "Too short", "Enough detail to pass the check."],
+    ["url", "ftp://example.org", "https://example.org"],
+  ];
+  for (const [name, bad] of fields) {
+    await page.locator(`#cf-${name}`).fill(bad);
+    await page.locator(`#cf-${name}`).evaluate((el) => el.setAttribute("aria-describedby", "hint"));
+  }
   await send.click();
-  const error = page.locator("#cf-title-error");
+  for (const [name, , good] of fields) {
+    const field = page.locator(`#cf-${name}`);
+    const error = page.locator(`#cf-${name}-error`);
+    if (
+      (await field.getAttribute("aria-invalid")) !== "true" ||
+      (await field.getAttribute("aria-describedby")) !== `hint cf-${name}-error` ||
+      !(await error.isVisible())
+    )
+      fail(`contribute: an invalid ${name} shows no error by the field`);
+    await field.fill(good);
+    if (
+      (await field.getAttribute("aria-invalid")) ||
+      (await error.isVisible()) ||
+      (await field.getAttribute("aria-describedby")) !== "hint"
+    )
+      fail(`contribute: the ${name} error stays after the ${name} is fixed`);
+  }
   if (
-    (await title.getAttribute("aria-invalid")) !== "true" ||
-    !(await title.getAttribute("aria-describedby"))?.split(" ").includes("cf-title-error") ||
-    !(await error.isVisible()) ||
-    !(await error.evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight))
+    !(await page
+      .locator("#cf-title-error")
+      .evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight))
   )
-    fail("contribute: a short title shows no error by the field");
-  await title.fill("A long enough title");
-  if ((await title.getAttribute("aria-invalid")) || (await error.isVisible()))
-    fail("contribute: the title error stays after the title is fixed");
+    fail("contribute: the title error is off screen");
 
+  const before = await page.evaluate("window.turnstile.resets");
   const issues = "https://example.org/issues?q=label%3Ax";
   await page.route("**/api/contribute", (route) =>
     route.fulfill({ status: 502, json: { error: "Stubbed failure.", issueUrl: issues } }),
@@ -151,6 +173,31 @@ async function checkForms() {
   const links = page.locator(".cf-status a");
   if ((await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).join() !== issues)
     fail("contribute: the issueUrl of a send error is not a link");
+  if ((await page.evaluate("window.turnstile.resets")) <= before)
+    fail("contribute: a failed send did not reset Turnstile");
+
+  // A slow reply: more Enters and a click on the aria-disabled button must not resend.
+  let posts = 0;
+  await page.unroute("**/api/contribute");
+  await page.route("**/api/contribute", async (route) => {
+    posts += 1;
+    await new Promise((done) => setTimeout(done, 500));
+    await route.fulfill({ status: 502, json: { error: "Stubbed slow failure." } });
+  });
+  await title.press("Enter");
+  await title.press("Enter");
+  await send.click({ force: true });
+  await page.locator(".cf-status", { hasText: "Stubbed slow failure." }).waitFor();
+  if (posts !== 1) fail(`contribute: a busy form sent ${posts} requests, not 1`);
+
+  // An unreachable server still links the submissions list, as the issue may exist.
+  await page.unroute("**/api/contribute");
+  await page.route("**/api/contribute", (route) => route.abort());
+  await send.click();
+  await page.locator(".cf-status", { hasText: "Could not reach the server" }).waitFor();
+  const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  if (hrefs.join() !== `${repoUrl}/issues?q=label%3Acommunity-submission`)
+    fail("contribute: a send that never answered does not link recent submissions");
 
   const counts = { counts: {}, voters: 0, turnstileRequired: true };
   let ok = false;

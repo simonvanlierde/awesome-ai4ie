@@ -96,6 +96,13 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
 <script>
   import { contributePayload } from "../lib/contribute";
   import { mountTurnstile, type TurnstileHandle } from "../lib/turnstile";
+  import { repoUrl } from "../site";
+
+  // The Worker waits up to 8 s on Turnstile and then 8 s on GitHub (worker/contribute.ts),
+  // so 16 s plus 4 s for the round trip and Worker start: a slow GitHub call still answers.
+  const SEND_TIMEOUT_MS = 20_000;
+  // A send that failed or timed out may still have opened its issue.
+  const SUBMISSIONS_URL = `${repoUrl}/issues?q=label%3Acommunity-submission`;
 
   const TYPE_HINTS: Record<string, string> = {
     resource: "Share a paper, software tool, dataset, or model relevant to industrial ecology.",
@@ -199,13 +206,17 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
         if (!errorEl) return;
         errorEl.textContent = error ?? "";
         errorEl.hidden = !error;
+        // Only the error id: the field may also point at a hint.
+        const ids = new Set(field.getAttribute("aria-describedby")?.split(/\s+/).filter(Boolean));
         if (error) {
           field.setAttribute("aria-invalid", "true");
-          field.setAttribute("aria-describedby", errorEl.id);
+          ids.add(errorEl.id);
         } else {
           field.removeAttribute("aria-invalid");
-          field.removeAttribute("aria-describedby");
+          ids.delete(errorEl.id);
         }
+        if (ids.size) field.setAttribute("aria-describedby", [...ids].join(" "));
+        else field.removeAttribute("aria-describedby");
       };
       for (const check of checks)
         fieldOf(check.name).addEventListener("input", (event) => {
@@ -241,7 +252,7 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify(payload),
-            signal: AbortSignal.timeout(10000),
+            signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
           });
           const reply = (await res.json().catch(() => ({}))) as {
             ok?: boolean;
@@ -252,10 +263,10 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
             if (res.status === 503 || res.status === 404) fallback.hidden = false;
             setBusy(false);
             turnstile?.reset();
-            // A timed-out send may still have opened an issue; the Worker then links the list.
+            // A 502 can follow a GitHub call that timed out after opening the issue.
             setStatus(
               reply.error ?? "Submission failed. Try again or use GitHub Issues.",
-              reply.issueUrl,
+              reply.issueUrl ?? (res.status === 502 ? SUBMISSIONS_URL : null),
               "See recent submissions on GitHub",
             );
             return;
@@ -268,7 +279,11 @@ const discordUrl = "https://discord.gg/zhHAZakXHX";
         } catch {
           setBusy(false);
           turnstile?.reset();
-          setStatus("Could not reach the server. Check your connection or use GitHub Issues.");
+          setStatus(
+            "Could not reach the server. Check your connection or use GitHub Issues.",
+            SUBMISSIONS_URL,
+            "See recent submissions on GitHub",
+          );
         }
       });
 
