@@ -2,7 +2,7 @@
 // /api/poll (worker/poll.ts), and POST /api/search, which returns the reading-list papers
 // closest in meaning to a question. Static files are served before this runs (wrangler.jsonc).
 import type { IndexEntry } from "../src/lib/semantic.ts";
-import { handleContribute } from "./contribute.ts";
+import { handleContribute, jsonError } from "./contribute.ts";
 import { handleMcp } from "./mcp.ts";
 import { handlePoll, Poll } from "./poll.ts";
 import { type Env, MAX_QUERY, readCapped, searchPapers, withinLimit } from "./search.ts";
@@ -17,7 +17,13 @@ export default {
     let request = incoming;
     if (request.method === "POST") {
       const body = await readCapped(request);
-      if (!body) return new Response("Request body too large", { status: 413 });
+      if (!body) {
+        const path = new URL(request.url).pathname;
+        // The contribute and poll forms read `error` from a JSON reply.
+        return path === "/api/contribute" || path === "/api/poll"
+          ? jsonError("Your submission is too large. Shorten it and try again.", 413)
+          : new Response("Request body too large", { status: 413 });
+      }
       request = new Request(request, { body });
     }
     const url = new URL(request.url);

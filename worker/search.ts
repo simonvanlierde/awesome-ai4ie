@@ -27,8 +27,8 @@ export type Env = {
 // Longer than any question a reader types; caps what one request can spend.
 export const MAX_QUERY = 300;
 
-// Bytes. The largest legitimate POST is a contribution: 4000 characters of details, under
-// 30 KiB even with every character JSON-escaped.
+// Bytes. The largest legitimate POST is a contribution: title, details, link, attribution and
+// token add up to 6808 characters, about 40 KiB if every one arrives as a 6-byte \u00XX escape.
 export const MAX_BODY = 64 * 1024;
 
 /** The body's bytes, or null once it passes `max`: reading stops there, so a client cannot

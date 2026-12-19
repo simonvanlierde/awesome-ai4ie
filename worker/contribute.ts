@@ -43,8 +43,8 @@ const MAX_TOKEN = 2048;
 
 const NO_STORE = { "cache-control": "no-store" };
 
-function jsonError(message: string, status: number): Response {
-  return Response.json({ error: message }, { status, headers: NO_STORE });
+export function jsonError(message: string, status: number, extra?: object): Response {
+  return Response.json({ error: message, ...extra }, { status, headers: NO_STORE });
 }
 
 function cleanLine(value: string): string {
@@ -239,8 +239,9 @@ export async function handleContribute(request: Request, env: Env): Promise<Resp
     console.error("github issue create error", err);
     // GitHub may have created the issue before the timeout; a blind resubmit would duplicate it.
     return jsonError(
-      `GitHub did not answer in time, so your issue may already have been created. Check ${SUBMISSIONS_URL} before you submit again.`,
+      "GitHub did not answer in time, so your issue may already have been created. Check the community submissions before you submit again.",
       502,
+      { issueUrl: SUBMISSIONS_URL },
     );
   }
 }

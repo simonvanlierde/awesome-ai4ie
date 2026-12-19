@@ -287,6 +287,10 @@ describe("request size", () => {
         e,
       );
       expect(r.status).toBe(413);
+      if (path === "/api/contribute" || path === "/api/poll") {
+        expect(r.headers.get("cache-control")).toBe("no-store");
+        expect(((await r.json()) as { error: string }).error).toContain("too large");
+      }
       expect(pulled()).toBeLessThanOrEqual(64 * 1024 + 2 * CHUNK);
       expect((e as ReturnType<typeof env>).runs).toEqual([]);
     },
@@ -898,9 +902,9 @@ describe("/api/contribute", () => {
       contributeEnv(),
     );
     expect(res.status).toBe(502);
-    const { error } = (await res.json()) as { error: string };
+    const { error, issueUrl } = (await res.json()) as { error: string; issueUrl: string };
     expect(error).toContain("may already have been created");
-    expect(error).toContain(
+    expect(issueUrl).toBe(
       "https://github.com/simonvanlierde/awesome-ai4ie/issues?q=label%3Acommunity-submission",
     );
   });
