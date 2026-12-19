@@ -114,7 +114,7 @@ function parseUrl(raw: unknown): { ok: true; value: string } | { ok: false; erro
   }
 }
 
-// A zero-width space after `@` keeps an @user or @org/team in submitted text
+// A zero-width space after `@` keeps an @user or @org/team in a submitted title or text
 // from notifying that account when the public issue is created.
 const unmention = (s: string) => s.replace(/@(?=[\w-])/g, "@\u200b");
 
@@ -214,7 +214,7 @@ export async function handleContribute(request: Request, env: Env): Promise<Resp
         "x-github-api-version": "2022-11-28",
       },
       body: JSON.stringify({
-        title: `[${meta.prefix}] ${title}`,
+        title: `[${meta.prefix}] ${unmention(title)}`,
         body: buildIssueBody({ type, details, url: urlCheck.value, attribution }),
         labels: ["community-submission", meta.label],
       }),

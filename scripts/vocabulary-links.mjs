@@ -44,6 +44,20 @@ export function wikidataLabel(qid, entity) {
   return (names.en ?? names.mul)?.value ?? "";
 }
 
+/** GET with the link-check User-Agent; a timeout names the URL that hung. */
+export async function get(url) {
+  try {
+    return await fetch(url, {
+      headers: { "User-Agent": UA },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (err) {
+    if (err?.name === "TimeoutError")
+      throw new Error(`No answer within ${TIMEOUT_MS / 1000} s from ${url}`, { cause: err });
+    throw err;
+  }
+}
+
 async function wikidataLabels(qids) {
   const labels = new Map();
   for (let i = 0; i < qids.length; i += 50) {
@@ -55,10 +69,7 @@ async function wikidataLabels(qids) {
       languages: "en|mul",
       format: "json",
     });
-    const res = await fetch(`https://www.wikidata.org/w/api.php?${query}`, {
-      headers: { "User-Agent": UA },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
+    const res = await get(`https://www.wikidata.org/w/api.php?${query}`);
     if (!res.ok) throw new Error(`Wikidata answered ${res.status}`);
     const body = await res.json();
     // One unknown id fails the whole batch with no-such-entity.
@@ -69,10 +80,7 @@ async function wikidataLabels(qids) {
 }
 
 async function openalexLabel(tid) {
-  const res = await fetch(`https://api.openalex.org/topics/${tid}`, {
-    headers: { "User-Agent": UA },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
+  const res = await get(`https://api.openalex.org/topics/${tid}`);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`OpenAlex answered ${res.status} for ${tid}`);
   const topic = await res.json();

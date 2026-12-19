@@ -746,7 +746,7 @@ describe("/api/contribute", () => {
       post(
         JSON.stringify({
           type: "golden-question",
-          title: "Scope 3 double counting check",
+          title: "Scope 3 double counting check for @octocat",
           details:
             "Check whether an LLM spots double counting across tier-1 and tier-2 suppliers. cc @octocat",
           token: "ok-token",
@@ -769,11 +769,12 @@ describe("/api/contribute", () => {
       body: string;
       labels: string[];
     };
-    expect(ghBody.title).toBe("[Golden question] Scope 3 double counting check");
+    expect(ghBody.title).toBe("[Golden question] Scope 3 double counting check for @\u200boctocat");
     expect(ghBody.labels).toEqual(["community-submission", "golden-question"]);
     expect(ghBody.body).toContain("Anonymous");
     expect(ghBody.body).toContain("candidate benchmark question");
     expect(ghBody.body).toContain("cc @\u200boctocat");
+    expect(`${ghBody.title}\n${ghBody.body}`).not.toMatch(/@\w/);
   });
 
   it("returns 502 without leaking tokens when GitHub API fails", async () => {
