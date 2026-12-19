@@ -89,7 +89,7 @@ jobs:
       # Embeds the reading list with Workers AI for meaning search and the map, which the
       # build then ships. Only this step holds the Workers AI and OpenAlex secrets: the install
       # and the Astro build never see them, but the embed script and the packages it imports
-      # (yaml, and the src/lib modules) run with them. A fork's pull request gets no
+      # (yaml, and the scripts/lib and src/lib modules) run with them. A fork's pull request gets no
       # secrets and builds without vectors; on this repo's pull requests and on main a failed
       # embed fails the job.
       # withastro/action sets pnpm up again, so this store cache would have nothing to save.
