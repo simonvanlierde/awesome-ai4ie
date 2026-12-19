@@ -120,7 +120,12 @@ test("typing a new query cancels the previous Worker result immediately", async 
   await exact.waitFor();
   delayed.resolve();
   // Give the late answer the time it would need to render before asserting it did not.
-  await answered.promise;
+  await Promise.race([
+    answered.promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("the late /api/search request never ran")), 10_000),
+    ),
+  ]);
   await page.evaluate(() => new Promise(requestAnimationFrame));
   assert.deepEqual(sent, [TOPIC]);
   assert.equal(await dialog.getByRole("heading", { name: "Related papers" }).isVisible(), false);

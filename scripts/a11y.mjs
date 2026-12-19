@@ -217,7 +217,12 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   await searchInput.fill("what papers sort waste");
   await suggest.waitFor({ state: "hidden" });
   // Give the late answer the time it would need to render before asserting it did not.
-  await answered.promise;
+  await Promise.race([
+    answered.promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("the late /api/search request never ran")), 10_000),
+    ),
+  ]);
   await page.evaluate(() => new Promise(requestAnimationFrame));
   if (await results.getAttribute("data-unexpected-hit"))
     fail(`${name}: a previous search result appeared after the query changed`);
