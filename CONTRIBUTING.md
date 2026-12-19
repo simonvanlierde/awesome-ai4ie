@@ -44,7 +44,7 @@ An AI-in-IE paper belongs in the reading list when all four hold:
 - If you work locally, run `pnpm run citations` and include the citation cache with the paper.
   A maintainer can fetch the record for a GitHub-only edit. Until the cache has a record,
   the site exports a short citation from the YAML entry.
-- A new paper joins the literature map when a maintainer runs `pnpm run embed` (contributors need no Cloudflare keys; local builds without keys skip the map).
+- CI adds a merged paper to the literature map. Builds from a fork have no Cloudflare keys and skip the map, and so do local builds without keys.
 
 ### Listing resources on a page
 
