@@ -56,7 +56,7 @@ in one transaction.
 
 4. **Worker endpoints (`/api/search`, `/mcp`, `/api/contribute`, `/api/poll`).**
    - *Threats:* spending the Workers AI allowance, issue spam, poll flooding, cross-site calls from a browser page, and oversized input.
-   - *Countermeasures:* Read endpoints (`/api/search` and `/mcp`) share per-IP (per /64 for IPv6) and location-wide rate limits and cap queries at 300 characters; `/mcp` also checks browser `Origin` and refuses JSON-RPC batches. Write endpoints (`POST /api/contribute` and `POST /api/poll`) share their own rate limits, validate payloads and require Cloudflare Turnstile; contributions also require `GITHUB_ISSUES_TOKEN` and reject email fields, and the poll requires the `POLL` Durable Object binding and stores only totals.
+   - *Countermeasures:* `/api/search` and the `/mcp` tool `search_papers`, the two callers of Workers AI, share per-IP (per /64 for IPv6) and location-wide rate limits and cap questions at 300 characters; the other `/mcp` tools read only build assets and have no rate limit. Every POST body is capped at 64 KiB, read no further. `/mcp` also checks browser `Origin` and refuses JSON-RPC batches. Write endpoints (`POST /api/contribute` and `POST /api/poll`) share their own rate limits, validate payloads and require Cloudflare Turnstile; contributions also require `GITHUB_ISSUES_TOKEN` and reject email fields, and the poll requires the `POLL` Durable Object binding and stores only totals.
 
 ### Residual risks and non-goals
 

@@ -287,7 +287,10 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
   if (rejected) return rejected;
   // MCP dropped JSON-RPC batches in 2025-06-18, but the SDK still takes up to 100 per POST,
   // which would let one request fan out into many searches.
-  if (request.method === "POST" && (await request.clone().text()).trimStart().startsWith("["))
+  if (request.method !== "POST")
+    return createMcpHandler(() => buildServer(request, env)).fetch(request);
+  // index.ts caps the body at MAX_BODY before routing here, so this read is bounded.
+  if ((await request.clone().text()).trimStart().startsWith("["))
     return Response.json(
       {
         jsonrpc: "2.0",

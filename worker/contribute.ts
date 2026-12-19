@@ -5,6 +5,7 @@ import { type Env, limitKey } from "./search.ts";
 
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const UPSTREAM_TIMEOUT_MS = 8000;
+const SUBMISSIONS_URL = `https://github.com/${owner}/${repo}/issues?q=label%3Acommunity-submission`;
 const CONTROL_CHARS = /\p{Cc}+/gu;
 
 export const CONTRIBUTION_TYPES = {
@@ -42,8 +43,8 @@ const MAX_TOKEN = 2048;
 
 const NO_STORE = { "cache-control": "no-store" };
 
-function jsonError(message: string, status: number): Response {
-  return Response.json({ error: message }, { status, headers: NO_STORE });
+export function jsonError(message: string, status: number, extra?: object): Response {
+  return Response.json({ error: message, ...extra }, { status, headers: NO_STORE });
 }
 
 function cleanLine(value: string): string {
@@ -236,6 +237,11 @@ export async function handleContribute(request: Request, env: Env): Promise<Resp
   } catch (err) {
     // biome-ignore lint/suspicious/noConsole: Workers Logs keep cause without exposing it to clients
     console.error("github issue create error", err);
-    return jsonError("Could not reach GitHub right now. You can submit directly on GitHub.", 502);
+    // GitHub may have created the issue before the timeout; a blind resubmit would duplicate it.
+    return jsonError(
+      "GitHub did not answer in time, so your issue may already have been created. Check the community submissions before you submit again.",
+      502,
+      { issueUrl: SUBMISSIONS_URL },
+    );
   }
 }
