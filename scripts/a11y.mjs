@@ -139,6 +139,15 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     !bibtex.includes(paper)
   )
     fail(`${name}: the filtered BibTeX download is missing its citation`);
+  await page.getByRole("button", { name: /^Details/ }).click();
+  const entryDownload = page.waitForEvent("download");
+  await page.locator(".lit-details").getByRole("button", { name: "BibTeX" }).click();
+  const entryFile = await entryDownload;
+  if (
+    entryFile.suggestedFilename() !== `${paper}.bib` ||
+    !(await readFile(await entryFile.path(), "utf8")).startsWith("@")
+  )
+    fail(`${name}: an entry's BibTeX download has the wrong name or content`);
 
   await page.goto(new URL("applications-map/", root).href, { waitUntil: "networkidle" });
   const extra = await page.$eval(".apx-grid-wrap", (w) => w.scrollWidth - w.offsetWidth);
@@ -159,6 +168,17 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
       .map((label) => label.textContent),
   );
   if (clippedLabels.length) fail(`${name}: clipped Fig. 1 labels: ${clippedLabels.join(", ")}`);
+  // As an img, the plate's links would be presentational children, hidden from screen readers.
+  if (!(await page.locator(".flow svg:visible").ariaSnapshot()).startsWith('- group "'))
+    fail(`${name}: Fig. 1 is not exposed as a labelled group`);
+  const stops = [];
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab");
+    stops.push(await page.evaluate(() => document.activeElement?.getAttribute("class")));
+  }
+  if (!stops.some((c) => c?.includes("flow-node")) || stops.some((c) => c?.includes("flow-plate")))
+    fail(`${name}: Tab does not go straight to the Fig. 1 labels: ${stops.join(" ")}`);
+  await page.evaluate(() => document.activeElement?.blur());
   const readout = page.locator(".flow-readout");
   const idle = await readout.textContent();
   const node = page.locator(".flow svg:visible .flow-node").first();
