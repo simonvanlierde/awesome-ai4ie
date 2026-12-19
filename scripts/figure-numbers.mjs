@@ -10,6 +10,7 @@ import { readdir, readFile } from "node:fs/promises";
 import process from "node:process";
 import { CHAPTERS } from "../src/lib/chapters.ts";
 import { basePath } from "../src/site.ts";
+import { cliArgs } from "./lib/cli.mjs";
 
 /** Pages in a chapter whose path does not start with the chapter's slug. */
 const IN_CHAPTER = { "open-questions": "contribute" };
@@ -117,6 +118,7 @@ export function numberProblems(pages) {
 }
 
 if (import.meta.main) {
+  cliArgs(import.meta.url);
   const files = await readdir("dist", { recursive: true }).catch(() => {
     console.error("No dist/ folder: run `pnpm run build` first.");
     process.exit(1);

@@ -15,6 +15,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { parse, stringify } from "yaml";
+import { cliArgs } from "./lib/cli.mjs";
 import { abstractText, bareDoi, openalex, worksByDoi } from "./lib/openalex.mjs";
 
 const LIT_PATH = new URL("../src/data/literature.yaml", import.meta.url);
@@ -216,17 +217,19 @@ async function embedder() {
   };
 }
 
-function arg(name, fallback) {
-  const i = process.argv.indexOf(`--${name}`);
-  return i > 0 ? process.argv[i + 1] : fallback;
-}
-
 async function main() {
   const today = new Date().toISOString().slice(0, 10);
   // shortcut: windows on publication date, so a paper OpenAlex indexes more than 14
   // days after it appears is missed; a premium key would allow from_created_date.
-  const since = arg("since", new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10));
-  const limit = Number(arg("limit", 25));
+  const args = cliArgs(import.meta.url, {
+    since: {
+      type: "string",
+      default: new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10),
+    },
+    limit: { type: "string", default: "25" },
+  });
+  const since = args.since;
+  const limit = Number(args.limit);
   // shortcut: one page of results; page with cursor=* if a backfill ever needs more.
   if (!(limit > 0 && limit <= 100)) throw new Error("--limit must be 1 to 100");
   const window = [

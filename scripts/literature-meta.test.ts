@@ -28,13 +28,23 @@ describe("OpenAlex literature snapshots", () => {
         },
       ],
     ]);
-    const previous = { zeta: { openalex: "W999", topic: null, abstract: null } };
+    const previous = {
+      zeta: { doi: "10.1234/existing", openalex: "W999", topic: null, abstract: null },
+    };
     const snapshot = projectSnapshot(queries, works, previous);
     expect(JSON.stringify(snapshot)).not.toContain("private_word");
     const result = metadataFromSnapshot(queries, JSON.parse(JSON.stringify(snapshot)));
     expect(Object.keys(result)).toEqual(["alpha", "zeta"]);
     expect(result.alpha.abstract).toMatch(SHA256);
     expect(result.zeta).toEqual(previous.zeta);
+  });
+
+  it("does not carry a previous row fetched for another DOI", () => {
+    const previous = {
+      zeta: { doi: "10.1234/old", openalex: "W999", topic: null, abstract: null },
+      missing: { openalex: "W998", topic: null, abstract: null },
+    };
+    expect(projectSnapshot(queries, new Map(), previous).carried).toEqual({});
   });
 
   it("rejects a replay after the literature identifiers change", () => {
@@ -63,7 +73,11 @@ describe("literature metadata command", () => {
     await mkdir(join(root, "scripts/lib"), { recursive: true });
     await mkdir(join(root, "src/data"), { recursive: true });
     await mkdir(join(root, "bin"));
-    for (const file of ["scripts/literature-meta.mjs", "scripts/lib/openalex.mjs"]) {
+    for (const file of [
+      "scripts/literature-meta.mjs",
+      "scripts/lib/cli.mjs",
+      "scripts/lib/openalex.mjs",
+    ]) {
       await copyFile(new URL(`../${file}`, import.meta.url), join(root, file));
     }
     await symlink(new URL("../node_modules", import.meta.url), join(root, "node_modules"), "dir");
@@ -89,6 +103,22 @@ describe("literature metadata command", () => {
     await writeFile(meta(), '{"unchanged":true}\n');
     await expect(run(...args)).rejects.toThrow("A literature metadata command is already running");
     expect(await readFile(meta(), "utf8")).toBe('{"unchanged":true}\n');
+  });
+
+  it("asks for a refresh when replaying without a local snapshot", async () => {
+    await writeFile(meta(), '{"unchanged":true}\n');
+    const error = await run("--replay").catch((e) => e);
+    expect(error.code).toBe(1);
+    expect(error.stderr).toBe("No local snapshot: run `pnpm run literature-meta` first.\n");
+    expect(await readFile(meta(), "utf8")).toBe('{"unchanged":true}\n');
+    await run();
+  });
+
+  it("names the lock and how to clear it", async () => {
+    await mkdir(lock(), { recursive: true });
+    const error = await run().catch((e) => e);
+    expect(error.code).toBe(1);
+    expect(error.stderr).toContain("rmdir .literature-provenance/refresh.lock");
   });
 
   it("recreates missing metadata and releases the lock after a success", async () => {

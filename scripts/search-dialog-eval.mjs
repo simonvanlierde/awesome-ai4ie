@@ -1,10 +1,15 @@
-/** Compare real Pagefind and displayed paper order. All requests stay on the preview. */
+/**
+ * Compare real Pagefind and displayed paper order. All requests stay on the preview.
+ *
+ *   node scripts/search-dialog-eval.mjs [--url <preview>] [--hits <model-hits.json>]
+ */
 import { readFile } from "node:fs/promises";
-import { parseArgs } from "node:util";
 import { chromium } from "playwright";
+import { cliArgs } from "./lib/cli.mjs";
 
-const { values } = parseArgs({
-  options: { url: { type: "string", default: "http://localhost:4321/" }, hits: { type: "string" } },
+const values = cliArgs(import.meta.url, {
+  url: { type: "string", default: "http://localhost:4321/" },
+  hits: { type: "string" },
 });
 const root = new URL(values.url);
 async function readJson(path) {

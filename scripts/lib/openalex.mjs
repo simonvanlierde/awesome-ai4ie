@@ -65,10 +65,12 @@ export async function worksByDoi(dois, select) {
   return out;
 }
 
-/** What literature-meta.json keeps of a work: ids and the primary topic, never the abstract. */
+/** What literature-meta.json keeps of a work: its DOI, ids and the primary topic, never the
+ * abstract. */
 export function metaRow(work) {
   const t = work.primary_topic;
   return {
+    doi: bareDoi(work.doi),
     openalex: work.id.replace("https://openalex.org/", ""),
     topic: t ? { id: t.id.replace("https://openalex.org/", ""), name: t.display_name } : null,
     abstract: abstractHash(work.abstract_inverted_index),

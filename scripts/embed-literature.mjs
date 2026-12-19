@@ -20,10 +20,12 @@ import { readFile, writeFile } from "node:fs/promises";
 import { parse } from "yaml";
 import { EMBED_MODEL, entryText } from "../src/lib/semantic.ts";
 import { embedMissing, MAP_VECTORS_FILE, VECTORS_FILE } from "../src/lib/vectors.ts";
+import { cliArgs } from "./lib/cli.mjs";
 import { mapPlan, mapTodo } from "./lib/map-plan.mjs";
 import { worksByDoi } from "./lib/openalex.mjs";
 import { embed } from "./lib/workers-ai.mjs";
 
+cliArgs(import.meta.url);
 const entries = parse(await readFile("src/data/literature.yaml", "utf8"));
 const texts = entries.map(entryText);
 const out = { model: EMBED_MODEL, vectors: await embedMissing(texts, embed) };
