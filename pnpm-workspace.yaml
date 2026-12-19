@@ -14,6 +14,9 @@ allowBuilds:
 # postcss-selector-parser fixes GHSA-rj75-hqrm-r3gf. Remove once @expressive-code/core depends on
 # postcss-nested 7 or later.
 # fast-uri 3.1.9 fixes four advisories in 3.1.8. Remove once ajv depends on fast-uri 3.1.9 or later.
+# css-what 8.1.0 fixes GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff and GHSA-4x64-245j-54h4. Remove once svgo and
+# css-select depend on css-what 8.1.0 or later.
 overrides:
+  "css-what@<8.1.0": "^8.1.0"
   fast-uri: "^3.1.9"
   postcss-selector-parser: "^7.1.6"
