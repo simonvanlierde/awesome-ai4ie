@@ -1,8 +1,5 @@
-// biome-ignore lint/correctness/noNodejsModules: the vectors file is read with node:fs
 import { mkdtempSync, writeFileSync } from "node:fs";
-// biome-ignore lint/correctness/noNodejsModules: a temp dir for the vectors file
 import { tmpdir } from "node:os";
-// biome-ignore lint/correctness/noNodejsModules: joins the temp path
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { EMBED_MODEL } from "./semantic";

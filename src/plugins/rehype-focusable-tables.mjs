@@ -10,6 +10,7 @@
  */
 const RAW_P = /^\s*<p\b([^>]*)>/;
 const CLASS_ATTR = /\bclass="([^"]*)"/;
+const TABLE_NUMBER = /^(?:\s*<[^>]*>)*\s*(Table\s+(?:[A-Z]\.)?[\d.]+)/i;
 const text = (node) => (node.value ?? "") + (node.children ?? []).map(text).join("");
 
 export function rehypeFocusableTables() {
@@ -34,11 +35,10 @@ export function rehypeFocusableTables() {
             [cls].flat().join(" ").split(" ").includes("table-title")
           ) {
             const label = raw ? prev.value.slice(raw[0].length) : text(prev);
-            const base =
-              `${label.match(/^(?:\s*<[^>]*>)*\s*(Table\s+(?:[A-Z]\.)?[\d.]+)/i)?.[1] ?? label}`
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/^-|-$/g, "");
+            const base = `${label.match(TABLE_NUMBER)?.[1] ?? label}`
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-|-$/g, "");
             let id = base || "table-title";
             for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
             used.add(id);

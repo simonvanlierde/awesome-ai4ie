@@ -16,7 +16,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import process from "node:process";
 import AxeBuilder from "@axe-core/playwright";
-// biome-ignore lint/correctness/noUnresolvedImports: playwright re-exports chromium from playwright-core, which Biome does not follow
 import { chromium } from "playwright";
 import { basePath } from "../src/site.ts";
 import { withoutSearchHint } from "./lib/axe-filter.mjs";
@@ -47,6 +46,7 @@ for (const colorScheme of ["light", "dark"]) {
     const page = await (await browser.newContext({ colorScheme, viewport })).newPage();
     // axe reads only the DOM, so a script the CSP blocks (theme toggle, search) would pass.
     let where = "";
+    // biome-ignore lint/suspicious/noLoopFunc: each page's listener reads the path that page is on
     page.on("console", (msg) => {
       if (msg.text().includes("Content Security Policy")) {
         console.log(`${where}: blocked by the CSP: ${msg.text()}`);

@@ -120,7 +120,10 @@ describe("LiteratureBrowser in a page", () => {
   });
 
   it("says on screen whether the link was copied, and shows it when copying fails", async () => {
-    const writeText = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error());
+    const writeText = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("denied"));
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     await mount("/literature/#lcaPaper");
     const copy = [...document.querySelectorAll("#lcaPaper-details button")].find(

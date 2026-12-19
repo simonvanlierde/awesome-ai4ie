@@ -1957,6 +1957,8 @@ starlight-menu-button button {
   left: 0;
   z-index: 1;
   background: var(--sl-color-bg);
+  text-align: left;
+  font-weight: 650;
 }
 .apx-grid-title,
 .sl-markdown-content .table-title {
@@ -1994,10 +1996,6 @@ starlight-menu-button button {
   width: 0.6rem;
   height: 0.6rem;
   background: var(--field, var(--sl-color-gray-3));
-}
-.apx-grid tbody th {
-  text-align: left;
-  font-weight: 650;
 }
 .apx-grid tbody th a {
   color: var(--sl-color-white);
@@ -2530,7 +2528,6 @@ starlight-menu-button button {
 }
 /* Without JavaScript the plate cannot zoom, so it takes its full height. A browser without the
    scripting feature keeps the cap, which only makes the plate smaller. */
-/* biome-ignore lint/suspicious/useBaseline: the fallback above is harmless */
 @media (scripting: none) {
   .lm-frame {
     max-height: none;

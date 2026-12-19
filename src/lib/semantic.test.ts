@@ -90,13 +90,11 @@ describe("vector dimensions", () => {
     expect(EMBED_DIM).toBe(1024);
   });
 
-  it.skipIf(!existsSync("src/data/literature-vectors.json"))(
-    "holds EMBED_DIM values in every stored vector",
-    async () => {
-      const { loadVectors } = await import("./vectors");
-      for (const v of Object.values(loadVectors())) expect(decodeVector(v)).toHaveLength(EMBED_DIM);
-    },
-  );
+  it("holds EMBED_DIM values in every stored vector", async ({ skip }) => {
+    if (!existsSync("src/data/literature-vectors.json")) skip();
+    const { loadVectors } = await import("./vectors");
+    for (const v of Object.values(loadVectors())) expect(decodeVector(v)).toHaveLength(EMBED_DIM);
+  });
 });
 
 describe("unit", () => {

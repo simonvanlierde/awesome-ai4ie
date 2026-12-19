@@ -1,5 +1,4 @@
 // Scores for scripts/search-eval.mjs, kept apart so a test can feed them made-up rankings.
-// biome-ignore lint/correctness/noNodejsModules: a Node script, never bundled
 import { createHash } from "node:crypto";
 
 /** Whether question text `q` is in the held-out half; the cut-off is tuned on the other half.

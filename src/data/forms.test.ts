@@ -37,7 +37,7 @@ describe.each(ISSUE_FORMS)("%s.yml", (form) => {
   it("has unique ids, labelled fields and unique options", () => {
     const ids = yml.body.flatMap((f: Field) => (f.id ? [f.id] : []));
     expect(new Set(ids).size).toBe(ids.length);
-    for (const f of yml.body.filter((f: Field) => f.type !== "markdown")) {
+    for (const f of yml.body.filter((field: Field) => field.type !== "markdown")) {
       expect(f.attributes.label, f.id).toBeTruthy();
       const opts = f.attributes.options ?? [];
       const names = opts.map((o: string | { label: string }) =>

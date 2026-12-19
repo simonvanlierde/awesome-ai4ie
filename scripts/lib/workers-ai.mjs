@@ -33,14 +33,14 @@ async function embedBatch(url, token, texts) {
   if (r.ok) return (await r.json()).result.data.map(unit);
   const body = await r.text();
   if (r.status === 400 && body.includes("input too big")) {
-    const mid = texts.length >> 1;
+    const mid = Math.floor(texts.length / 2);
     if (mid)
       return [
         ...(await embedBatch(url, token, texts.slice(0, mid))),
         ...(await embedBatch(url, token, texts.slice(mid))),
       ];
     if (texts[0].length > 1000)
-      return embedBatch(url, token, [texts[0].slice(0, texts[0].length >> 1)]);
+      return embedBatch(url, token, [texts[0].slice(0, Math.floor(texts[0].length / 2))]);
   }
   throw new Error(`Workers AI: HTTP ${r.status} ${body}`);
 }
