@@ -29,7 +29,9 @@
     "enabled": true,
     "domains": {
       "project": "recommended",
-      "test": "recommended"
+      "test": "recommended",
+      // Its rules flag ordinary closures, and this project has no Qwik.
+      "qwik": "none"
     },
     "rules": {
       "preset": "recommended",
@@ -45,10 +47,19 @@
       "includes": ["scripts/**"],
       "linter": {
         "rules": {
-          "suspicious": { "noConsole": "off" },
+          "suspicious": {
+            "noConsole": "off",
+            // They load a local static build with no long-lived requests, so network idle
+            // means the fonts, images and islands have loaded.
+            "noPlaywrightNetworkidle": "off"
+          },
           "correctness": { "noNodejsModules": "off" },
-          // Scripts drive one browser page at a time, so their awaits must run in order.
-          "performance": { "noAwaitInLoops": "off" }
+          "performance": {
+            // Scripts drive one browser page at a time, so their awaits must run in order.
+            "noAwaitInLoops": "off",
+            // Scripts run once per call, so a regex built in a loop costs nothing that matters.
+            "useTopLevelRegex": "off"
+          }
         }
       }
     },
@@ -57,19 +68,73 @@
       // different properties on different elements; in this stylesheet that is
       // every finding. Specificity bugs show up in the screenshots and axe runs.
       "includes": ["**/*.css"],
-      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+      "linter": {
+        "rules": {
+          "style": { "noDescendingSpecificity": "off" },
+          // Each of these is an enhancement that a browser without it skips: the page
+          // still works with default colours, scrollbars, wrapping and SVG text. Such a browser
+          // matches neither `scripting: enabled` nor `scripting: none`, and both fall back safely.
+          "suspicious": {
+            "useBaseline": {
+              "level": "on",
+              "options": {
+                "allowProperties": [
+                  "accent-color",
+                  "content-visibility",
+                  "mask-image",
+                  "paint-order",
+                  "scrollbar-color",
+                  "scrollbar-width",
+                  "text-wrap",
+                  "transform-box"
+                ],
+                "allowSelectors": ["selection", "details-content"],
+                "allowMediaConditions": ["scripting"]
+              }
+            }
+          }
+        }
+      }
     },
     {
       // Tests read YAML fixtures off disk and import without extensions.
-      "includes": ["**/*.test.ts"],
+      "includes": ["**/*.test.ts", "**/*.test.tsx"],
       "linter": {
         "rules": {
           "security": { "noSecrets": "off" },
+          // Naming a group in an override turns on its rules outside the preset, such as
+          // noJsxPropsBind, useExpect and noConditionalExpect, so those go back off here.
+          "performance": {
+            // A regex in a test runs a handful of times.
+            "useTopLevelRegex": "off",
+            "noJsxPropsBind": "off"
+          },
+          "suspicious": {
+            // Fakes for fetch and other async APIs return a promise without awaiting.
+            "useAwait": "off",
+            "useExpect": "off",
+            "noConditionalExpect": "off"
+          },
+          "correctness": { "noNodejsModules": "off", "useImportExtensions": "off" }
+        }
+      }
+    },
+    {
+      // These run in Node at build time, never in the browser. Naming the correctness group
+      // here turns on noUnresolvedImports and useImportExtensions, which the preset leaves off.
+      "includes": [
+        "astro.config.mjs",
+        "src/plugins/**",
+        "src/lib/lastmod.ts",
+        "src/lib/skos.ts",
+        "src/data/vocabulary.ts"
+      ],
+      "linter": {
+        "rules": {
           "correctness": {
             "noNodejsModules": "off",
-            "useImportExtensions": "off",
-            // A Qwik rule that flags ordinary closures; this project has no Qwik.
-            "useQwikValidLexicalScope": "off"
+            "noUnresolvedImports": "off",
+            "useImportExtensions": "off"
           }
         }
       }
@@ -89,9 +154,7 @@
             "noUnusedVariables": "off",
             "noUnusedImports": "off",
             "noUnresolvedImports": "off",
-            "useImportExtensions": "off",
-            // A Qwik rule: Biome applies it to Astro frontmatter, which is not Qwik.
-            "useQwikValidLexicalScope": "off"
+            "useImportExtensions": "off"
           }
         }
       }

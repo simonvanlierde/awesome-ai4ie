@@ -15,7 +15,7 @@ import { footprintNumbers } from "./src/plugins/footprint.mjs";
 import { rehypeFocusableTables } from "./src/plugins/rehype-focusable-tables.mjs";
 import { rehypeTaskListLabels } from "./src/plugins/rehype-task-list-labels.mjs";
 import { remarkBaseLinks } from "./src/plugins/remark-base-links.mjs";
-import { basePath, repoUrl, site } from "./src/site.ts";
+import { basePath, discordUrl, repoUrl, site } from "./src/site.ts";
 
 const base = basePath || "/";
 // The hash in the URL makes Facebook, Slack, Discord and iMessage, which cache a preview by image URL, refetch a redrawn card.
@@ -104,9 +104,9 @@ export default defineConfig({
     },
   ],
 
-  // GitHub Pages cannot send headers, so the policy is a <meta> tag that Astro writes
-  // with a hash for each inline script and style. A meta tag cannot carry
-  // frame-ancestors, so on Workers public/_headers sends it; on Pages the site can be framed. The extra sources are the zero-shot demo
+  // The policy is a <meta> tag that Astro writes with a hash for each inline script and
+  // style, until the Worker sends it as a response header (on the roadmap). A meta tag cannot
+  // carry frame-ancestors, so public/_headers sends that one. The extra sources are the zero-shot demo
   // (transformers.js from jsDelivr, its model files from Hugging Face, an ONNX worker
   // from a blob: URL) and the Hugging Face Space embeds.
   security: {
@@ -215,9 +215,7 @@ export default defineConfig({
         {
           icon: "discord",
           label: "Discord",
-          // TODO: this invite can expire. A Discord admin should replace it with a
-          // permanent, revocable invite or a vanity link.
-          href: "https://discord.gg/zhHAZakXHX",
+          href: discordUrl,
         },
       ],
       editLink: {

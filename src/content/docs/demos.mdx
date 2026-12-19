@@ -61,7 +61,9 @@ What each method can measure in discarded products, and how well it has been tes
 - **Hosted app.** To add a Hugging Face Space, use
   [`SpaceEmbed`](repo:blob/main/src/components/SpaceEmbed.astro). It loads when the
   reader asks. For another host, embed the app with an `<iframe>` and include a link
-  in case it can't load.
+  in case it can't load. The site's Content Security Policy blocks hosts it doesn't list, so
+  add the host to the directives in [`astro.config.mjs`](repo:blob/main/astro.config.mjs) and
+  name it on the [privacy page](/privacy/).
 - **In-browser app.** Use [`ZeroShotDemo.tsx`](repo:blob/main/src/components/ZeroShotDemo.tsx)
   as an example. Add `<YourDemo client:visible />` to the `.mdx` page.
 

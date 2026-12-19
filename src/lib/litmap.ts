@@ -174,11 +174,11 @@ export function liftRanking(members: Tagged[], all: Tagged[]): { label: string; 
         for (const t of new Set(e[dim])) n.set(`${dim}:${t}`, (n.get(`${dim}:${t}`) ?? 0) + 1);
     return n;
   };
-  const inside = count(members);
+  const inCluster = count(members);
   const overall = count(all);
   const floor = Math.min(members.length, 2);
   const strong = Math.max(floor, Math.ceil(members.length / 3));
-  return [...inside]
+  return [...inCluster]
     .filter(([, c]) => c >= floor)
     .map(([key, c]) => {
       const [dim, tag] = key.split(":") as ["ie" | "topic" | "ml", string];

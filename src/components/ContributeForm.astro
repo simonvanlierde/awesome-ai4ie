@@ -1,10 +1,9 @@
 ---
 import { siteUrl } from "../lib/urls";
-import { repoUrl } from "../site";
+import { discordUrl, repoUrl } from "../site";
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const issuesUrl = `${repoUrl}/issues/new/choose`;
-const discordUrl = "https://discord.gg/zhHAZakXHX";
 ---
 
 <contribute-form class="contribute-form not-content" data-turnstile-site-key={siteKey}>

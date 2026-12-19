@@ -12,7 +12,6 @@
 
 import { readFile } from "node:fs/promises";
 import process from "node:process";
-// biome-ignore lint/correctness/noUnresolvedImports: playwright re-exports chromium from playwright-core, which Biome does not follow
 import { chromium } from "playwright";
 import { basePath, site } from "../src/site.ts";
 

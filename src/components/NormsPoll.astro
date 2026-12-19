@@ -1,10 +1,9 @@
 ---
 import { POLL_OPTIONS } from "../lib/poll";
-import { repoUrl } from "../site";
+import { discordUrl, repoUrl } from "../site";
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const issuesUrl = `${repoUrl}/issues/new/choose`;
-const discordUrl = "https://discord.gg/zhHAZakXHX";
 ---
 
 <norms-poll class="norms-poll not-content" data-turnstile-site-key={siteKey}>
