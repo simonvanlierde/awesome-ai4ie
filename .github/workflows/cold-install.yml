@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  readme:
+  setup:
     name: DEVELOPMENT.md commands, fresh container
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -51,8 +51,14 @@
       allowedVersions: "!/^7\\.0\\./",
     },
     // Template releases, from .copier-answers.yml. Their tags carry no release date, so
-    // the week's wait above would hold them back for good. They stay for a person to merge.
-    { matchManagers: ["copier"], minimumReleaseAge: null, automerge: false },
+    // the week's wait above would hold them back for good. They stay for a person to merge,
+    // in their own PR: inside group:allNonMajor they would block the group's automerge.
+    {
+      matchManagers: ["copier"],
+      minimumReleaseAge: null,
+      automerge: false,
+      groupName: "project template",
+    },
     // The answers file's `_src_path` is the Copier shorthand `gh:...`, which Renovate hands to
     // `git ls-remote` as it is: "Failed to look up git-tags package gh:... no-result". The
     // override only changes the lookup. `copier update` still reads `_src_path` itself.

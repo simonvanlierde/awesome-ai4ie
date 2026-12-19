@@ -10,7 +10,7 @@ This site is my proposal to the AI4IE working group, which hasn't adopted it yet
 [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/simonvanlierde/awesome-ai4ie?label=OpenSSF%20Scorecard)](https://scorecard.dev/viewer/?uri=github.com/simonvanlierde/awesome-ai4ie)
 [![License: MIT for code, CC BY 4.0 for content](https://img.shields.io/badge/license-MIT%20code%20%C2%B7%20CC%20BY%204.0%20content-blue)](#license)
 
-Development: see [DEVELOPMENT.md](DEVELOPMENT.md).
+To ask a question, join the [AI4IE Discord](https://discord.gg/zhHAZakXHX). Found a bug or a broken link? [Open an issue](../../issues/new/choose). To report a vulnerability privately, see [SECURITY.md](.github/SECURITY.md). Development: see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## How it works
 

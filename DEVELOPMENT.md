@@ -21,7 +21,7 @@ pnpm test
 pnpm run build
 ```
 
-Preview it with `pnpm run dev`, at <http://localhost:4321/>. The pages are in [`src/content/docs/`](src/content/docs/) and their data is in [`src/data/`](src/data/). To ask a question, join the [AI4IE Discord](https://discord.gg/zhHAZakXHX). Found a bug or a broken link? [Open an issue](../../issues/new/choose). To report a vulnerability privately, see [SECURITY.md](.github/SECURITY.md).
+Preview it with `pnpm run dev`, at <http://localhost:4321/>. The pages are in [`src/content/docs/`](src/content/docs/) and their data is in [`src/data/`](src/data/). For questions and bug reports, see the [README](README.md).
 
 [`cold-install.yml`](.github/workflows/cold-install.yml) runs the `bash` blocks under "Set up" and "Check" in a fresh container, so keep long-running commands (the dev server, the browser tests) out of them.
 
@@ -150,7 +150,7 @@ Check the rest after a move.
 | Code scanning (CodeQL) | Settings → Code security | Check it's still on. |
 | Renovate | The Renovate GitHub app, installed per account | Install the app on the new owner and give it this repo. Keep Dependabot alerts on: Renovate reads them. |
 | Coverage (Codecov) | codecov.io, uploads without a token | Add the repo under the new owner, then fix the badge in README.md. |
-| Discord invite | `astro.config.mjs`, the home page, README.md, CONTRIBUTING.md, [`config.yml`](.github/ISSUE_TEMPLATE/config.yml) | The invite can expire. A Discord admin can make a permanent one. |
+| Discord invite | `astro.config.mjs`, the home, contribute and open-questions pages, README.md, CONTRIBUTING.md, [`config.yml`](.github/ISSUE_TEMPLATE/config.yml) (search for `discord.gg`) | The invite can expire. A Discord admin can make a permanent one. |
 
 For a move, set `owner` in [`src/site.ts`](src/site.ts), and fix the badges in README.md and
 the repo's "Website" field.
