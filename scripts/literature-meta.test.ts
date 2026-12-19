@@ -5,6 +5,7 @@ import { delimiter, join } from "node:path";
 import process from "node:process";
 import { promisify } from "node:util";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { parse } from "yaml";
 import { literatureQueries, metadataFromSnapshot, projectSnapshot } from "./literature-meta.mjs";
 
 const SHA256 = /^[a-f0-9]{64}$/;
@@ -45,6 +46,20 @@ describe("OpenAlex literature snapshots", () => {
       missing: { openalex: "W998", topic: null, abstract: null },
     };
     expect(projectSnapshot(queries, new Map(), previous).carried).toEqual({});
+  });
+
+  it("keeps the DOI each committed row was fetched for, so a refresh can carry it", async () => {
+    const read = (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+    const dois = new Map(
+      literatureQueries(parse(await read("src/data/literature.yaml"))).map(
+        (q: { id: string; doi: string }) => [q.id, q.doi],
+      ),
+    );
+    const meta: Record<string, { doi?: string }> = JSON.parse(
+      await read("src/data/literature-meta.json"),
+    );
+    const drift = Object.entries(meta).filter(([id, row]) => row.doi !== dois.get(id));
+    expect(drift.map(([id]) => id)).toEqual([]);
   });
 
   it("rejects a replay after the literature identifiers change", () => {

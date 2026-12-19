@@ -22,6 +22,7 @@ const LIT_PATH = new URL("../src/data/literature.yaml", import.meta.url);
 const CAND_PATH = new URL("../src/data/candidates.yaml", import.meta.url);
 const MODEL = "Xenova/bge-small-en-v1.5";
 const K = 3;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 // Share of listed papers allowed to score below the cut-off: 79 of 83 listed and
 // 30 of 53 rejected papers fall on the right side of it (leave-one-out, 2026-11).
 // A higher cut catches few more rejects for each listed paper it loses.
@@ -229,6 +230,10 @@ async function main() {
     limit: { type: "string", default: "25" },
   });
   const since = args.since;
+  if (!ISO_DATE.test(since) || Number.isNaN(Date.parse(since))) {
+    console.error(`--since must be a date as YYYY-MM-DD, got "${since}".`);
+    process.exit(2);
+  }
   const limit = Number(args.limit);
   // shortcut: one page of results; page with cursor=* if a backfill ever needs more.
   if (!(limit > 0 && limit <= 100)) throw new Error("--limit must be 1 to 100");

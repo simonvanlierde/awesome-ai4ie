@@ -18,6 +18,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import process from "node:process";
 import { parse } from "yaml";
 import { cliArgs } from "./lib/cli.mjs";
 
@@ -120,7 +121,11 @@ async function dataClaims() {
 
 async function main() {
   const args = cliArgs(import.meta.url, { notes: { type: "string" } });
-  const notes = args.notes ? await readNotes(args.notes) : undefined;
+  if (args.notes === "") {
+    console.error("--notes needs a directory of literature notes.");
+    process.exit(2);
+  }
+  const notes = args.notes !== undefined ? await readNotes(args.notes) : undefined;
   const dois = new Map(
     parse(await readFile("src/data/literature.yaml", "utf8")).map((e) => [
       e.id,
