@@ -144,6 +144,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The applications map no longer reports a Content Security Policy violation (`script-src
+  eval`) when its explorer loads: Zod now runs without its `new Function` fast path.
 - The urban China household study measures carbon footprints, not general environmental
   footprints, and the food-sector model's 91.67% accuracy comes from a check on ten sectors.
 - Six more cited figures, checked against the papers:
