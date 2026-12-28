@@ -34,7 +34,7 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.104
+  score: 0.105
   near:
     - preussLargeLanguageModels2024
     - abubakarNaturallanguageInterfaceParameterlevel2026
@@ -48,17 +48,15 @@
   hints:
     ie:
       - lca
-    topic:
-      - chemicals
     ml:
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.093
+  score: 0.091
   near:
     - aboagyeLeveragingMachineLearning2025
     - ghoroghiAdvancesApplicationMachine2022
-    - zhaoMachineLearningModels2025
+    - gkousisMachineLearningLarge2026
 - doi: 10.1016/j.cesys.2024.100221
   title: Frameworks for the application of machine learning in life cycle
     assessment for process modeling
@@ -90,29 +88,11 @@
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.077
+  score: 0.078
   near:
     - ghoroghiAdvancesApplicationMachine2022
     - gkousisMachineLearningLarge2026
     - aboagyeLeveragingMachineLearning2025
-- doi: 10.1016/j.eiar.2026.108816
-  title: "Artificial intelligence in life cycle assessment: methods, applications
-    and challenges"
-  year: 2026
-  venue: Environmental Impact Assessment Review
-  oa: https://doi.org/10.1016/j.eiar.2026.108816
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-  found: 2026-11-19
-  status: new
-  score: 0.076
-  near:
-    - kumarArtificialIntelligenceMeets2026
-    - preussAutomatingLifeCycle2026
-    - donaldsonExpertGroundedBenchmark2025
 - doi: 10.48550/arxiv.2602.22500
   title: Mapping the Landscape of Artificial Intelligence in Life Cycle Assessment
     Using Large Language Models
@@ -126,10 +106,28 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.075
+  score: 0.078
   near:
     - preussAutomatingLifeCycle2026
+    - donaldsonExpertGroundedBenchmark2025
     - gkousisMachineLearningLarge2026
+- doi: 10.1016/j.eiar.2026.108816
+  title: "Artificial intelligence in life cycle assessment: methods, applications
+    and challenges"
+  year: 2026
+  venue: Environmental Impact Assessment Review
+  oa: https://doi.org/10.1016/j.eiar.2026.108816
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+  found: 2026-11-19
+  status: new
+  score: 0.074
+  near:
+    - kumarArtificialIntelligenceMeets2026
+    - preussAutomatingLifeCycle2026
     - donaldsonExpertGroundedBenchmark2025
 - doi: 10.55041/isjem02353
   title: Opportunity for scaling Product Carbon Footprinting using Large Language
@@ -144,7 +142,7 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.074
+  score: 0.072
   near:
     - dengAutoPCFEfficientProduct2023
     - ulissiEvaluationCriteriaAIassisted2026
@@ -179,28 +177,11 @@
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.064
+  score: 0.066
   near:
     - ghoroghiAdvancesApplicationMachine2022
     - gkousisMachineLearningLarge2026
-    - zhaoDatacentricInvestigationChallenges2025
-- doi: 10.3390/su17031321
-  title: "PCF-RWKV: Large Language Model for Product Carbon Footprint Estimation"
-  year: 2025
-  venue: Sustainability
-  oa: https://www.mdpi.com/2071-1050/17/3/1321/pdf?version=1738841238
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-  found: 2026-11-19
-  status: new
-  score: 0.062
-  near:
-    - dengAutoPCFEfficientProduct2023
-    - ulissiEvaluationCriteriaAIassisted2026
-    - balajiCaMLCarbonFootprinting2023
+    - romeikoReviewMachineLearning2024
 - doi: 10.1007/s40831-025-01305-x
   title: "Integrating Artificial Intelligence into Life Cycle Assessment: A
     Framework for Balancing Automation and Human Expertise"
@@ -215,11 +196,28 @@
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.061
+  score: 0.065
   near:
     - gkousisMachineLearningLarge2026
     - preussAutomatingLifeCycle2026
     - ghoroghiAdvancesApplicationMachine2022
+- doi: 10.3390/su17031321
+  title: "PCF-RWKV: Large Language Model for Product Carbon Footprint Estimation"
+  year: 2025
+  venue: Sustainability
+  oa: https://www.mdpi.com/2071-1050/17/3/1321/pdf?version=1738841238
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+  found: 2026-11-19
+  status: new
+  score: 0.06
+  near:
+    - dengAutoPCFEfficientProduct2023
+    - ulissiEvaluationCriteriaAIassisted2026
+    - balajiCaMLCarbonFootprinting2023
 - doi: 10.1007/s44498-026-00205-x
   title: "When to automate and when to deliberate: a complexity-based framework
     for AI in life cycle assessment"
@@ -228,37 +226,16 @@
   oa: null
   found: 2026-12-07
   status: new
-  score: 0.056
+  score: 0.058
   near:
     - preussAutomatingLifeCycle2026
-    - akramiAddressingUncertaintyMachine2025
+    - preussLargeLanguageModels2024
     - romeikoReviewMachineLearning2024
   hints:
     ie:
       - lca
     ml:
-      - tabular-ml
-- doi: 10.1016/j.wasman.2026.116059
-  title: How predictable is demolition waste at the permitting stage? Neural
-    networks, linear benchmarks and planned versus reported quantities in
-    Curitiba, Brazil
-  year: 2026
-  venue: Waste Management
-  oa: https://www.sciencedirect.com/science/article/pii/S0956053X26007294/pdf
-  found: 2026-12-21
-  status: new
-  score: 0.056
-  near:
-    - gaoSpatiotemporalMachineLearning2026
-    - sonmezArtificialIntelligenceConstruction2026
-    - chenDetectingInterpretingPotential2026
-  hints:
-    ie:
-      - circular
-    topic:
-      - buildings
-    ml:
-      - tabular-ml
+      - llm
 - doi: 10.1021/acs.est.6c09027
   title: Origins, Current Practice, and Future Directions of Life Cycle Assessment
   year: 2026
@@ -266,11 +243,11 @@
   oa: null
   found: 2026-11-19
   status: new
-  score: 0.055
+  score: 0.058
   near:
     - kallitsisAutomatingLifeCycle2026
-    - kumarLargeLanguageModelbased2025
     - aboagyeLeveragingMachineLearning2025
+    - kumarLargeLanguageModelbased2025
   hints:
     ie:
       - lca
@@ -285,16 +262,34 @@
   oa: null
   found: 2026-12-07
   status: new
-  score: 0.054
+  score: 0.056
   near:
+    - yuPredictingEnvironmentalImpacts2024
     - akramiAddressingUncertaintyMachine2025
     - abubakarNaturallanguageInterfaceParameterlevel2026
-    - yuPredictingEnvironmentalImpacts2024
   hints:
     ie:
       - lca
     ml:
       - tabular-ml
+- doi: 10.5281/zenodo.25518681
+  title: "From scientific papers to environmental scores: Automating screening
+    life cycle assessment for bio-based products"
+  year: 2026
+  venue: Zenodo (CERN European Organization for Nuclear Research)
+  oa: https://zenodo.org/records/25518682/files/ARGONAUT-technical-note-JASON.pdf
+  found: 2026-12-28
+  status: new
+  score: 0.056
+  near:
+    - kumarLargeLanguageModelbased2025
+    - aboagyeLeveragingMachineLearning2025
+    - kallitsisAutomatingLifeCycle2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
 - doi: 10.1016/j.jclepro.2025.145613
   title: "Automated machine learning-assisted enhanced product carbon footprint
     tracking and analysis in refinery industry: A graph-based life cycle
@@ -309,104 +304,30 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.052
+  score: 0.054
   near:
     - ulissiEvaluationCriteriaAIassisted2026
     - dengAutoPCFEfficientProduct2023
     - romeikoReviewMachineLearning2024
-- doi: 10.3808/jei.202600562
-  title: Carbon Footprint Accounting Driven by Large Language Models and
-    Retrieval-Augmented Generation
+- doi: 10.1016/j.wasman.2026.116059
+  title: How predictable is demolition waste at the permitting stage? Neural
+    networks, linear benchmarks and planned versus reported quantities in
+    Curitiba, Brazil
   year: 2026
-  venue: Journal of Environmental Informatics
-  oa: https://arxiv.org/pdf/2408.09713
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-  found: 2026-11-19
+  venue: Waste Management
+  oa: https://www.sciencedirect.com/science/article/pii/S0956053X26007294/pdf
+  found: 2026-12-21
   status: new
-  score: 0.046
+  score: 0.052
   near:
-    - ulissiEvaluationCriteriaAIassisted2026
-    - gkousisMachineLearningLarge2026
-    - dengAutoPCFEfficientProduct2023
-- doi: 10.1108/sasbe-01-2026-0048
-  title: Construction and demolition waste prediction using interpretable machine
-    learning and Monte Carlo-driven uncertainty analysis
-  year: 2026
-  venue: Smart and Sustainable Built Environment
-  oa: null
-  found: 2026-12-14
-  status: new
-  score: 0.046
-  near:
-    - sonmezArtificialIntelligenceConstruction2026
-    - chenDetectingInterpretingPotential2026
     - gaoSpatiotemporalMachineLearning2026
+    - chenDetectingInterpretingPotential2026
+    - sonmezArtificialIntelligenceConstruction2026
   hints:
     ie:
       - circular
     topic:
       - buildings
-    ml:
-      - tabular-ml
-- doi: 10.1007/s44498-026-00222-w
-  title: Automating the goal and scope phase of agricultural life cycle assessment
-    using encoder-classifier benchmarking
-  year: 2026
-  venue: Journal of Industrial Ecology
-  oa: https://link.springer.com/content/pdf/10.1007/s44498-026-00222-w.pdf
-  found: 2026-12-07
-  status: new
-  score: 0.041
-  near:
-    - donaldsonExpertGroundedBenchmark2025
-    - kallitsisAutomatingLifeCycle2026
-    - gkousisMachineLearningLarge2026
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-- doi: 10.1080/00038628.2024.2350491
-  title: Artificial intelligence in building life cycle assessment
-  year: 2024
-  venue: Architectural Science Review
-  oa: https://upcommons.upc.edu/bitstreams/478bc4ca-3fa2-49c2-b7fe-d4e857bf2493/download
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: 0.039
-  near:
-    - preussAutomatingLifeCycle2026
-    - ghoroghiAdvancesApplicationMachine2022
-    - gkousisMachineLearningLarge2026
-- doi: 10.1016/j.spc.2026.11.001
-  title: "Calibrated screening-level life cycle assessment of food products from
-    ingredient data: Distribution-free uncertainty quantification across sixteen
-    environmental impact categories"
-  year: 2026
-  venue: Sustainable Production and Consumption
-  oa: null
-  found: 2026-11-19
-  status: new
-  score: 0.039
-  near:
-    - kumarLargeLanguageModelbased2025
-    - daiGaussianProcessRegression2022
-    - yuPredictingEnvironmentalImpacts2024
-  hints:
-    ie:
-      - lca
-    topic:
-      - food
     ml:
       - tabular-ml
 - doi: 10.1016/j.autcon.2024.105412
@@ -422,11 +343,85 @@
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.036
+  score: 0.048
   near:
     - romeikoReviewMachineLearning2024
     - akramiAddressingUncertaintyMachine2025
     - ghoroghiAdvancesApplicationMachine2022
+- doi: 10.3390/su0004750626
+  title: "AI-Assisted Life Cycle Assessment for Sustainable Decision-Making: A
+    Bibliometric and Evidence-Based SWOT Review"
+  year: 2026
+  venue: Sustainability
+  oa: https://www.mdpi.com/2071-1050/19/1/106/pdf
+  found: 2026-12-28
+  status: new
+  score: 0.048
+  near:
+    - preussAutomatingLifeCycle2026
+    - kumarArtificialIntelligenceMeets2026
+    - donaldsonExpertGroundedBenchmark2025
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+- doi: 10.1016/j.jclepro.2026.150248
+  title: Advancing environmental assessment through knowledge-graph–driven
+    semantic search of life cycle inventory databases
+  year: 2026
+  venue: Journal of Cleaner Production
+  oa: https://www.sciencedirect.com/science/article/pii/S0959652626027903/pdf
+  found: 2026-12-28
+  status: new
+  score: 0.045
+  near:
+    - kumarLargeLanguageModelbased2025
+    - kallitsisAutomatingLifeCycle2026
+    - gkousisMachineLearningLarge2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+- doi: 10.3808/jei.202600562
+  title: Carbon Footprint Accounting Driven by Large Language Models and
+    Retrieval-Augmented Generation
+  year: 2026
+  venue: Journal of Environmental Informatics
+  oa: https://arxiv.org/pdf/2408.09713
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+  found: 2026-11-19
+  status: new
+  score: 0.044
+  near:
+    - gkousisMachineLearningLarge2026
+    - ulissiEvaluationCriteriaAIassisted2026
+    - dengAutoPCFEfficientProduct2023
+- doi: 10.1108/sasbe-01-2026-0048
+  title: Construction and demolition waste prediction using interpretable machine
+    learning and Monte Carlo-driven uncertainty analysis
+  year: 2026
+  venue: Smart and Sustainable Built Environment
+  oa: null
+  found: 2026-12-14
+  status: new
+  score: 0.044
+  near:
+    - chenDetectingInterpretingPotential2026
+    - sonmezArtificialIntelligenceConstruction2026
+    - gaoSpatiotemporalMachineLearning2026
+  hints:
+    ie:
+      - circular
+    topic:
+      - buildings
+    ml:
+      - tabular-ml
 - doi: 10.5281/zenodo.25151038
   title: Random Forest and graph neural networks for missing terrestrial
     ecotoxicity characterization factors in digestate life cycle assessment
@@ -435,7 +430,7 @@
   oa: https://doi.org/10.5281/zenodo.25151038
   found: 2026-12-21
   status: new
-  score: 0.036
+  score: 0.043
   near:
     - yuPredictingEnvironmentalImpacts2024
     - liUsingMachineLearning2026
@@ -447,6 +442,63 @@
       - chemicals
     ml:
       - tabular-ml
+- doi: 10.1016/j.spc.2026.11.001
+  title: "Calibrated screening-level life cycle assessment of food products from
+    ingredient data: Distribution-free uncertainty quantification across sixteen
+    environmental impact categories"
+  year: 2026
+  venue: Sustainable Production and Consumption
+  oa: null
+  found: 2026-11-19
+  status: new
+  score: 0.041
+  near:
+    - kumarLargeLanguageModelbased2025
+    - daiGaussianProcessRegression2022
+    - yuPredictingEnvironmentalImpacts2024
+  hints:
+    ie:
+      - lca
+    topic:
+      - food
+    ml:
+      - tabular-ml
+- doi: 10.1080/00038628.2024.2350491
+  title: Artificial intelligence in building life cycle assessment
+  year: 2024
+  venue: Architectural Science Review
+  oa: https://upcommons.upc.edu/bitstreams/478bc4ca-3fa2-49c2-b7fe-d4e857bf2493/download
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: 0.04
+  near:
+    - preussAutomatingLifeCycle2026
+    - ghoroghiAdvancesApplicationMachine2022
+    - gkousisMachineLearningLarge2026
+- doi: 10.1007/s44498-026-00222-w
+  title: Automating the goal and scope phase of agricultural life cycle assessment
+    using encoder-classifier benchmarking
+  year: 2026
+  venue: Journal of Industrial Ecology
+  oa: https://link.springer.com/content/pdf/10.1007/s44498-026-00222-w.pdf
+  found: 2026-12-07
+  status: new
+  score: 0.039
+  near:
+    - kallitsisAutomatingLifeCycle2026
+    - donaldsonExpertGroundedBenchmark2025
+    - gkousisMachineLearningLarge2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
 - doi: 10.1002/csr.71157
   title: Artificial Intelligence‐Enabled Life Cycle Sustainability Assessment as a
     Tool for Sustainability Coordination
@@ -455,16 +507,55 @@
   oa: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csr.71157
   found: 2026-11-19
   status: new
-  score: 0.034
+  score: 0.035
   near:
     - preussAutomatingLifeCycle2026
     - kumarArtificialIntelligenceMeets2026
-    - zhangSustainabilityAssessmentUsing2026
+    - donaldsonExpertGroundedBenchmark2025
   hints:
     ie:
       - lca
     ml:
       - llm
+- doi: 10.5281/zenodo.24115644
+  title: "Recomputable Carbon Evidence: A Protocol for Grading, Abstention, and
+    Red Teaming"
+  year: 2026
+  venue: Zenodo (CERN European Organization for Nuclear Research)
+  oa: https://doi.org/10.5281/zenodo.24115644
+  found: 2026-11-19
+  status: new
+  score: 0.035
+  near:
+    - ulissiEvaluationCriteriaAIassisted2026
+    - zhangSustainabilityAssessmentUsing2026
+    - bhattaraiLargeLanguageModel2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+- doi: 10.65150/ep-gjetr/v2e12/2026-04
+  title: "BIM-Enabled Approaches to Measuring and Reducing Embodied Carbon Across
+    the Building Lifecycle: Current Practices, Challenges, And Future
+    Opportunities"
+  year: 2026
+  venue: Zenodo (CERN European Organization for Nuclear Research)
+  oa: https://zenodo.org/records/25555966/files/04GJETR.pdf
+  found: 2026-12-28
+  status: new
+  score: 0.032
+  near:
+    - bhattaraiLargeLanguageModel2026
+    - ramshankarDataDrivenEmbodied2026
+    - longBuildingStockTurnoverReshapes2026
+  hints:
+    ie:
+      - lca
+    topic:
+      - buildings
+    ml:
+      - tabular-ml
 - doi: 10.1021/acssuschemeng.3c07038
   title: Enhanced Deep-Learning Model for Carbon Footprints of Chemicals
   year: 2024
@@ -479,88 +570,11 @@
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.033
+  score: 0.029
   near:
     - zhaoMachineLearningModels2025
     - dengAutoPCFEfficientProduct2023
     - aboagyeLeveragingMachineLearning2025
-- doi: 10.5281/zenodo.24115644
-  title: "Recomputable Carbon Evidence: A Protocol for Grading, Abstention, and
-    Red Teaming"
-  year: 2026
-  venue: Zenodo (CERN European Organization for Nuclear Research)
-  oa: https://doi.org/10.5281/zenodo.24115644
-  found: 2026-11-19
-  status: new
-  score: 0.032
-  near:
-    - ulissiEvaluationCriteriaAIassisted2026
-    - zhangSustainabilityAssessmentUsing2026
-    - bhattaraiLargeLanguageModel2026
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-- doi: 10.1016/j.jclepro.2026.149235
-  title: A cradle-to-grave life cycle assessment of United States’ grain and pulse
-    carbon footprint using Bayesian machine learning and global uncertainty
-    analysis
-  year: 2026
-  venue: Journal of Cleaner Production
-  oa: null
-  hints:
-    ie:
-      - lca
-    ml:
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: 0.028
-  near:
-    - yuPredictingEnvironmentalImpacts2024
-    - akramiAddressingUncertaintyMachine2025
-    - gkousisMachineLearningLarge2026
-- doi: 10.1016/j.jclepro.2026.150046
-  title: "Machine learning-enabled surrogate life cycle assessment for integrated
-    anaerobic digestion-hydrothermal liquefaction biorefineries: A framework for
-    rapid environmental decision support under data scarcity"
-  year: 2026
-  venue: Journal of Cleaner Production
-  oa: null
-  found: 2026-11-30
-  status: new
-  why: The DOI and title are verified. Check the full text or author abstract for
-    the surrogate model and its validation before listing.
-  score: 0.027
-  near:
-    - akramiAddressingUncertaintyMachine2025
-    - romeikoReviewMachineLearning2024
-    - gkousisMachineLearningLarge2026
-  hints:
-    ie:
-      - lca
-    ml:
-      - tabular-ml
-- doi: 10.1177/0734242x261497041
-  title: "Circular economy-enabled smart waste management systems: A systematic
-    review of digital technologies, environmental monitoring and future research
-    directions"
-  year: 2026
-  venue: Waste Management & Research The Journal for a Sustainable Circular Economy
-  oa: null
-  found: 2026-11-19
-  status: new
-  score: 0.027
-  near:
-    - zhaoDataScienceApplications2024
-    - zhaoConstructionWastetoresourceKnowledge2025
-    - fangStudyRecyclingMaterials2025
-  hints:
-    ie:
-      - symbiosis
-    ml:
-      - nlp-extraction
 - doi: 10.1016/j.biombioe.2026.110313
   title: Integrating life cycle assessment, Emergy Accounting, and neural network
     prediction for comprehensive sustainability evaluation of a
@@ -570,7 +584,7 @@
   oa: null
   found: 2026-11-19
   status: new
-  score: 0.026
+  score: 0.029
   near:
     - yuPredictingEnvironmentalImpacts2024
     - romeikoReviewMachineLearning2024
@@ -593,11 +607,47 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.026
+  score: 0.029
   near:
     - zhangSustainabilityAssessmentUsing2026
     - preussAutomatingLifeCycle2026
     - kallitsisAutomatingLifeCycle2026
+- doi: 10.35429/jtip.2026.10.20.2.1.6
+  title: Automated Waste-Sorting Robot using AI and Computer Vision
+  year: 2026
+  venue: Revista de Tecnologías en procesos Industriales
+  oa: https://doi.org/10.35429/jtip.2026.10.20.2.1.6
+  found: 2026-12-21
+  status: new
+  score: 0.029
+  near:
+    - luComputerVisionSolid2022
+    - funkEvaluationVisionLanguage2026
+    - schluterAIenhancedIdentificationInspection2021
+  hints:
+    ie:
+      - circular
+    ml:
+      - cv
+- doi: 10.1016/j.jclepro.2026.149235
+  title: A cradle-to-grave life cycle assessment of United States’ grain and pulse
+    carbon footprint using Bayesian machine learning and global uncertainty
+    analysis
+  year: 2026
+  venue: Journal of Cleaner Production
+  oa: null
+  hints:
+    ie:
+      - lca
+    ml:
+      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: 0.028
+  near:
+    - yuPredictingEnvironmentalImpacts2024
+    - gkousisMachineLearningLarge2026
+    - akramiAddressingUncertaintyMachine2025
 - doi: 10.1371/journal.pone.0364374
   title: "Benchmarking large language models for sustainable dietary assessment:
     Carbon and water footprint estimation using a category-calibrated prompting
@@ -607,7 +657,7 @@
   oa: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0364374&type=printable
   found: 2026-12-14
   status: new
-  score: 0.025
+  score: 0.027
   near:
     - huangNovelMachineLearning2025
     - donaldsonExpertGroundedBenchmark2025
@@ -617,6 +667,46 @@
       - lca
     ml:
       - llm
+- doi: 10.1016/j.jclepro.2026.150046
+  title: "Machine learning-enabled surrogate life cycle assessment for integrated
+    anaerobic digestion-hydrothermal liquefaction biorefineries: A framework for
+    rapid environmental decision support under data scarcity"
+  year: 2026
+  venue: Journal of Cleaner Production
+  oa: null
+  found: 2026-11-30
+  status: new
+  why: The DOI and title are verified. Check the full text or author abstract for
+    the surrogate model and its validation before listing.
+  score: 0.024
+  near:
+    - akramiAddressingUncertaintyMachine2025
+    - romeikoReviewMachineLearning2024
+    - aboagyeLeveragingMachineLearning2025
+  hints:
+    ie:
+      - lca
+    ml:
+      - tabular-ml
+- doi: 10.1177/0734242x261497041
+  title: "Circular economy-enabled smart waste management systems: A systematic
+    review of digital technologies, environmental monitoring and future research
+    directions"
+  year: 2026
+  venue: Waste Management & Research The Journal for a Sustainable Circular Economy
+  oa: null
+  found: 2026-11-19
+  status: new
+  score: 0.024
+  near:
+    - zhaoDataScienceApplications2024
+    - zhaoConstructionWastetoresourceKnowledge2025
+    - fangStudyRecyclingMaterials2025
+  hints:
+    ie:
+      - symbiosis
+    ml:
+      - nlp-extraction
 - doi: 10.1016/j.trip.2026.102451
   title: Machine learning-assisted scenario-based life cycle assessment of
     alternative marine fuels
@@ -627,31 +717,14 @@
   status: new
   score: 0.024
   near:
-    - gkousisMachineLearningLarge2026
     - aboagyeLeveragingMachineLearning2025
+    - gkousisMachineLearningLarge2026
     - ghoroghiAdvancesApplicationMachine2022
   hints:
     ie:
       - lca
     ml:
       - tabular-ml
-- doi: 10.35429/jtip.2026.10.20.2.1.6
-  title: Automated Waste-Sorting Robot using AI and Computer Vision
-  year: 2026
-  venue: Revista de Tecnologías en procesos Industriales
-  oa: https://doi.org/10.35429/jtip.2026.10.20.2.1.6
-  found: 2026-12-21
-  status: new
-  score: 0.023
-  near:
-    - luComputerVisionSolid2022
-    - funkEvaluationVisionLanguage2026
-    - schluterAIenhancedIdentificationInspection2021
-  hints:
-    ie:
-      - circular
-    ml:
-      - cv
 - doi: 10.1016/j.energy.2025.135064
   title: "Integrating circular economy and life cycle assessment strategies in
     climate-resilient buildings: An artificial intelligence approach to enhance
@@ -666,7 +739,7 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.022
+  score: 0.024
   near:
     - taherdoostArtificialIntelligenceEnabled2026
     - bhattaraiLargeLanguageModel2026
@@ -679,7 +752,7 @@
   oa: https://doi.org/10.1039/d6va00347h
   found: 2026-12-21
   status: new
-  score: 0.022
+  score: 0.02
   near:
     - niuReconstructingTrafficEmissions2026
     - froemeltMachineLearningBased2020
@@ -689,6 +762,27 @@
       - lca
     ml:
       - tabular-ml
+- doi: 10.3390/app162412502
+  title: Interpretable Machine Learning Framework for Carbon Emission Prediction
+    in Tunnel Engineering
+  year: 2026
+  venue: Applied Sciences
+  oa: https://doi.org/10.3390/app162412502
+  found: 2026-12-21
+  status: new
+  score: 0.02
+  near:
+    - ramshankarDataDrivenEmbodied2026
+    - bhattaraiLargeLanguageModel2026
+    - masonBayesianMaterialFlow2025
+  hints:
+    ie:
+      - lca
+    topic:
+      - buildings
+    ml:
+      - tabular-ml
+      - uncertainty
 - doi: 10.1016/j.conbuildmat.2024.136280
   title: "Life cycle assessment of urban road networks: Quantifying carbon
     footprints and forecasting future material stocks"
@@ -703,53 +797,11 @@
       - nlp-extraction
   found: 2026-11-19
   status: new
-  score: 0.021
-  near:
-    - bhattaraiLargeLanguageModel2026
-    - ulissiEvaluationCriteriaAIassisted2026
-    - kumarLargeLanguageModelbased2025
-- doi: 10.3390/app162412502
-  title: Interpretable Machine Learning Framework for Carbon Emission Prediction
-    in Tunnel Engineering
-  year: 2026
-  venue: Applied Sciences
-  oa: https://doi.org/10.3390/app162412502
-  found: 2026-12-21
-  status: new
-  score: 0.021
-  near:
-    - ramshankarDataDrivenEmbodied2026
-    - bhattaraiLargeLanguageModel2026
-    - masonBayesianMaterialFlow2025
-  hints:
-    ie:
-      - lca
-    topic:
-      - buildings
-    ml:
-      - tabular-ml
-      - uncertainty
-- doi: 10.1016/j.agsy.2026.105120
-  title: "Toward cleaner rice-based cropping systems: entropy-weighted nexus
-    assessment and machine learning insights for carbon-efficient agricultural
-    intensification in eastern India"
-  year: 2026
-  venue: Agricultural Systems
-  oa: null
-  found: 2026-12-21
-  status: new
   score: 0.019
   near:
-    - yuPredictingEnvironmentalImpacts2024
-    - nikkhahMachineLearningbasedLife2024
-    - abdellaSustainabilityAssessmentModeling2020
-  hints:
-    ie:
-      - lca
-    topic:
-      - food
-    ml:
-      - tabular-ml
+    - ulissiEvaluationCriteriaAIassisted2026
+    - bhattaraiLargeLanguageModel2026
+    - kumarLargeLanguageModelbased2025
 - doi: 10.1016/j.wasman.2026.116033
   title: Knowledge graph-based stratification of coal fly ash valorization
     pathways for waste management and resource recovery
@@ -762,13 +814,48 @@
   near:
     - bogaSemanticKnowledgeGraph2026
     - zhaoConstructionWastetoresourceKnowledge2025
-    - fangStudyRecyclingMaterials2025
+    - sonmezArtificialIntelligenceConstruction2026
   hints:
     ie:
-      - symbiosis
+      - circular
     ml:
       - knowledge-graph
-      - nlp-extraction
+- doi: 10.1016/j.buildenv.2026.114904
+  title: Construction supply-chain carbon footprint with graph neural
+    network-based input-output framework
+  year: 2026
+  venue: Building and Environment
+  oa: null
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+  found: 2026-11-19
+  status: new
+  score: 0.018
+  near:
+    - ulissiEvaluationCriteriaAIassisted2026
+    - dengAutoPCFEfficientProduct2023
+    - balajiCaMLCarbonFootprinting2023
+- doi: 10.31235/osf.io/6qmhf
+  title: Challenges and Opportunities of Artificial Intelligence and Machine
+    Learning in Circular Economy
+  year: 2024
+  venue: SocArXiv (OSF Preprints)
+  oa: https://osf.io/6qmhf/download
+  hints:
+    ie:
+      - circular
+    ml:
+      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: 0.018
+  near:
+    - gongEvolutionResearchIntersection2025
+    - zhaoDataScienceApplications2024
+    - kimUnlockingPotentialRemanufacturing2024
 - doi: 10.65102/is2026792
   title: Graph neural network modeling digital economy industrial ecology and
     artificial intelligence collaborative development mechanism
@@ -786,7 +873,84 @@
   near:
     - gongEvolutionResearchIntersection2025
     - donatiFutureArtificialIntelligence2022
-    - rankinCallEnsureReproducibility2026
+    - zhaoNovelMachineLearningbased2025
+- doi: 10.47772/ijriss.2026.101000617
+  title: Enhancing End-of-Life Vehicle Component Management through an AI-Based
+    Software Engineering Decision Support System
+  year: 2026
+  venue: International Journal of Research and Innovation in Social Science
+  oa: null
+  found: 2026-11-19
+  status: new
+  score: 0.017
+  near:
+    - kimUnlockingPotentialRemanufacturing2024
+    - kallitsisAutomatingLifeCycle2026
+    - sonmezArtificialIntelligenceConstruction2026
+  hints:
+    ie:
+      - circular
+    ml:
+      - cv
+      - tabular-ml
+- doi: 10.1016/j.agsy.2026.105120
+  title: "Toward cleaner rice-based cropping systems: entropy-weighted nexus
+    assessment and machine learning insights for carbon-efficient agricultural
+    intensification in eastern India"
+  year: 2026
+  venue: Agricultural Systems
+  oa: null
+  found: 2026-12-21
+  status: new
+  score: 0.016
+  near:
+    - yuPredictingEnvironmentalImpacts2024
+    - nikkhahMachineLearningbasedLife2024
+    - abdellaSustainabilityAssessmentModeling2020
+  hints:
+    ie:
+      - lca
+    topic:
+      - food
+    ml:
+      - tabular-ml
+- doi: 10.1016/j.coche.2025.101200
+  title: "Artificial intelligence and machine learning for process and policy
+    design in the transition towards circular economy systems: advancements and
+    opportunities"
+  year: 2025
+  venue: Current Opinion in Chemical Engineering
+  oa: https://doi.org/10.1016/j.coche.2025.101200
+  hints:
+    ie:
+      - lca
+      - circular
+  found: 2026-11-19
+  status: new
+  score: 0.016
+  near:
+    - gongEvolutionResearchIntersection2025
+    - taherdoostArtificialIntelligenceEnabled2026
+    - liArtificialIntelligencedrivenSustainable2026
+- doi: 10.33152/jmphss-10.4.10
+  title: "Artificial Intelligence and Circular Economy: A Systematic Literature
+    Review"
+  year: 2026
+  venue: Journal of Management Practices Humanities and Social Sciences
+  oa: https://global-jws.com/ojs/index.php/global-jws/article/download/783/637
+  hints:
+    ie:
+      - circular
+    ml:
+      - cv
+      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: 0.014
+  near:
+    - kimUnlockingPotentialRemanufacturing2024
+    - gongEvolutionResearchIntersection2025
+    - sonmezArtificialIntelligenceConstruction2026
 - doi: 10.3390/en17122997
   title: "Artificial Intelligence and Digital Tools for Assisting Low-Carbon
     Architectural Design: Merging the Use of Machine Learning, Large Language
@@ -802,157 +966,11 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.015
+  score: 0.012
   near:
     - bhattaraiLargeLanguageModel2026
     - gkousisMachineLearningLarge2026
     - zhangSustainabilityAssessmentUsing2026
-- doi: 10.47772/ijriss.2026.101000617
-  title: Enhancing End-of-Life Vehicle Component Management through an AI-Based
-    Software Engineering Decision Support System
-  year: 2026
-  venue: International Journal of Research and Innovation in Social Science
-  oa: null
-  found: 2026-11-19
-  status: new
-  score: 0.015
-  near:
-    - kallitsisAutomatingLifeCycle2026
-    - kimUnlockingPotentialRemanufacturing2024
-    - sonmezArtificialIntelligenceConstruction2026
-  hints:
-    ie:
-      - circular
-    ml:
-      - cv
-      - tabular-ml
-- doi: 10.1016/j.buildenv.2026.114904
-  title: Construction supply-chain carbon footprint with graph neural
-    network-based input-output framework
-  year: 2026
-  venue: Building and Environment
-  oa: null
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-  found: 2026-11-19
-  status: new
-  score: 0.015
-  near:
-    - ulissiEvaluationCriteriaAIassisted2026
-    - dengAutoPCFEfficientProduct2023
-    - zhaoUsingDeepLearning2022
-- doi: 10.31235/osf.io/6qmhf
-  title: Challenges and Opportunities of Artificial Intelligence and Machine
-    Learning in Circular Economy
-  year: 2024
-  venue: SocArXiv (OSF Preprints)
-  oa: https://osf.io/6qmhf/download
-  hints:
-    ie:
-      - circular
-    ml:
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: 0.014
-  near:
-    - gongEvolutionResearchIntersection2025
-    - zhaoDataScienceApplications2024
-    - kimUnlockingPotentialRemanufacturing2024
-- doi: 10.1016/j.coche.2025.101200
-  title: "Artificial intelligence and machine learning for process and policy
-    design in the transition towards circular economy systems: advancements and
-    opportunities"
-  year: 2025
-  venue: Current Opinion in Chemical Engineering
-  oa: https://doi.org/10.1016/j.coche.2025.101200
-  hints:
-    ie:
-      - lca
-      - circular
-  found: 2026-11-19
-  status: new
-  score: 0.014
-  near:
-    - gongEvolutionResearchIntersection2025
-    - taherdoostArtificialIntelligenceEnabled2026
-    - liArtificialIntelligencedrivenSustainable2026
-- doi: 10.55845/joce-2025-3277
-  title: Harnessing Artificial Intelligence for the Integration and Advancement of
-    Circular Economy Practices
-  year: 2026
-  venue: Circular Economy
-  oa: https://circulareconomyjournal.org/ojs/JoCE/article/download/77/160
-  hints:
-    ie:
-      - circular
-  found: 2026-11-19
-  status: new
-  score: 0.013
-  near:
-    - sonmezArtificialIntelligenceConstruction2026
-    - gongEvolutionResearchIntersection2025
-    - taherdoostArtificialIntelligenceEnabled2026
-- doi: 10.5281/zenodo.25339484
-  title: "Technology integration for livestock producers in the Livestock 5.0 era:
-    a review"
-  year: 2026
-  venue: Zenodo (CERN European Organization for Nuclear Research)
-  oa: https://zenodo.org/records/25339485/files/Sousa_2026_Livestock_5.0_review.pdf
-  found: 2026-12-21
-  status: new
-  score: 0.013
-  near:
-    - hubnerMachinelearningbasedDemandForecasting2024
-    - rankinCallEnsureReproducibility2026
-    - gongEvolutionResearchIntersection2025
-  hints:
-    ie:
-      - lca
-      - circular
-      - sem
-    ml:
-      - tabular-ml
-- doi: 10.1016/j.jenvman.2025.125471
-  title: "Leveraging industry 4.0 technologies and industrial symbiosis: Advancing
-    circular economy practices in BRICS economies"
-  year: 2025
-  venue: Journal of Environmental Management
-  oa: null
-  hints:
-    ie:
-      - circular
-    ml:
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: 0.012
-  near:
-    - taherdoostArtificialIntelligenceEnabled2026
-    - grimmelUrbanIndustrialSymbiosis2025
-    - zhaoDataScienceApplications2024
-- doi: 10.33152/jmphss-10.4.10
-  title: "Artificial Intelligence and Circular Economy: A Systematic Literature
-    Review"
-  year: 2026
-  venue: Journal of Management Practices Humanities and Social Sciences
-  oa: https://global-jws.com/ojs/index.php/global-jws/article/download/783/637
-  hints:
-    ie:
-      - circular
-    ml:
-      - cv
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: 0.011
-  near:
-    - kimUnlockingPotentialRemanufacturing2024
-    - gongEvolutionResearchIntersection2025
-    - sonmezArtificialIntelligenceConstruction2026
 - doi: 10.1177/0734242x261513915
   title: "A comprehensive review of municipal solid waste landfill site selection:
     Methods, criteria, and emerging trends"
@@ -961,7 +979,7 @@
   oa: null
   found: 2026-12-21
   status: new
-  score: 0.011
+  score: 0.012
   near:
     - chenDetectingInterpretingPotential2026
     - masonBayesianMaterialFlow2025
@@ -980,50 +998,47 @@
   hints:
     ie:
       - circular
-      - lca
+  found: 2026-11-19
+  status: new
+  score: 0.012
+  near:
+    - sonmezArtificialIntelligenceConstruction2026
+    - gongEvolutionResearchIntersection2025
+    - zhaoNovelMachineLearningbased2025
+- doi: 10.55845/joce-2025-3277
+  title: Harnessing Artificial Intelligence for the Integration and Advancement of
+    Circular Economy Practices
+  year: 2026
+  venue: Circular Economy
+  oa: https://circulareconomyjournal.org/ojs/JoCE/article/download/77/160
+  hints:
+    ie:
+      - circular
+  found: 2026-11-19
+  status: new
+  score: 0.011
+  near:
+    - gongEvolutionResearchIntersection2025
+    - sonmezArtificialIntelligenceConstruction2026
+    - taherdoostArtificialIntelligenceEnabled2026
+- doi: 10.1016/j.jenvman.2025.125471
+  title: "Leveraging industry 4.0 technologies and industrial symbiosis: Advancing
+    circular economy practices in BRICS economies"
+  year: 2025
+  venue: Journal of Environmental Management
+  oa: null
+  hints:
+    ie:
+      - circular
     ml:
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.01
+  score: 0.011
   near:
-    - sonmezArtificialIntelligenceConstruction2026
-    - gongEvolutionResearchIntersection2025
-    - hubnerMachinelearningbasedDemandForecasting2024
-- doi: 10.3390/suschem7040074
-  title: "Artificial Intelligence for Sustainability Assessment in Production and
-    Consumption Systems: A Review"
-  year: 2026
-  venue: Sustainable Chemistry
-  oa: https://www.mdpi.com/2673-4079/7/4/74/pdf
-  found: 2026-12-07
-  status: new
-  score: 0.01
-  near:
-    - gongEvolutionResearchIntersection2025
-    - ulissiEvaluationCriteriaAIassisted2026
-    - zhangSustainabilityAssessmentUsing2026
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-- doi: 10.21203/rs.3.rs-11633484/v1
-  title: "Industrial Waste Valorization and Sustainable Material Design: A
-    Data-Driven Statistical Approach"
-  year: 2026
-  venue: Research Square
-  oa: https://www.researchsquare.com/article/rs-11633484/latest.pdf
-  found: 2026-11-19
-  status: new
-  score: 0.01
-  near:
-    - davisMachineLearningassistedIndustrial2022
-    - kumarLargeLanguageModelbased2025
+    - taherdoostArtificialIntelligenceEnabled2026
+    - grimmelUrbanIndustrialSymbiosis2025
     - zhaoDataScienceApplications2024
-  hints:
-    ml:
-      - nlp-extraction
 - doi: 10.66408/abc2.2027.116
   title: "Intelligent Data Repository for Building Dynamic Life Cycle Assessment:
     Unveiling AI-Driven Behavioural Patterns of Dynamic Variables in AEC"
@@ -1032,7 +1047,7 @@
   oa: https://abc2.net/index.php/journal/article/download/116/84
   found: 2026-12-21
   status: new
-  score: 0.009
+  score: 0.011
   near:
     - bhattaraiLargeLanguageModel2026
     - gkousisMachineLearningLarge2026
@@ -1051,15 +1066,49 @@
   hints:
     ie:
       - circular
-    ml:
-      - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.008
+  score: 0.011
   near:
     - gongEvolutionResearchIntersection2025
+    - kimUnlockingPotentialRemanufacturing2024
+    - taherdoostArtificialIntelligenceEnabled2026
+- doi: 10.21203/rs.3.rs-11633484/v1
+  title: "Industrial Waste Valorization and Sustainable Material Design: A
+    Data-Driven Statistical Approach"
+  year: 2026
+  venue: Research Square
+  oa: https://www.researchsquare.com/article/rs-11633484/latest.pdf
+  found: 2026-11-19
+  status: new
+  score: 0.01
+  near:
+    - davisMachineLearningassistedIndustrial2022
+    - kumarLargeLanguageModelbased2025
     - zhaoDataScienceApplications2024
-    - sonmezArtificialIntelligenceConstruction2026
+  hints:
+    ml:
+      - nlp-extraction
+- doi: 10.5281/zenodo.25339484
+  title: "Technology integration for livestock producers in the Livestock 5.0 era:
+    a review"
+  year: 2026
+  venue: Zenodo (CERN European Organization for Nuclear Research)
+  oa: https://zenodo.org/records/25339485/files/Sousa_2026_Livestock_5.0_review.pdf
+  found: 2026-12-21
+  status: new
+  score: 0.009
+  near:
+    - hubnerMachinelearningbasedDemandForecasting2024
+    - rankinCallEnsureReproducibility2026
+    - gongEvolutionResearchIntersection2025
+  hints:
+    ie:
+      - lca
+      - circular
+      - sem
+    ml:
+      - tabular-ml
 - doi: 10.71097/ijtas.v17.i12.1528
   title: "AI-Driven EV Green Logistics and Smart Sustainable Supply Chain: A
     Predictive Routing and Decision-Support Framework for Karnataka"
@@ -1068,7 +1117,7 @@
   oa: https://www.ijtas.com/papers/2026/12/1528.pdf
   found: 2026-12-21
   status: new
-  score: 0.008
+  score: 0.009
   near:
     - ulissiEvaluationCriteriaAIassisted2026
     - dengAutoPCFEfficientProduct2023
@@ -1086,7 +1135,7 @@
   oa: https://doi.org/10.3390/buildings16224525
   found: 2026-11-19
   status: new
-  score: 0.007
+  score: 0.009
   near:
     - sonmezArtificialIntelligenceConstruction2026
     - bhattaraiLargeLanguageModel2026
@@ -1099,42 +1148,6 @@
     ml:
       - cv
       - tabular-ml
-- doi: 10.1080/13662716.2026.2713753
-  title: "Adoption of circular economy innovations: the role of Artificial
-    Intelligence"
-  year: 2026
-  venue: Industry and Innovation
-  oa: https://doi.org/10.1080/13662716.2026.2713753
-  hints:
-    ie:
-      - circular
-  found: 2026-11-19
-  status: new
-  score: 0.007
-  near:
-    - gongEvolutionResearchIntersection2025
-    - zhaoDataScienceApplications2024
-    - taherdoostArtificialIntelligenceEnabled2026
-- doi: 10.1021/acs.est.6c11405
-  title: "CoSyER: A High-Throughput Data Generation Approach for Environmental
-    Machine Learning"
-  year: 2026
-  venue: Environmental Science & Technology
-  oa: https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15005434/v1
-  found: 2026-12-21
-  status: new
-  score: 0.007
-  near:
-    - zhaoMachineLearningModels2025
-    - sunImprovedMachineLearningModels2022
-    - houEstimateEcotoxicityCharacterization2020
-  hints:
-    ie:
-      - lca
-    topic:
-      - chemicals
-    ml:
-      - tabular-ml
 - doi: 10.70593/deepsci.0202012
   title: Artificial intelligence, machine learning, deep learning, and big data
     for circular economy, resilience, and sustainable development
@@ -1146,11 +1159,83 @@
       - circular
   found: 2026-11-19
   status: new
-  score: 0.004
+  score: 0.009
   near:
     - gongEvolutionResearchIntersection2025
     - taherdoostArtificialIntelligenceEnabled2026
     - zhaoDataScienceApplications2024
+- doi: 10.1016/j.engappai.2026.117037
+  title: Domain knowledge graph-enhanced multi-agent framework to support
+    human-artificial intelligence collaborative low-carbon product design
+  year: 2026
+  venue: Engineering Applications of Artificial Intelligence
+  oa: null
+  found: 2026-12-28
+  status: new
+  score: 0.009
+  near:
+    - zhangSustainabilityAssessmentUsing2026
+    - ulissiEvaluationCriteriaAIassisted2026
+    - nouriConversationalAIRealtime2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+- doi: 10.3390/suschem7040074
+  title: "Artificial Intelligence for Sustainability Assessment in Production and
+    Consumption Systems: A Review"
+  year: 2026
+  venue: Sustainable Chemistry
+  oa: https://www.mdpi.com/2673-4079/7/4/74/pdf
+  found: 2026-12-07
+  status: new
+  score: 0.008
+  near:
+    - gongEvolutionResearchIntersection2025
+    - zhangSustainabilityAssessmentUsing2026
+    - preussAutomatingLifeCycle2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+- doi: 10.1080/13662716.2026.2713753
+  title: "Adoption of circular economy innovations: the role of Artificial
+    Intelligence"
+  year: 2026
+  venue: Industry and Innovation
+  oa: https://doi.org/10.1080/13662716.2026.2713753
+  hints:
+    ie:
+      - circular
+  found: 2026-11-19
+  status: new
+  score: 0.008
+  near:
+    - gongEvolutionResearchIntersection2025
+    - taherdoostArtificialIntelligenceEnabled2026
+    - zhaoDataScienceApplications2024
+- doi: 10.1021/acs.est.6c11405
+  title: "CoSyER: A High-Throughput Data Generation Approach for Environmental
+    Machine Learning"
+  year: 2026
+  venue: Environmental Science & Technology
+  oa: https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15005434/v1
+  found: 2026-12-21
+  status: new
+  score: 0.007
+  near:
+    - zhaoMachineLearningModels2025
+    - houEstimateEcotoxicityCharacterization2020
+    - sunImprovedMachineLearningModels2022
+  hints:
+    ie:
+      - lca
+    topic:
+      - chemicals
+    ml:
+      - tabular-ml
 - doi: 10.1109/access.2024.3407839
   title: "Carbon Footprint Management in Global Supply Chains: A Data-Driven
     Approach Utilizing Artificial Intelligence Algorithms"
@@ -1164,11 +1249,29 @@
       - llm
   found: 2026-11-19
   status: new
-  score: 0.004
+  score: 0.006
   near:
     - ulissiEvaluationCriteriaAIassisted2026
     - dengAutoPCFEfficientProduct2023
     - gongEvolutionResearchIntersection2025
+- doi: 10.48550/arxiv.2612.34433
+  title: "Multi-Partner Project: SustainML - A Framework for Sustainable Machine
+    Learning"
+  year: 2026
+  venue: arXiv
+  oa: https://arxiv.org/pdf/2612.34433
+  found: 2026-12-28
+  status: new
+  score: 0.006
+  near:
+    - rankinCallEnsureReproducibility2026
+    - gkousisMachineLearningLarge2026
+    - zhaoDatacentricInvestigationChallenges2025
+  hints:
+    ie:
+      - lca
+    ml:
+      - tabular-ml
 - doi: 10.1021/acs.est.6c09126
   title: Screening of PFAS Groundwater Contamination Sources across Six European
     Countries Using Toxicity Weighting and Machine Learning
@@ -1177,7 +1280,7 @@
   oa: https://pubs.acs.org/esthag/article-pdf/doi/10.1021/acs.est.6c09126/69497713/acs.est.6c09126.pdf
   found: 2026-12-21
   status: new
-  score: 0.004
+  score: 0.005
   near:
     - houEstimateEcotoxicityCharacterization2020
     - zhaoMachineLearningModels2025
@@ -1189,23 +1292,80 @@
       - chemicals
     ml:
       - tabular-ml
-- doi: 10.1007/s10668-026-08244-x
-  title: "Designing a circular economy-driven reverse logistics based on
-    sustainability and resilience dimensions for the automotive industry: a
-    machine learning-based model"
+- doi: 10.1002/fft2.70406
+  title: "Food Carbon Intelligence: Moving Beyond Life‐Cycle Assessment Toward
+    Carbon‐Aware Food Design"
   year: 2026
-  venue: Environment Development and Sustainability
-  oa: null
-  found: 2026-11-19
+  venue: Food Frontiers
+  oa: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/fft2.70406
+  found: 2026-12-28
   status: new
-  score: 0.003
+  score: 0.004
   near:
-    - taherdoostArtificialIntelligenceEnabled2026
+    - hubnerMachinelearningbasedDemandForecasting2024
+    - nikkhahMachineLearningbasedLife2024
+    - gongEvolutionResearchIntersection2025
+  hints:
+    ie:
+      - lca
+      - circular
+    topic:
+      - food
+    ml:
+      - tabular-ml
+- doi: 10.1016/j.heliyon.2026.e45937
+  title: Machine learning–enabled digital transformation in clay ceramics
+    manufacturing
+  year: 2026
+  venue: Heliyon
+  oa: https://doi.org/10.1016/j.heliyon.2026.e45937
+  found: 2026-12-28
+  status: new
+  score: 0.004
+  near:
     - kimUnlockingPotentialRemanufacturing2024
-    - fangStudyRecyclingMaterials2025
+    - davisMachineLearningassistedIndustrial2022
+    - vogelgesangAutomatedMaterialFlow2025
   hints:
     ie:
       - circular
+    ml:
+      - cv
+- doi: 10.1016/j.jfca.2026.109804
+  title: A systematic review of artificial intelligence and sensor technologies
+    shaping seafood quality monitoring across the value-chain
+  year: 2026
+  venue: Journal of Food Composition and Analysis
+  oa: https://doi.org/10.1016/j.jfca.2026.109804
+  found: 2026-12-28
+  status: new
+  score: 0.004
+  near:
+    - gongEvolutionResearchIntersection2025
+    - hubnerMachinelearningbasedDemandForecasting2024
+    - kallitsisAutomatingLifeCycle2026
+  hints:
+    ie:
+      - lca
+      - circular
+- doi: 10.1007/s10668-026-08404-z
+  title: "Urban expansion and electricity-related carbon emissions: scenario-based
+    LULC simulation in the Taipei Metropolitan Area"
+  year: 2026
+  venue: Environment, Development and Sustainability
+  oa: null
+  found: 2026-12-28
+  status: new
+  score: 0.004
+  near:
+    - froemeltMachineLearningBased2020
+    - longBuildingStockTurnoverReshapes2026
+    - haoPatternsDriversProjections2025
+  hints:
+    ie:
+      - lca
+    ml:
+      - tabular-ml
 - doi: 10.1016/j.sftr.2025.100784
   title: "Application of artificial intelligence in circular economy: A critical
     analysis of the current research"
@@ -1215,15 +1375,46 @@
   hints:
     ie:
       - circular
-    ml:
-      - tabular-ml
   found: 2026-11-19
   status: new
   score: 0.003
   near:
     - gongEvolutionResearchIntersection2025
     - zhaoDataScienceApplications2024
-    - sonmezArtificialIntelligenceConstruction2026
+    - taherdoostArtificialIntelligenceEnabled2026
+- doi: 10.63862/rhs-v1n4-608-631-2026
+  title: "Automation and industry 4.0 in solid waste management and reverse
+    logistics: Cyber-physical architectures, regulatory governance, and
+    challenges in the circular economy"
+  year: 2026
+  venue: Revista Hambatu Science
+  oa: https://revistahambatuscience.org/index.php/ojs/article/download/103/223
+  found: 2026-12-21
+  status: new
+  score: 0.003
+  near:
+    - fangStudyRecyclingMaterials2025
+    - kimUnlockingPotentialRemanufacturing2024
+    - gongEvolutionResearchIntersection2025
+  hints:
+    ie:
+      - circular
+- doi: 10.1007/s43546-026-01140-6
+  title: "The intersection of circular economy and artificial intelligence: a
+    bibliometric review"
+  year: 2026
+  venue: SN Business & Economics
+  oa: https://link.springer.com/content/pdf/10.1007/s43546-026-01140-6.pdf
+  hints:
+    ie:
+      - circular
+  found: 2026-11-19
+  status: new
+  score: 0.002
+  near:
+    - gongEvolutionResearchIntersection2025
+    - taherdoostArtificialIntelligenceEnabled2026
+    - zhaoDataScienceApplications2024
 - doi: 10.1016/j.jece.2026.126214
   title: "Machine learning-guided substrate formulation for low-carbon
     anaerobic–aerobic valorization of multi-source organic waste: Experimental
@@ -1233,11 +1424,11 @@
   oa: null
   found: 2026-12-14
   status: new
-  score: 0.002
+  score: 0.001
   near:
     - zhaoMachineLearningModels2025
-    - liUsingMachineLearning2026
     - abdellaSustainabilityAssessmentModeling2020
+    - liUsingMachineLearning2026
   hints:
     ie:
       - lca
@@ -1245,6 +1436,66 @@
       - chemicals
     ml:
       - tabular-ml
+- doi: 10.26434/chemrxiv.15013291/v1
+  title: "DISSOLVE: An LLM Agent for Automated Workflows in Dissolution-based
+    Plastics Recycling"
+  year: 2026
+  venue: ChemRxiv
+  oa: https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15013291/v1
+  found: 2026-12-07
+  status: new
+  score: 0.001
+  near:
+    - liArtificialIntelligencedrivenSustainable2026
+    - davisMachineLearningassistedIndustrial2022
+    - kumarLargeLanguageModelbased2025
+  hints:
+    ie:
+      - lca
+    ml:
+      - nlp-extraction
+- doi: 10.13140/rg.2.2.17148.37762
+  title: "Mitrex USA & Canada BIPV: Quantum Machine Learning & Agentic AI for
+    Optimal Solar Cell Layout, FEA Mechanics, Statistical Yield & 2030 Carbon
+    Footprint 1. Finite Mathematical Equations: QML Ising Wiring, FEA Mechanics,
+    PV & 2030 Carbon 1.1 QAOA Ising Cell-to-String Wiring Hamiltonian (Quantum
+    Machine Learning)"
+  year: 2026
+  venue: null
+  oa: null
+  found: 2026-12-28
+  status: new
+  score: 0.001
+  near:
+    - jiangBottomUpApproachIntegrating2025
+    - testiniExAnteProductCarbon2026
+    - zhangSustainabilityAssessmentUsing2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - cv
+- doi: 10.1007/s10668-026-08244-x
+  title: "Designing a circular economy-driven reverse logistics based on
+    sustainability and resilience dimensions for the automotive industry: a
+    machine learning-based model"
+  year: 2026
+  venue: Environment Development and Sustainability
+  oa: null
+  found: 2026-11-19
+  status: new
+  score: 0
+  near:
+    - taherdoostArtificialIntelligenceEnabled2026
+    - kimUnlockingPotentialRemanufacturing2024
+    - schluterAIenhancedIdentificationInspection2021
+  hints:
+    ie:
+      - circular
+    topic:
+      - lifetime
+    ml:
+      - cv
 - doi: 10.1016/j.jclepro.2025.145109
   title: Machine learning-assisted life cycle assessment of biochar soil application
   year: 2025
@@ -1257,30 +1508,11 @@
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: 0.002
+  score: 0
   near:
-    - sunImprovedMachineLearningModels2022
     - nikkhahMachineLearningbasedLife2024
-    - baehrPredictingProductLife2024
-- doi: 10.63862/rhs-v1n4-608-631-2026
-  title: "Automation and industry 4.0 in solid waste management and reverse
-    logistics: Cyber-physical architectures, regulatory governance, and
-    challenges in the circular economy"
-  year: 2026
-  venue: Revista Hambatu Science
-  oa: https://revistahambatuscience.org/index.php/ojs/article/download/103/223
-  found: 2026-12-21
-  status: new
-  score: 0.002
-  near:
-    - fangStudyRecyclingMaterials2025
-    - zhaoDataScienceApplications2024
-    - kimUnlockingPotentialRemanufacturing2024
-  hints:
-    ie:
-      - circular
-    ml:
-      - tabular-ml
+    - sunImprovedMachineLearningModels2022
+    - ramshankarDataDrivenEmbodied2026
 - doi: 10.1016/j.apenergy.2026.129638
   title: "Predictive energy management for extended-range hybrid mining trucks: A
     multi-objective framework integrating driving condition forecasting and
@@ -1290,70 +1522,49 @@
   oa: null
   found: 2026-12-21
   status: new
-  score: 0.001
+  score: 0
   near:
-    - akramiAddressingUncertaintyMachine2025
     - gkousisMachineLearningLarge2026
-    - romeikoReviewMachineLearning2024
+    - akramiAddressingUncertaintyMachine2025
+    - testiniExAnteProductCarbon2026
   hints:
     ie:
       - lca
     ml:
       - tabular-ml
-- doi: 10.1007/s43546-026-01140-6
-  title: "The intersection of circular economy and artificial intelligence: a
-    bibliometric review"
-  year: 2026
-  venue: SN Business & Economics
-  oa: https://link.springer.com/content/pdf/10.1007/s43546-026-01140-6.pdf
+      - uncertainty
+- doi: 10.1002/csr.2827
+  title: A conceptual model of artificial intelligence effects on circular economy
+    actions
+  year: 2024
+  venue: Corporate Social Responsibility and Environmental Management
+  oa: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csr.2827
   hints:
     ie:
       - circular
   found: 2026-11-19
   status: new
-  score: 0
+  score: -0
   near:
     - gongEvolutionResearchIntersection2025
     - zhaoDataScienceApplications2024
     - taherdoostArtificialIntelligenceEnabled2026
-- doi: 10.26434/chemrxiv.15013291/v1
-  title: "DISSOLVE: An LLM Agent for Automated Workflows in Dissolution-based
-    Plastics Recycling"
+- doi: 10.63371/ic.v5.n1.a686
+  title: "Inteligencia Artificial y Economía Circular: Problemas Éticos y Futuras
+    Perspectivas con Enfoque Sostenible"
   year: 2026
-  venue: ChemRxiv
-  oa: https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15013291/v1
-  found: 2026-12-07
-  status: new
-  score: 0
-  near:
-    - liArtificialIntelligencedrivenSustainable2026
-    - davisMachineLearningassistedIndustrial2022
-    - zhaoMachineLearningModels2025
-  hints:
-    ie:
-      - lca
-    topic:
-      - chemicals
-    ml:
-      - tabular-ml
-- doi: 10.31891/2307-5740-2026-360-29
-  title: "ЦИФРОВІ ТЕХНОЛОГІЇ ЯК ДРАЙВЕР ЦИРКУЛЯРНОЇ ТРАНСФОРМАЦІЇ ПРОМИСЛОВОСТІ:
-    БАР’ЄРИ, МОЖЛИВОСТІ ТА ІНДИКАТОРИ ОЦІНЮВАННЯ"
-  year: 2026
-  venue: Herald of Khmelnytskyi National University Economic sciences
-  oa: https://doi.org/10.31891/2307-5740-2026-360-29
-  found: 2026-12-21
-  status: new
-  score: -0
-  near:
-    - zhaoDataScienceApplications2024
-    - grimmelUrbanIndustrialSymbiosis2025
-    - gongEvolutionResearchIntersection2025
+  venue: Ibero Ciencias - Revista Científica y Académica
+  oa: https://doi.org/10.63371/ic.v5.n1.a686
   hints:
     ie:
       - circular
-    ml:
-      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: -0.001
+  near:
+    - gongEvolutionResearchIntersection2025
+    - taherdoostArtificialIntelligenceEnabled2026
+    - zhaoDataScienceApplications2024
 - doi: 10.17268/sciendo.2024.091
   title: "Sustainable convergence: artificial intelligence and circular economy"
   year: 2024
@@ -1369,79 +1580,23 @@
   near:
     - gongEvolutionResearchIntersection2025
     - preussAutomatingLifeCycle2026
-    - zhaoDataScienceApplications2024
-- doi: 10.1002/csr.2827
-  title: A conceptual model of artificial intelligence effects on circular economy
-    actions
-  year: 2024
-  venue: Corporate Social Responsibility and Environmental Management
-  oa: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csr.2827
-  hints:
-    ie:
-      - circular
-  found: 2026-11-19
-  status: new
-  score: -0.002
-  near:
-    - gongEvolutionResearchIntersection2025
-    - zhaoDataScienceApplications2024
     - taherdoostArtificialIntelligenceEnabled2026
-- doi: 10.1016/j.eiar.2026.108854
-  title: AI-driven digital piloting for planning green public transport
-    transitions in resource-constrained cities
+- doi: 10.31891/2307-5740-2026-360-29
+  title: "ЦИФРОВІ ТЕХНОЛОГІЇ ЯК ДРАЙВЕР ЦИРКУЛЯРНОЇ ТРАНСФОРМАЦІЇ ПРОМИСЛОВОСТІ:
+    БАР’ЄРИ, МОЖЛИВОСТІ ТА ІНДИКАТОРИ ОЦІНЮВАННЯ"
   year: 2026
-  venue: Environmental Impact Assessment Review
-  oa: https://www.sciencedirect.com/science/article/pii/S0195925526005287/pdf
-  found: 2026-12-14
-  status: new
-  score: -0.002
-  near:
-    - ulissiEvaluationCriteriaAIassisted2026
-    - froemeltMachineLearningBased2020
-    - gkousisMachineLearningLarge2026
-  hints:
-    ie:
-      - lca
-    ml:
-      - llm
-      - tabular-ml
-- doi: 10.21203/rs.3.rs-11586581/v1
-  title: "Predicting Supply Chain Carbon Footprints Across Sectors: A
-    Machine-Learning Approach Using Multi-Regional Input–Output Data for
-    Industry 5.0-Aligned Environmental Decision-Making"
-  year: 2026
-  venue: Research Square
-  oa: https://doi.org/10.21203/rs.3.rs-11586581/v1
-  found: 2026-12-14
-  status: new
-  score: -0.002
-  near:
-    - ulissiEvaluationCriteriaAIassisted2026
-    - balajiCaMLCarbonFootprinting2023
-    - guoGlobalEmissionFactor2026
-  hints:
-    ie:
-      - lca
-      - eeio
-- doi: 10.1016/j.cej.2026.184912
-  title: "Thermochemical hydrogen production from waste plastics: Process
-    fundamentals, machine learning-assisted optimization, and life cycle
-    assessment"
-  year: 2026
-  venue: Chemical Engineering Journal
-  oa: null
-  found: 2026-12-07
+  venue: Herald of Khmelnytskyi National University Economic sciences
+  oa: https://doi.org/10.31891/2307-5740-2026-360-29
+  found: 2026-12-21
   status: new
   score: -0.003
   near:
-    - liArtificialIntelligencedrivenSustainable2026
-    - aboagyeLeveragingMachineLearning2025
-    - zhaoMachineLearningModels2025
+    - zhaoDataScienceApplications2024
+    - grimmelUrbanIndustrialSymbiosis2025
+    - kimUnlockingPotentialRemanufacturing2024
   hints:
     ie:
-      - lca
-    topic:
-      - chemicals
+      - circular
     ml:
       - tabular-ml
 - doi: 10.1021/acs.est.6c09132
@@ -1464,12 +1619,31 @@
       - chemicals
     ml:
       - tabular-ml
-- doi: 10.63371/ic.v5.n1.a686
-  title: "Inteligencia Artificial y Economía Circular: Problemas Éticos y Futuras
-    Perspectivas con Enfoque Sostenible"
+- doi: 10.21203/rs.3.rs-11586581/v1
+  title: "Predicting Supply Chain Carbon Footprints Across Sectors: A
+    Machine-Learning Approach Using Multi-Regional Input–Output Data for
+    Industry 5.0-Aligned Environmental Decision-Making"
   year: 2026
-  venue: Ibero Ciencias - Revista Científica y Académica
-  oa: https://doi.org/10.63371/ic.v5.n1.a686
+  venue: Research Square
+  oa: https://doi.org/10.21203/rs.3.rs-11586581/v1
+  found: 2026-12-14
+  status: new
+  score: -0.004
+  near:
+    - ulissiEvaluationCriteriaAIassisted2026
+    - balajiCaMLCarbonFootprinting2023
+    - dengAutoPCFEfficientProduct2023
+  hints:
+    ie:
+      - lca
+    ml:
+      - llm
+- doi: 10.1016/j.eti.2024.103685
+  title: New evidence about artificial intelligence and eco-investment as boosters
+    of the circular economy
+  year: 2024
+  venue: Environmental Technology & Innovation
+  oa: https://doi.org/10.1016/j.eti.2024.103685
   hints:
     ie:
       - circular
@@ -1478,25 +1652,48 @@
   score: -0.004
   near:
     - gongEvolutionResearchIntersection2025
-    - taherdoostArtificialIntelligenceEnabled2026
     - zhaoDataScienceApplications2024
-- doi: 10.5281/zenodo.25201640
-  title: From the Myth of the Walrasian Auctioneer to the Circular Economy A
-    Dialogue with AI on the Methodological Dead Ends of the Arrow Debreu Model
-    and Pathways to Overcoming Them
+    - taherdoostArtificialIntelligenceEnabled2026
+- doi: 10.1016/j.eiar.2026.108854
+  title: AI-driven digital piloting for planning green public transport
+    transitions in resource-constrained cities
   year: 2026
-  venue: Zenodo (CERN European Organization for Nuclear Research)
-  oa: https://zenodo.org/records/25201641/files/From_the_Myth_of_the_Walrasian_Auctioneer_to_the_Circular_Economy_v1.0.pdf
-  found: 2026-12-21
+  venue: Environmental Impact Assessment Review
+  oa: https://www.sciencedirect.com/science/article/pii/S0195925526005287/pdf
+  found: 2026-12-14
   status: new
-  score: -0.004
+  score: -0.005
   near:
-    - mastioAdaptiveAgentsSpatial2026
-    - gongEvolutionResearchIntersection2025
-    - preussAutomatingLifeCycle2026
+    - ulissiEvaluationCriteriaAIassisted2026
+    - froemeltMachineLearningBased2020
+    - gkousisMachineLearningLarge2026
   hints:
     ie:
       - lca
+    ml:
+      - llm
+      - tabular-ml
+- doi: 10.1016/j.cej.2026.184912
+  title: "Thermochemical hydrogen production from waste plastics: Process
+    fundamentals, machine learning-assisted optimization, and life cycle
+    assessment"
+  year: 2026
+  venue: Chemical Engineering Journal
+  oa: null
+  found: 2026-12-07
+  status: new
+  score: -0.005
+  near:
+    - liArtificialIntelligencedrivenSustainable2026
+    - aboagyeLeveragingMachineLearning2025
+    - zhaoMachineLearningModels2025
+  hints:
+    ie:
+      - lca
+    topic:
+      - chemicals
+    ml:
+      - tabular-ml
 - doi: 10.1038/s41598-026-84098-7
   title: Evaluating the household emission reduction effect of green
     e-commerce-related pilot policies based on double machine learning
@@ -1505,15 +1702,14 @@
   oa: https://www.nature.com/articles/s41598-026-84098-7_reference.pdf
   found: 2026-12-14
   status: new
-  score: -0.006
+  score: -0.005
   near:
     - froemeltMachineLearningBased2020
-    - haoPatternsDriversProjections2025
-    - balajiCaMLCarbonFootprinting2023
+    - ulissiEvaluationCriteriaAIassisted2026
+    - baehrPredictingProductLife2024
   hints:
     ie:
       - lca
-      - eeio
     ml:
       - tabular-ml
 - doi: 10.1016/j.ocecoaman.2026.108463
@@ -1525,7 +1721,7 @@
   oa: https://www.sciencedirect.com/science/article/pii/S0964569126003728/pdf
   found: 2026-12-21
   status: new
-  score: -0.006
+  score: -0.007
   near:
     - gkousisMachineLearningLarge2026
     - ramshankarDataDrivenEmbodied2026
@@ -1548,62 +1744,12 @@
   near:
     - engbergForecastingFutureStates2026
     - daiGaussianProcessRegression2022
-    - rajiReconciliationIntegrationMethane2026
+    - lawleyGeospatialDataDeep2024
   hints:
     ie:
       - lca
     ml:
       - tabular-ml
-      - uncertainty
-- doi: 10.1016/j.eti.2024.103685
-  title: New evidence about artificial intelligence and eco-investment as boosters
-    of the circular economy
-  year: 2024
-  venue: Environmental Technology & Innovation
-  oa: https://doi.org/10.1016/j.eti.2024.103685
-  hints:
-    ie:
-      - circular
-  found: 2026-11-19
-  status: new
-  score: -0.008
-  near:
-    - gongEvolutionResearchIntersection2025
-    - zhaoDataScienceApplications2024
-    - taherdoostArtificialIntelligenceEnabled2026
-- doi: 10.1002/ijfe.70330
-  title: "Beyond Reported Emissions: Uncovering Hidden Corporate Carbon Footprints"
-  year: 2026
-  venue: International Journal of Finance & Economics
-  oa: https://doi.org/10.1002/ijfe.70330
-  found: 2026-11-19
-  status: new
-  score: -0.008
-  near:
-    - forsterExtractingSustainabilityIndicators2026
-    - balajiCaMLCarbonFootprinting2023
-    - ulissiEvaluationCriteriaAIassisted2026
-  hints:
-    ie:
-      - lca
-    ml:
-      - nlp-extraction
-      - llm
-- doi: 10.18280/ijei.070213
-  title: Machine Learning and Deep Learning Analysis of Vehicle Carbon Footprint
-  year: 2024
-  venue: International Journal of Environmental Impacts
-  oa: https://iieta.org/download/file/fid/137987
-  hints:
-    ml:
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: -0.008
-  near:
-    - froemeltMachineLearningBased2020
-    - zhaoUsingDeepLearning2022
-    - rolnickTacklingClimateChange2022
 - doi: 10.3390/su162310601
   title: Evaluating Artificial Intelligence Models for Resource Allocation in
     Circular Economy Digital Marketplace
@@ -1640,6 +1786,39 @@
       - lca
     ml:
       - nlp-extraction
+- doi: 10.1002/ijfe.70330
+  title: "Beyond Reported Emissions: Uncovering Hidden Corporate Carbon Footprints"
+  year: 2026
+  venue: International Journal of Finance & Economics
+  oa: https://doi.org/10.1002/ijfe.70330
+  found: 2026-11-19
+  status: new
+  score: -0.01
+  near:
+    - forsterExtractingSustainabilityIndicators2026
+    - balajiCaMLCarbonFootprinting2023
+    - ulissiEvaluationCriteriaAIassisted2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - nlp-extraction
+      - llm
+- doi: 10.18280/ijei.070213
+  title: Machine Learning and Deep Learning Analysis of Vehicle Carbon Footprint
+  year: 2024
+  venue: International Journal of Environmental Impacts
+  oa: https://iieta.org/download/file/fid/137987
+  hints:
+    ml:
+      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: -0.01
+  near:
+    - froemeltMachineLearningBased2020
+    - zhaoUsingDeepLearning2022
+    - rolnickTacklingClimateChange2022
 - doi: 10.1002/bse.4291
   title: "Utilising Artificial Intelligence to Enhance Firm Circular Economy
     Maturity: A Thematic Review via Machine Learning"
@@ -1649,15 +1828,32 @@
   hints:
     ie:
       - circular
-    ml:
-      - tabular-ml
   found: 2026-11-19
   status: new
   score: -0.01
   near:
     - gongEvolutionResearchIntersection2025
-    - zhaoDataScienceApplications2024
-    - sonmezArtificialIntelligenceConstruction2026
+    - kimUnlockingPotentialRemanufacturing2024
+    - taherdoostArtificialIntelligenceEnabled2026
+- doi: 10.1016/j.wasman.2026.116070
+  title: "Green-solvent recycling of end-of-life photovoltaic modules under grid
+    decarbonisation: dynamic environmental burden shifting in China"
+  year: 2026
+  venue: Waste Management
+  oa: null
+  found: 2026-12-28
+  status: new
+  score: -0.011
+  near:
+    - jiangBottomUpApproachIntegrating2025
+    - longBuildingStockTurnoverReshapes2026
+    - aboagyeLeveragingMachineLearning2025
+  hints:
+    ie:
+      - sem
+      - lca
+    ml:
+      - tabular-ml
 - doi: 10.64803/cessmuds.v2.233
   title: "AI for Environmental Sustainability: A Narrative Review of Climate
     Prediction, Monitoring, and Ecological Risk"
@@ -1667,16 +1863,14 @@
   oa: https://proceeding.raskhamedia.or.id/index.php/cessmuds/article/download/233/264
   found: 2026-12-21
   status: new
-  score: -0.01
+  score: -0.012
   near:
     - engbergForecastingFutureStates2026
     - gongEvolutionResearchIntersection2025
-    - rankinCallEnsureReproducibility2026
+    - gkousisMachineLearningLarge2026
   hints:
     ie:
       - lca
-      - sem
-      - circular
     ml:
       - tabular-ml
 - doi: 10.21203/rs.3.rs-11991105/v1
@@ -1687,32 +1881,16 @@
   oa: https://www.researchsquare.com/article/rs-11991105/v1.pdf?c=1796733655000
   found: 2026-12-21
   status: new
-  score: -0.01
-  near:
-    - longBuildingStockTurnoverReshapes2026
-    - balajiCaMLCarbonFootprinting2023
-    - ulissiEvaluationCriteriaAIassisted2026
-  hints:
-    ie:
-      - lca
-- doi: 10.5281/zenodo.25416302
-  title: "AI-Enabled Digital Transformation in India's Circular Automotive
-    Ecosystem: Accelerating Vehicle Scrappage Governance Toward Viksit Bharat
-    2047"
-  year: 2026
-  venue: Zenodo (CERN European Organization for Nuclear Research)
-  oa: https://zenodo.org/records/25416303/files/030624.pdf
-  found: 2026-12-21
-  status: new
   score: -0.012
   near:
-    - gongEvolutionResearchIntersection2025
-    - sonmezArtificialIntelligenceConstruction2026
+    - longBuildingStockTurnoverReshapes2026
     - ulissiEvaluationCriteriaAIassisted2026
+    - testiniExAnteProductCarbon2026
   hints:
     ie:
       - lca
-      - circular
+    ml:
+      - tabular-ml
 - doi: 10.1007/978-3-031-51601-6_14
   title: "Role of Artificial Intelligence in Minimizing Carbon Footprint: A
     Systematic Review of Recent Insights"
@@ -1726,11 +1904,105 @@
       - llm
   found: 2026-11-19
   status: new
-  score: -0.015
+  score: -0.013
   near:
     - zhangSustainabilityAssessmentUsing2026
     - ulissiEvaluationCriteriaAIassisted2026
     - taherdoostArtificialIntelligenceEnabled2026
+- doi: 10.5281/zenodo.25416302
+  title: "AI-Enabled Digital Transformation in India's Circular Automotive
+    Ecosystem: Accelerating Vehicle Scrappage Governance Toward Viksit Bharat
+    2047"
+  year: 2026
+  venue: Zenodo (CERN European Organization for Nuclear Research)
+  oa: https://zenodo.org/records/25416303/files/030624.pdf
+  found: 2026-12-21
+  status: new
+  score: -0.014
+  near:
+    - gongEvolutionResearchIntersection2025
+    - sonmezArtificialIntelligenceConstruction2026
+    - ulissiEvaluationCriteriaAIassisted2026
+  hints:
+    ie:
+      - lca
+      - circular
+- doi: 10.1016/j.tifs.2025.104996
+  title: "Sustainable kombucha production: A conceptual framework integrating life
+    cycle assessment and circular economy principles"
+  year: 2025
+  venue: Trends in Food Science & Technology
+  oa: null
+  hints:
+    ie:
+      - symbiosis
+    ml:
+      - llm
+      - nlp-extraction
+  found: 2026-11-19
+  status: new
+  score: -0.014
+  near:
+    - kumarLargeLanguageModelbased2025
+    - zhaoConstructionWastetoresourceKnowledge2025
+    - grimmelUrbanIndustrialSymbiosis2025
+- doi: 10.1038/s43247-026-04334-w
+  title: Environmental impacts of future cotton production in the United States
+  year: 2026
+  venue: Communications Earth & Environment
+  oa: https://www.nature.com/articles/s43247-026-04334-w_reference.pdf
+  found: 2026-12-28
+  status: new
+  score: -0.015
+  near:
+    - yuPredictingEnvironmentalImpacts2024
+    - engbergForecastingFutureStates2026
+    - nikkhahMachineLearningbasedLife2024
+  hints:
+    ie:
+      - lca
+    topic:
+      - food
+    ml:
+      - tabular-ml
+- doi: 10.1016/j.scitotenv.2024.174349
+  title: "Bioplastic derived from corn stover: Life cycle assessment and
+    artificial intelligence-based analysis of uncertainty and variability"
+  year: 2024
+  venue: The Science of The Total Environment
+  oa: null
+  hints:
+    ie:
+      - lca
+    ml:
+      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: -0.016
+  near:
+    - liArtificialIntelligencedrivenSustainable2026
+    - kumarLargeLanguageModelbased2025
+    - yuPredictingEnvironmentalImpacts2024
+- doi: 10.2174/0129504023497165261204122324
+  title: "Green Chemistry in Pharmaceutical Manufacturing: Principles, Industrial
+    Applications, Scale-Up Challenges and Emerging Technologies"
+  year: 2026
+  venue: Current Topics in Chemistry
+  oa: null
+  found: 2026-12-28
+  status: new
+  score: -0.016
+  near:
+    - aboagyeLeveragingMachineLearning2025
+    - kumarLargeLanguageModelbased2025
+    - zhaoMachineLearningModels2025
+  hints:
+    ie:
+      - lca
+    topic:
+      - chemicals
+    ml:
+      - tabular-ml
 - doi: 10.1016/j.enconman.2026.122435
   title: "Power-ammonia coproduction by biogas-fed HSOFC, heat recovery, and P2X:
     application of LS-boosting machine learning and grey wolf optimizer with
@@ -1740,11 +2012,65 @@
   oa: https://doi.org/10.2139/ssrn.6715938
   found: 2026-12-07
   status: new
-  score: -0.016
+  score: -0.017
   near:
+    - gkousisMachineLearningLarge2026
+    - aboagyeLeveragingMachineLearning2025
+    - testiniExAnteProductCarbon2026
+  hints:
+    ie:
+      - lca
+    ml:
+      - tabular-ml
+- doi: 10.1016/j.clet.2026.101352
+  title: "Advances in technologies across the marine plastic value chain in
+    Europe: A critical review"
+  year: 2026
+  venue: Cleaner Engineering and Technology
+  oa: https://www.sciencedirect.com/science/article/pii/S2666790826002119/pdf
+  found: 2026-11-19
+  status: new
+  score: -0.018
+  near:
+    - jiangBottomUpApproachIntegrating2025
+    - vogelgesangAutomatedMaterialFlow2025
+    - neoDeepLearningbasedHyperspectral2027
+  hints:
+    ie:
+      - sem
+      - circular
+    ml:
+      - cv
+- doi: 10.1016/j.cesys.2026.100566
+  title: "Digital maturity in small and medium-sized Swedish biogas symbioses: A
+    multiple-case study of coordination and resource efficiency potential"
+  year: 2026
+  venue: Cleaner Environmental Systems
+  oa: https://www.sciencedirect.com/science/article/pii/S2666789426001728/pdf
+  found: 2026-12-28
+  status: new
+  score: -0.018
+  near:
+    - grimmelUrbanIndustrialSymbiosis2025
+    - gongEvolutionResearchIntersection2025
+    - zhaoConstructionWastetoresourceKnowledge2025
+  hints:
+    ie:
+      - symbiosis
+- doi: 10.1016/j.icheatmasstransfer.2026.113459
+  title: "Thermochemical and cryogenic utilization of LNG in a cascaded heat
+    recovery design for electricity, heating, cooling, and ammonia: 4E–LCA
+    assessment and data-driven optimization"
+  year: 2026
+  venue: International Communications in Heat and Mass Transfer
+  oa: null
+  found: 2026-12-28
+  status: new
+  score: -0.018
+  near:
+    - testiniExAnteProductCarbon2026
     - aboagyeLeveragingMachineLearning2025
     - gkousisMachineLearningLarge2026
-    - testiniExAnteProductCarbon2026
   hints:
     ie:
       - lca
@@ -1759,7 +2085,7 @@
   oa: null
   found: 2026-12-21
   status: new
-  score: -0.016
+  score: -0.019
   near:
     - maBPNNbasedEcologicallyExtended2023
     - koyanakaIndividualModelIdentification2024
@@ -1771,61 +2097,110 @@
       - electronics
     ml:
       - cv
-- doi: 10.1016/j.clet.2026.101352
-  title: "Advances in technologies across the marine plastic value chain in
-    Europe: A critical review"
+- doi: 10.2139/ssrn.7825743
+  title: From the Myth of the Walrasian Auctioneer to the Circular Economy A
+    Dialogue with AI on the Methodological Dead Ends of the Arrow-Debreu Model
+    and Pathways to Overcoming them
   year: 2026
-  venue: Cleaner Engineering and Technology
-  oa: https://www.sciencedirect.com/science/article/pii/S2666790826002119/pdf
-  found: 2026-11-19
+  venue: SSRN Electronic Journal
+  oa: https://doi.org/10.2139/ssrn.7825743
+  found: 2026-12-28
   status: new
   score: -0.019
   near:
-    - vogelgesangAutomatedMaterialFlow2025
-    - neoDeepLearningbasedHyperspectral2027
-    - jiangBottomUpApproachIntegrating2025
+    - mastioAdaptiveAgentsSpatial2026
+    - gongEvolutionResearchIntersection2025
+    - kimUnlockingPotentialRemanufacturing2024
   hints:
     ie:
-      - sem
       - circular
-    ml:
-      - cv
-- doi: 10.1016/j.scitotenv.2024.174349
-  title: "Bioplastic derived from corn stover: Life cycle assessment and
-    artificial intelligence-based analysis of uncertainty and variability"
-  year: 2024
-  venue: The Science of The Total Environment
+- doi: 10.1016/j.wasman.2026.116082
+  title: "Groundwater quality responses to integrated remediation at a landfill: A
+    multi-evidence assessment of attenuation and statistical associations"
+  year: 2026
+  venue: Waste Management
   oa: null
-  hints:
-    ie:
-      - lca
-    ml:
-      - tabular-ml
-  found: 2026-11-19
+  found: 2026-12-28
   status: new
   score: -0.019
   near:
-    - liArtificialIntelligencedrivenSustainable2026
-    - kumarLargeLanguageModelbased2025
-    - yuPredictingEnvironmentalImpacts2024
-- doi: 10.1016/j.tifs.2025.104996
-  title: "Sustainable kombucha production: A conceptual framework integrating life
-    cycle assessment and circular economy principles"
-  year: 2025
-  venue: Trends in Food Science & Technology
-  oa: null
+    - chenDetectingInterpretingPotential2026
+    - rajiReconciliationIntegrationMethane2026
+    - masonBayesianMaterialFlow2025
   hints:
-    ie:
-      - lca
+    topic:
+      - buildings
     ml:
       - tabular-ml
-  found: 2026-11-19
+      - uncertainty
+- doi: 10.5281/zenodo.25201640
+  title: From the Myth of the Walrasian Auctioneer to the Circular Economy A
+    Dialogue with AI on the Methodological Dead Ends of the Arrow Debreu Model
+    and Pathways to Overcoming Them
+  year: 2026
+  venue: Zenodo (CERN European Organization for Nuclear Research)
+  oa: https://zenodo.org/records/25201641/files/From_the_Myth_of_the_Walrasian_Auctioneer_to_the_Circular_Economy_v1.0.pdf
+  found: 2026-12-21
   status: new
   score: -0.02
   near:
-    - kumarLargeLanguageModelbased2025
-    - yuPredictingEnvironmentalImpacts2024
-    - grimmelUrbanIndustrialSymbiosis2025
+    - mastioAdaptiveAgentsSpatial2026
+    - gongEvolutionResearchIntersection2025
+    - kimUnlockingPotentialRemanufacturing2024
+  hints:
+    ie:
+      - circular
+- doi: 10.1016/j.seta.2025.104436
+  title: "Life Cycle Assessment and Circular Economy in Emerging Green and
+    Sustainable Energy Sectors: A Critical Review"
+  year: 2025
+  venue: Sustainable Energy Technologies and Assessments
+  oa: null
+  hints:
+    ie:
+      - lca
+    ml:
+      - tabular-ml
+  found: 2026-11-19
+  status: new
+  score: -0.021
+  near:
+    - romeikoReviewMachineLearning2024
+    - zhaoDataScienceApplications2024
+    - preussLargeLanguageModels2024
+- doi: 10.1007/s41660-026-00924-5
+  title: "A Proposed AI-Based Integrated Circular Economy Framework for Municipal
+    Solid Waste Management in Chhattisgarh State, India: A Modeling Study"
+  year: 2026
+  venue: Process Integration and Optimization for Sustainability
+  oa: null
+  found: 2026-11-19
+  status: new
+  score: -0.021
+  near:
+    - taherdoostArtificialIntelligenceEnabled2026
+    - sonmezArtificialIntelligenceConstruction2026
+    - gongEvolutionResearchIntersection2025
+  hints:
+    ie:
+      - circular
+- doi: 10.1016/j.bpj.2025.09.006
+  title: Molecular simulation and artificial intelligence for the circular economy
+    of bioenergy and bioproducts
+  year: 2025
+  venue: Biophysical Journal
+  oa: https://pmc.ncbi.nlm.nih.gov/articles/PMC12709439/
+  hints:
+    ie:
+      - lca
+      - circular
+  found: 2026-11-19
+  status: new
+  score: -0.021
+  near:
+    - liArtificialIntelligencedrivenSustainable2026
+    - zhangSustainabilityAssessmentUsing2026
+    - gongEvolutionResearchIntersection2025
 - doi: 10.1108/ijlm-03-2023-0102
   title: "Artificial intelligence-based reverse logistics for improving circular
     economy performance: a developing country perspective"
@@ -1841,42 +2216,25 @@
   status: new
   score: -0.022
   near:
-    - fangStudyRecyclingMaterials2025
     - gongEvolutionResearchIntersection2025
+    - fangStudyRecyclingMaterials2025
     - grimmelUrbanIndustrialSymbiosis2025
-- doi: 10.1016/j.seta.2025.104436
-  title: "Life Cycle Assessment and Circular Economy in Emerging Green and
-    Sustainable Energy Sectors: A Critical Review"
-  year: 2025
-  venue: Sustainable Energy Technologies and Assessments
+- doi: 10.1016/j.carres.2026.110164
+  title: Unlocking sustainable deinking of waste papers by endoxylanases utilising
+    nano-biotech innovations and optimization through artificial intelligence
+  year: 2026
+  venue: Carbohydrate Research
   oa: null
+  found: 2026-11-19
+  status: new
+  score: -0.025
+  near:
+    - liArtificialIntelligencedrivenSustainable2026
+    - davisMachineLearningassistedIndustrial2022
+    - gongEvolutionResearchIntersection2025
   hints:
     ie:
       - lca
-    ml:
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: -0.022
-  near:
-    - romeikoReviewMachineLearning2024
-    - zhaoDataScienceApplications2024
-    - gkousisMachineLearningLarge2026
-- doi: 10.1007/s41660-026-00924-5
-  title: "A Proposed AI-Based Integrated Circular Economy Framework for Municipal
-    Solid Waste Management in Chhattisgarh State, India: A Modeling Study"
-  year: 2026
-  venue: Process Integration and Optimization for Sustainability
-  oa: null
-  found: 2026-11-19
-  status: new
-  score: -0.022
-  near:
-    - taherdoostArtificialIntelligenceEnabled2026
-    - sonmezArtificialIntelligenceConstruction2026
-    - fangStudyRecyclingMaterials2025
-  hints:
-    ie:
       - circular
 - doi: 10.1007/s11831-025-10373-x
   title: Progress in Computational Modelling for Concrete Durability and Its
@@ -1885,39 +2243,17 @@
   venue: Archives of Computational Methods in Engineering
   oa: https://link.springer.com/content/pdf/10.1007/s11831-025-10373-x.pdf
   hints:
-    ie:
-      - lca
     topic:
       - buildings
     ml:
       - tabular-ml
   found: 2026-11-19
   status: new
-  score: -0.025
+  score: -0.027
   near:
     - bhattaraiLargeLanguageModel2026
     - sonmezArtificialIntelligenceConstruction2026
-    - aboagyeLeveragingMachineLearning2025
-- doi: 10.1016/j.bpj.2025.09.006
-  title: Molecular simulation and artificial intelligence for the circular economy
-    of bioenergy and bioproducts
-  year: 2025
-  venue: Biophysical Journal
-  oa: https://pmc.ncbi.nlm.nih.gov/articles/PMC12709439/
-  hints:
-    ie:
-      - lca
-    topic:
-      - chemicals
-    ml:
-      - tabular-ml
-  found: 2026-11-19
-  status: new
-  score: -0.027
-  near:
-    - liArtificialIntelligencedrivenSustainable2026
-    - zhangSustainabilityAssessmentUsing2026
-    - zhaoMachineLearningModels2025
+    - masonBayesianMaterialFlow2025
 - doi: 10.1002/cfch.70048
   title: "Integrating Biotechnology and Artificial Intelligence for Circular Food
     Systems: A Critical Review of Evidence, Trade‐offs, and Research Priorities"
@@ -1928,8 +2264,8 @@
   status: new
   score: -0.028
   near:
-    - gongEvolutionResearchIntersection2025
     - hubnerMachinelearningbasedDemandForecasting2024
+    - gongEvolutionResearchIntersection2025
     - nikkhahMachineLearningbasedLife2024
   hints:
     ie:
@@ -1958,23 +2294,6 @@
     - gongEvolutionResearchIntersection2025
     - liArtificialIntelligencedrivenSustainable2026
     - kimUnlockingPotentialRemanufacturing2024
-- doi: 10.1016/j.carres.2026.110164
-  title: Unlocking sustainable deinking of waste papers by endoxylanases utilising
-    nano-biotech innovations and optimization through artificial intelligence
-  year: 2026
-  venue: Carbohydrate Research
-  oa: null
-  found: 2026-11-19
-  status: new
-  score: -0.03
-  near:
-    - liArtificialIntelligencedrivenSustainable2026
-    - davisMachineLearningassistedIndustrial2022
-    - gongEvolutionResearchIntersection2025
-  hints:
-    ie:
-      - lca
-      - circular
 - doi: 10.1007/s44290-026-00675-9
   title: A bibliometric analysis of innovation collaboration and sustainability in
     concrete and cementitious materials
@@ -1983,7 +2302,7 @@
   oa: https://link.springer.com/content/pdf/10.1007/s44290-026-00675-9.pdf
   found: 2026-11-19
   status: new
-  score: -0.041
+  score: -0.04
   near:
     - tautoratDirectionsInnovationDecarbonization2023
     - bhattaraiLargeLanguageModel2026
@@ -2003,15 +2322,13 @@
   hints:
     ie:
       - circular
-    ml:
-      - tabular-ml
   found: 2026-11-19
   status: new
-  score: -0.044
+  score: -0.043
   near:
     - gongEvolutionResearchIntersection2025
-    - grimmelUrbanIndustrialSymbiosis2025
     - kimUnlockingPotentialRemanufacturing2024
+    - taherdoostArtificialIntelligenceEnabled2026
 - doi: 10.14445/22315381/ijett-v74i10p105
   title: "Chloride Resilient Recycled Aggregate Concrete: Optimising Marine
     Durability through Age Enhanced SCM Integration"
@@ -2020,7 +2337,7 @@
   oa: https://ijettjournal.org/Volume-74/Issue-10/IJETT-V74I10P105.pdf
   found: 2026-11-19
   status: new
-  score: -0.055
+  score: -0.059
   near:
     - masonBayesianMaterialFlow2025
     - bhattaraiLargeLanguageModel2026
